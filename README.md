@@ -172,7 +172,7 @@ Feedback, feature requests and compatibility reports are welcome.
 
 ## License and Attribution
 
-Spatial Bridge is proprietary software distributed free of charge for personal, noncommercial use.
+Spatial Bridge is independently developed and distributed free of charge for personal, noncommercial use, subject to the terms of its [End User License Agreement](EULA.txt).
 
 All product names, logos, brands, trademarks and registered trademarks belong to their respective owners. References to third-party products are solely for identification and compatibility purposes.
 
