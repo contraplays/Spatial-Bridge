@@ -1,9 +1,9 @@
-SPATIAL BRIDGE 2.2.0-rc2   /   Read before use
+SPATIAL BRIDGE 2.2.0-rc4   /   Read before use
 
 MULTIPLAYER WARNING
 We strongly recommend that you do not use Spatial Bridge with multiplayer
 or anti-cheat protected games. Quit from the tray before starting a game
-of that kind. Closing the window hides the app. Stopping audio leaves
+of that kind. The X now quits. Stopping audio leaves
 tracking active. Check the rules of each game before use.
 
 Use at your own risk. Anti-cheat blocks, suspensions and permanent bans
@@ -23,7 +23,7 @@ See OPEN_SOURCE_NOTICES.txt for data attribution and third-party terms.
 Use Privacy or Credits in the license window before accepting.
 Read EULA.txt. Choose I agree to continue or Decline to exit.
 Both initial notices have a "Do not display this message again" checkbox.
-The first launch of 2.2.0-rc2 shows the revised license. Only I agree
+The first launch of 2.2.0-rc4 shows the revised license. Only I agree
 or Start audio saves a checked box. Cancel, Decline and closing a notice
 save nothing. Changed notices are shown again. Each preference is stored
 separately under %LOCALAPPDATA%\Spatial Bridge in hide-eula.txt and
@@ -32,41 +32,57 @@ Settings > Legal and privacy opens the full agreement at any time.
 Settings > Reset notices restores both prompts without changing audio
 settings. The EULA returns next launch and the warning next live start.
 
+RC4   /   Startup and shutdown
+
 Audio starts stopped, including at Windows sign-in. Start audio from
-the window or tray and confirm the warning if shown.
-Finishing calibration from idle or returning to live playback from a
-speaker test also asks unless hidden. Choosing Cancel cancels
-the transition. During a live session device recovery remains automatic.
-Use offline media or a single-player test scene for the tests below.
+the window or tray and confirm the multiplayer warning if shown.
+Calibration and End test do not start live audio. Mode changes stop
+playback without a prompt. Device recovery stays automatic only while
+you have requested playback.
 
-SPATIAL BRIDGE 2.2.0-rc2   /   Auto-center headphones
+X, Alt+F4, Settings > Quit Spatial Bridge and tray > Quit exit RC4.
+Tray and Escape intentionally leave the session running. Use the tray
+icon to restore a running session. Opening the same RC4 EXE a second
+time brings back the existing window and stops playback.
+Older builds can remain active after X. Quit them from the tray first.
+If an old version launches at sign-in, remove its sign-in entry in
+that version or accept the RC4 prompt to switch the executable.
 
-Quit the previous version from the tray. Extract the whole ZIP.
-Run SpatialBridge-2.2.0-rc2.exe. Select Headphones on Overview, then go
-to Settings > Preferences > Auto-center headphones. Turn it ON.
-Look straight ahead and press C with the window focused, or click
-Recenter. Start live audio. No additional software is required.
+Quick test with offline media
+1. Start live audio, quit with X, reopen and check for Stopped.
+2. Run Test speakers, then End test. Confirm it stays stopped.
+3. Finish calibration from idle. Confirm it stays stopped.
+4. Start audio, click Tray and reopen the EXE. Check for Stopped.
+5. Quit and reconnect the output. Playback should stay stopped on
+   next launch. Saved device choices are separate from playback.
+If audio persists after exit, check Windows Volume Mixer for direct
+output, other audio tools and the cable's Listen to this device option.
+Spatial Bridge does not change default Windows playback assignments.
 
-The option defaults to OFF and is saved across restarts. Previous 2.1
-audio preferences carry over. The correction itself resets each session.
+SPATIAL BRIDGE 2.2.0-rc4   /   Auto-center headphones
+
+Select Headphones on Overview, then Settings > Head tracking >
+Auto-center headphones. This preference is off by default. Existing
+preferences carry over, including a previous ON setting. Recenter
+while facing the monitor, then start live audio.
+
 Maxwell Direct and OpenTrack work in all three headphone modes.
-Static and Home Theater use no automatic yaw correction.
+Static, Home Theater and speaker tests do not auto-center.
+Hold any orientation steady for 10 seconds. Yaw then eases to zero
+over 2.5 seconds. Pitch and roll remain unchanged. Movement beyond
+1.5 degrees from the hold reference or a tracker gap over 250 ms
+interrupts the correction. A new steady hold is required to continue.
+A deliberate long look to one side can become the new center.
+Use Recenter or C to set the reference manually. Disable auto-center
+if you spend long periods looking away from the screen.
 
-During live playback, small, steady yaw offsets within 30 degrees of
-forward are gradually corrected after four seconds of low movement.
-The correction rate is limited to 0.5 degrees per second. Pitch and
-roll remain unchanged. Larger turns, calibration, test signals and
-interrupted tracking pause learning. The app cannot distinguish a
-small intentional off-center hold from drift. For large errors, face
-forward and use Recenter to clear the offset and reset the reference.
-
-HOME THEATER 2.2.0-rc2   /   HDMI playback test
+HOME THEATER 2.2.0-rc4   /   HDMI playback test
 
 Keep HDMI at 24 bit, 48000 Hz, 7.1 if supported. Set CABLE Input
 to eight channels at 48000 Hz. Turn off enhancements and spatial
 processing on the cable and output. Use multichannel PCM on the receiver.
 
-1. Quit the previous version from its tray menu. Start SpatialBridge-2.2.0-rc2.exe.
+1. Quit the previous version from its tray menu. Start SpatialBridge-2.2.0-rc4.exe.
 2. Select Home Theater and Static. Confirm the HDMI output shows 8 ch.
    Set gain to -9 dB for testing. Play the same game scene for one minute.
 3. Watch the Overview counters while playing. A single gap on startup
@@ -83,27 +99,27 @@ This build gives Home Theater a larger reserve, typically around 50 ms
 of queued audio before device-specific latency. It handles clock drift
 across all channels together. Headphone buffering is unchanged.
 
-SPATIAL BRIDGE 2.2.0-rc2   /   Upgrade check
+SPATIAL BRIDGE 2.2.0-rc4   /   Upgrade check
 
-Extract to a new folder and run SpatialBridge-2.2.0-rc2.exe directly.
-The title bar and tray tooltip should say Spatial Bridge 2.2.0-rc2.
-Settings shows Public Release Candidate next to Preferences.
+Extract to a new folder and run SpatialBridge-2.2.0-rc4.exe directly.
+The title bar and tray tooltip should say Spatial Bridge 2.2.0-rc4.
+Settings shows Public Release Candidate in the right panel.
 If a previous copy is open, use Settings > Quit Spatial Bridge in that
-copy and click Retry in the new prompt. The X only hides the old window.
+copy and click Retry in the new prompt. Older builds may hide on X.
 A shortcut pointing to an older folder will still open that copy.
 The portable app does not replace your old files or desktop shortcuts.
 
-AUDIO DEVICES   /   2.2.0-rc2
+AUDIO DEVICES   /   2.2.0-rc4
 
 Quit the previous build via Settings > Quit Spatial Bridge.
-In Settings use the arrows beside Input and Output or click either
-device name to open the list. Overview uses the same selections.
+On Overview click Input or Output device names to open the lists.
+Windows Sound and Rescan devices remain in Settings.
 Choose Maxwell Game for stereo headphones, or a compatible 5.1 or 7.1
 endpoint for Home Theater. Choose the environment first. Each mode
 remembers its own output. Switching devices while playing restarts the
 stream. If stopped, click Start audio. Rescan after connecting a device.
 
-WINDOW SIZE   /   2.2.0-rc2
+WINDOW SIZE   /   2.2.0-rc4
 
 Quit the previous version from its tray menu before opening this EXE.
 The existing audio configuration is shared with previous 2.1 releases.
@@ -122,12 +138,12 @@ zoom to the Windows scale and retains saved audio preferences.
 The app remembers the size on exit. Zoom is limited by available space.
 On wide screens you may see dark margins around the centered controls.
 
-SPATIAL BRIDGE 2.2.0-rc2    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
+SPATIAL BRIDGE 2.2.0-rc4    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
 
 FIRST TEST   /   No headset, OpenTrack or virtual cable needed
 
 1. Extract this ZIP. Quit any earlier Maxwell Rotate bridge, including
-   its tray icon. Launch SpatialBridge-2.2.0-rc2.exe. Begin with low volume.
+   its tray icon. Launch SpatialBridge-2.2.0-rc4.exe. Begin with low volume.
    You need no Python, previous download, installer or internet access.
    This is an unsigned test build.
 2. Click Home Theater. Choose the receiver or multichannel sound device
@@ -143,8 +159,8 @@ FIRST TEST   /   No headset, OpenTrack or virtual cable needed
 4. Select LFE. The low pulse should stay on the LFE channel. The receiver
    controls bass management and what actually reaches your subwoofer.
    For receiver testing use multichannel PCM with upmixing disabled.
-5. Click Live to release the simulated angle. Return to live exits the
-   speaker test. Stop audio stops playback. Changing listening environments
+5. Click Live to release the simulated angle. End test stops the
+   speaker test without starting live audio. Stop audio stops playback. Changing listening environments
    or headphone modes stops playback so you can confirm the output first.
 
 The speaker check uses a synthetic 7.1 source, even with 5.1 output.
@@ -246,7 +262,7 @@ GENERAL
 Start at low volume. The release candidate uses -6 dB for speaker and external
 modes, -9 dB for native surround, 0 dB for direct stereo. Lower the
 level if clips rise. Buffer estimates exclude driver and wireless delay.
-Close hides the window in the tray. Right-click the tray icon to quit.
+X quits. Use Tray or Escape to keep running in the background.
 Start at sign-in is optional. Turn it off before moving or deleting the
 EXE. Preferences are stored in %LOCALAPPDATA%\Spatial Bridge\v21.bin.
 To reset, quit and delete that file. Switch games back to their normal

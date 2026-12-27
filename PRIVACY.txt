@@ -1,5 +1,5 @@
 Spatial Bridge Privacy Policy
-Version 2.2.0-rc2 | 26 December 2026
+Version 2.2.0-rc4 | 26 December 2026
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays
 Privacy and support requests — contrabang@outlook.com
@@ -12,7 +12,7 @@ What happens on your PC?
 
 The app checks Windows audio devices, formats, identifiers and compatible headset interfaces to route sound. Live audio uses the selected playback loopback or recording endpoint. Every sound routed there can be processed, including voice chat or a microphone if selected or routed there. Use only streams you are authorized to process. Check your output before playing private material over speakers.
 
-For head tracking the app reads motion reports from a compatible headset or receives OpenTrack packets on this PC at 127.0.0.1 UDP port 4243. It uses yaw, pitch and roll. Other local programs can send packets to this port. Select Static for a fixed stage. Stopping audio can leave tracking active. Closing the window hides it in the tray. Choose Quit Spatial Bridge to exit.
+For head tracking the app reads motion reports from a compatible headset or receives OpenTrack packets on this PC at 127.0.0.1 UDP port 4243. It uses yaw, pitch and roll. Other local programs can send packets to this port. Select Static for a fixed stage. Stopping audio can leave tracking active. The window close button quits. Tray or Escape keeps the app running in the background.
 
 Audio and live tracking samples are processed in memory and may remain buffered until overwritten or exit. The app does not save recordings or a movement history. Windows, audio drivers, crash dumps, backups and other programs may handle data independently.
 

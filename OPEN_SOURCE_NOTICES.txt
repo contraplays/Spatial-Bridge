@@ -1,4 +1,4 @@
-Spatial Bridge 2.2.0-rc2
+Spatial Bridge 2.2.0-rc4
 Open-Source Attribution and Third-Party Notices
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays | contrabang@outlook.com

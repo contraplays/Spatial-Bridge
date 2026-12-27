@@ -1,51 +1,134 @@
-Spatial Bridge End User License Agreement
-Revision 3 | Spatial Bridge 2.2.0-rc2 | 26 December 2026
-Licensor and developer — Contraplays, Spatial Bridge Developer
-https://github.com/contraplays
-contrabang@outlook.com
+SPATIAL BRIDGE
+END USER LICENSE AGREEMENT
+Revision 4  |  Spatial Bridge 2.2.0-rc4  |  27 December 2026
+This agreement applies to RC4. Earlier releases remain governed by their own terms.
 
-Read these terms before use. Select "I agree" to accept or "Decline" to exit. You may review Privacy and Credits first. Acceptance covers this license only. Earlier releases remain governed by their own terms.
+Licensor     Contraplays, Spatial Bridge Developer
+Contact      contrabang@outlook.com
+Profile      https://github.com/contraplays
 
-1. Personal license and ownership
+IMPORTANT NOTICE BEFORE ACCEPTANCE
 
-Contraplays grants you a limited, nonexclusive, nontransferable, nonsublicensable license to install and run this release on devices you control solely for your own personal, noncommercial use. It is revocable under section 6. You may make only the copies technically necessary to install and run it, subject to the exceptions below.
+THE SOFTWARE IS PROVIDED "AS IS", WITH ALL FAULTS, INCLUDING KNOWN AND UNKNOWN DEFECTS. THE SOFTWARE MAY NOT INSTALL, START OR WORK AT ALL ON YOUR COMPUTER, EVEN IF IT MEETS THE LISTED SYSTEM REQUIREMENTS. USE IT AT YOUR OWN RISK. NO VOLUNTARY WARRANTY OR COMMITMENT TO REPAIR, UPDATE OR SUPPORT THE SOFTWARE IS GIVEN. SECTIONS 9 AND 10 APPLY SUBJECT TO RIGHTS AND REMEDIES THAT CANNOT LAWFULLY BE EXCLUDED.
 
-You may not copy, publish, share, redistribute, sell, rent, lend, sublicense, provide as a service or otherwise transfer this software or any portion of it. Business and organizational use require separate written permission. You may not modify, translate, adapt, create derivative works, extract embedded assets, reverse engineer, decompile or disassemble the software or remove ownership notices.
+1. PARTIES, SCOPE AND ACCEPTANCE
 
-The developer retains all rights in the original software and documentation that the developer owns. This license transfers no ownership or trademark rights. All rights not expressly granted are reserved. Third-party owners retain their rights. Their own terms govern their materials and take priority for those materials. See OPEN_SOURCE_NOTICES.txt.
+This End User License Agreement ("Agreement") is between the licensor identified above ("Licensor") and the individual accepting it ("you"). "Software" means the Spatial Bridge executable, original assets and accompanying documentation supplied with the release that presents this Agreement.
 
-These restrictions yield wherever applicable law protects your rights despite contract terms, including any protected rights to make necessary backups, study or test operation, correct errors or achieve interoperability under the conditions set by law.
+Read this Agreement before running the Software beyond the license screen. Sections 6 and 7 describe risks associated with use. Sections 9 and 10 disclaim warranties and limit liability, including liability for ordinary negligence.
 
-Spatial Bridge is free for personal use. One-time purchases and recurring memberships on Patreon are optional. Neither changes your software license nor guarantees specific features, updates or individual technical support. Patreon transactions and any separately described membership benefits are governed by their applicable terms.
+Select "I agree" to accept this Agreement. If you disagree, select "Decline", exit and delete your copies. Downloading the package to review these terms does not by itself constitute acceptance. The option to hide future reminders applies only to the displayed revision. Acceptance of this license does not enroll you in a paid service or constitute consent to optional data collection.
 
-2. Multiplayer and anti-cheat risk
+2. LICENSE GRANT
 
-We strongly recommend that you do not run Spatial Bridge with multiplayer games or games protected by anti-cheat software. Quit the app from the system tray before launching such games. Closing its window can leave it running.
+The Software is licensed, not sold. Subject to this Agreement, the Licensor grants you a limited, nonexclusive, nontransferable, nonsublicensable license to install and run this release on devices you control solely for your personal, noncommercial use. This license is free of charge and may be terminated under Section 12.
 
-Spatial Bridge processes Windows audio and tracking data outside the game. This design does not guarantee permission or compatibility. Game rules, detection methods and enforcement practices can change. You are responsible for checking and complying with the rules of each game, service and platform. Do not use the software to violate those rules or bypass anti-cheat controls.
+You may download, extract and make the copies reasonably necessary to install and run the Software as permitted above. You may keep one private archival copy for restoration, subject to any additional rights under Section 4. Keep all ownership and license notices intact.
 
-If you proceed, you assume the risks of anti-cheat alerts, blocks, kicks, suspensions, temporary or permanent bans, loss of account access, purchases, progress, rankings and other penalties. These consequences may occur even if you believe your use was permitted. No developer can guarantee reinstatement or recovery.
+3. RESTRICTIONS
 
-3. Audio and system risks
+Except as expressly permitted by this Agreement, separately authorized in writing by the Licensor or protected by Section 4, you may not do any of the following.
 
-Use the software at your own risk. Start with low volume. Routing or device changes can cause unexpected sounds, feedback, distortion, latency or loss of audio. Stop playback if you experience discomfort or unexpected volume changes.
+(a) Copy, publish, distribute, repackage, mirror, sell, rent, lease, lend, sublicense or otherwise transfer the Software, any part of it or your rights under this Agreement.
 
-4. No warranty
+(b) Use the Software for commercial, business or organizational purposes, provide it as a service or incorporate it into another product.
 
-To the fullest extent permitted by law, the software is provided "as is" and "as available" without any express, implied or statutory warranty, including warranties of merchantability, fitness for a particular purpose, noninfringement, accuracy, reliability or compatibility. No promise is made that the software will run without errors, defects or interruptions, that it is secure, or that defects will be corrected. No ongoing support, update or patch is promised except as required by law.
+(c) Modify, translate, adapt or create derivative works of the Software, extract its embedded assets or remove or obscure proprietary notices.
 
-5. Release and limitation of liability
+(d) Reverse engineer, decompile, disassemble or otherwise attempt to derive the Software's source code.
 
-To the fullest extent permitted by applicable law, you release the developers, contributors, copyright holders and distributors of Spatial Bridge from all claims and liabilities arising out of or related to defects, installation, use, inability to use or removal of the software, including claims based on their own ordinary negligence.
+You may share links to the official project and release pages. You may also use the Software's built-in controls to configure, calibrate and save your settings.
 
-To that same extent, none of those parties is liable under any legal theory for direct, indirect, incidental, special, consequential, exemplary or punitive damages, including those arising from anti-cheat blocks, game bans, account penalties, data loss, lost revenue, equipment damage or injury, even if advised of the possibility of such harm.
+4. OWNERSHIP, THIRD-PARTY RIGHTS AND EXCEPTIONS
 
-Nothing in this agreement excludes or limits liability or rights that cannot lawfully be excluded or limited, including applicable mandatory consumer protections. If a provision is unenforceable, the remaining provisions continue to apply to the extent allowed by law.
+The Licensor retains all rights in the original Software and documentation owned by the Licensor. No ownership or trademark rights transfer to you. All rights not expressly granted are reserved.
 
-These exclusions do not apply to fraud, gross negligence or willful misconduct. They do not limit any mandatory remedy for defective software or liability for death or personal injury where the law forbids that limit.
+Third-party materials, including the measurements used to derive the binaural filters, remain subject to their own terms. Those terms control if they conflict with this Agreement as to those materials. See OPEN_SOURCE_NOTICES.txt. This Agreement does not restrict rights granted separately for publicly hosted repository content under applicable hosting terms.
 
-6. Termination
+Nothing in this Agreement limits rights that applicable law prevents the parties from excluding by contract. These may include rights to make necessary backups, observe or test operation, correct errors or achieve interoperability, subject to the conditions imposed by law.
 
-You may end this license at any time by stopping use and deleting your copies. The developer may revoke it for a material breach, including unauthorized distribution or commercial use, by giving you notice and allowing any opportunity to cure required by law. If a cure period applies, termination takes effect only if the breach remains unresolved when it expires.
+5. EXTERNAL PRODUCTS AND SERVICES
 
-On termination, stop using the software and delete all copies under your control except as required or protected by law. Ownership, accrued rights, warranty disclaimers, liability limits and mandatory legal protections survive to the extent allowed by law.
+Spatial Bridge can interact with operating systems, drivers, virtual audio devices, headsets, tracking applications, spatial audio providers and other third-party products. You are responsible for obtaining and using those products under their applicable terms and for routing only audio you are authorized to process.
+
+The Licensor does not control third-party products, policies or updates. Compatibility may change or cease. References to third-party names describe compatibility and do not imply endorsement. Subject to Section 10, the Licensor disclaims liability for failures attributable to third-party products or services.
+
+6. MULTIPLAYER GAMES AND ANTI-CHEAT SYSTEMS
+
+WE STRONGLY RECOMMEND THAT YOU DO NOT RUN SPATIAL BRIDGE WITH MULTIPLAYER OR ANTI-CHEAT PROTECTED GAMES.
+
+Before starting such a game, right-click the Spatial Bridge system tray icon and select "Quit". The window close button quits. Tray or Escape leaves the Software running. Stopping playback can leave tracking active.
+
+Spatial Bridge processes audio and tracking data outside the game. This design does not imply approval by any publisher or anti-cheat provider. Rules, detection methods and enforcement practices may change. You are responsible for checking and following each game's and platform's rules. Do not use the Software to bypass anti-cheat controls or violate those rules.
+
+If you proceed, you risk alerts, blocks, removal from sessions, suspension, permanent bans and loss of account access, purchases, progress or rankings. The Licensor makes no assurance that use is permitted, that enforcement will not occur or that access can be restored. The limits and exceptions in Section 10 apply to these outcomes.
+
+7. AUDIO, HEAD TRACKING AND PHYSICAL SAFETY
+
+Start with low volume. Lower the volume before changing routes, devices, processing modes or speaker settings. Test at a safe level before putting on headphones or increasing volume. Routing errors or device changes can cause loud sounds, feedback, distortion, delays or loss of audio. Excessive sound levels can damage hearing.
+
+Head tracking, virtual reality and unexpected differences between sound and movement may cause discomfort, dizziness or disorientation. Stop use if this occurs. Maintain awareness of your surroundings. Do not rely on the Software for emergency alerts, medical monitoring or other safety-critical functions.
+
+8. PRE-RELEASE FEATURES, UPDATES AND SUPPORT
+
+Release candidates and features marked experimental or in development may be incomplete, unstable or inaccurate. Test your configuration before relying on it. Keep a backup of important settings.
+
+This free license grants permission to use this release. It includes no service commitment. To the fullest extent permitted by law, the Licensor has no duty under this Agreement to respond to support inquiries, investigate reports, resolve defects, restore data, maintain compatibility, provide security patches or updates, develop features, issue future releases or keep downloads available. Any assistance or update voluntarily provided creates no continuing commitment under this Agreement.
+
+The Licensor may discontinue development or distribution. No commitment is made regarding the availability, features, pricing or timing of any future release. Revised license terms apply when presented and accepted for the applicable release. They do not retroactively replace the terms of an earlier release.
+
+9. DISCLAIMER OF WARRANTIES
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND.
+
+THE LICENSOR EXPRESSLY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY OR OTHERWISE, TO THE EXTENT THEY MAY LAWFULLY BE DISCLAIMED. THIS INCLUDES WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT.
+
+THE LICENSOR DOES NOT GUARANTEE THAT THE SOFTWARE WILL INSTALL, LAUNCH OR FUNCTION AT ALL ON YOUR COMPUTER. MEETING THE LISTED SYSTEM REQUIREMENTS DOES NOT GUARANTEE OPERATION.
+
+THE LICENSOR DOES NOT WARRANT THAT THE SOFTWARE WILL MEET YOUR REQUIREMENTS, OPERATE SECURELY OR WITHOUT INTERRUPTION, BE COMPATIBLE WITH ANY PARTICULAR SYSTEM, HARDWARE, GAME OR SERVICE, OR BE ERROR-FREE. THE LICENSOR DOES NOT GUARANTEE ANY PARTICULAR AUDIO QUALITY, LATENCY OR TRACKING ACCURACY.
+
+THE SOFTWARE MAY CONTAIN KNOWN OR UNKNOWN DEFECTS AND SECURITY VULNERABILITIES. IT MAY CRASH, STOP WORKING, CORRUPT SETTINGS OR CAUSE DATA LOSS.
+
+TO THE EXTENT PERMITTED BY LAW, COMPATIBILITY LISTS, DEMONSTRATIONS, TEST RESULTS, EXAMPLES, RELEASE NOTES AND SUPPORT RESPONSES DO NOT GUARANTEE RESULTS ON YOUR SYSTEM. THE LICENSOR OFFERS NO VOLUNTARY REPAIR, REPLACEMENT OR REFUND REMEDY FOR THIS FREE LICENSE.
+
+NOTHING IN THIS SECTION LIMITS RIGHTS OR REMEDIES THAT APPLICABLE LAW DOES NOT ALLOW YOU TO WAIVE OR AFFECTS YOUR RIGHTS UNDER SEPARATE TRANSACTIONS.
+
+10. ASSUMPTION OF RISK, RELEASE AND LIMITATION OF LIABILITY
+
+BY SELECTING "I AGREE," YOU EXPRESSLY ACKNOWLEDGE THAT YOUR USE OF THE SOFTWARE IS ENTIRELY VOLUNTARY AND AT YOUR OWN RISK. YOU ASSUME THE RISKS DESCRIBED IN SECTIONS 6 THROUGH 9, SUBJECT TO THE EXCEPTIONS BELOW.
+
+IMPORTANT EXCEPTIONS. Nothing in this Agreement excludes liability for fraud, gross negligence or willful misconduct. No provision limits any right, warranty, remedy or liability that applicable law makes nonwaivable, including mandatory consumer remedies for defective software and applicable protections for death or personal injury. These exceptions govern every exclusion and release in this Agreement.
+
+SUBJECT TO THOSE EXCEPTIONS AND TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, YOU HEREBY RELEASE AND DISCHARGE THE LICENSOR, DEVELOPERS, CONTRIBUTORS, COPYRIGHT HOLDERS AND DISTRIBUTORS OF SPATIAL BRIDGE FROM ANY AND ALL CLAIMS, DEMANDS, DAMAGES, LOSSES AND LIABILITIES ARISING OUT OF OR RELATING TO DEFECTS IN THE SOFTWARE OR ITS INSTALLATION, OPERATION, MALFUNCTION, USE, FAILURE, UNAVAILABILITY, REMOVAL OR INABILITY TO USE THE SOFTWARE, INCLUDING CLAIMS ARISING FROM EACH SUCH PARTY'S OWN ORDINARY NEGLIGENCE.
+
+Subject to the same exceptions and limits, those parties disclaim liability for direct, indirect, incidental, special, consequential, exemplary or punitive damages arising from those events. This includes losses from account penalties or bans, lost purchases, crashes, data loss or corruption, lost income, equipment damage and injury. These limitations apply to claims in contract, warranty, tort or other legal theories, even if the possibility of loss was known.
+
+If an exclusion cannot lawfully apply to a particular claim, it does not apply to that claim. Other lawful limitations remain subject to Section 14.
+
+11. PRIVACY AND VOLUNTARY SUPPORT
+
+See PRIVACY.txt for information on local audio and tracking processing, saved settings, deletion, external links and communications with the developer. The privacy notice does not expand this license.
+
+Spatial Bridge does not require payment or a Patreon account. One-time purchases and recurring memberships are optional. They do not expand your software license or guarantee a feature, release date or individual technical support. Separate transaction terms, expressly offered membership benefits and mandatory consumer rights remain unaffected.
+
+12. TERM AND TERMINATION
+
+This Agreement takes effect when you accept it. You may end it at any time by ceasing use and deleting your copies. The Licensor may terminate the license for a material breach, including unauthorized redistribution or commercial use, subject to any notice and opportunity to cure required by applicable law. Where a cure period applies, termination takes effect only if the breach remains uncured when that period expires.
+
+After termination, stop using the Software and delete copies under your control, except to the extent retention is required or protected by law. Ownership provisions, accrued rights, applicable disclaimers and liability limits, dispute provisions and mandatory legal protections survive to the extent permitted by law.
+
+13. GOVERNING LAW AND DISPUTES
+
+The laws of the State of New York, United States, govern this Agreement without regard to its conflict-of-law rules, subject to applicable mandatory law. You retain any mandatory protections and rights to bring claims in courts available to you under applicable law.
+
+You may contact contrabang@outlook.com to seek an informal resolution. The parties may agree to mediation. Neither step is required before pursuing a legal remedy, and neither changes a filing deadline by itself. Each party bears its own legal fees and costs unless applicable law or a court order provides otherwise.
+
+14. GENERAL TERMS
+
+Severability. If a provision is unenforceable, the rest of this Agreement remains effective to the extent permitted by law.
+
+No waiver. Delay or failure to enforce a provision does not by itself waive the right to enforce it later.
+
+Entire agreement. This Agreement and any separate written license permissions from the Licensor constitute the entire agreement concerning your license to this release. They supersede prior understandings about that license, subject to mandatory law. This provision does not displace separate third-party licenses, payment terms, membership commitments or rights preserved in this Agreement.
+
+Contact. Send licensing, permission and dispute inquiries to contrabang@outlook.com.
