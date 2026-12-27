@@ -168,15 +168,9 @@ If you haven’t set up a virtual audio cable yet, follow the [installation guid
 
 #### Why does HDMI crackle only during live playback?
 
-Watch the numbers next to **Gaps in**, **Gaps out** and **Clips** while the sound crackles. Try one change at a time and replay the same passage.
+Check that your audio input and output use the same sample rate. We recommend **48,000 Hz (48 kHz)** on both devices, including both ends of your virtual audio cable.
 
-| If this number rises | What to try |
-|---|---|
-| Gaps in | Set both ends of the virtual cable to 48 kHz and the same number of channels. |
-| Gaps out | Check that Windows is set to 48 kHz and a speaker layout your HDMI receiver supports. Try **Test speakers** at low volume. |
-| Clips | Lower the volume in **Audio routing** by 3 dB. |
-
-If the problem continues, tell [support](SUPPORT.md) which number increased and which input and output you selected.
+**24-bit, 48,000 Hz (Studio Quality)** is recommended for both input and output where supported. Matching sample rates is more important than matching bit depth.
 
 ### Start audio
 
