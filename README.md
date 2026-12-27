@@ -12,6 +12,24 @@ Spatial Bridge connects existing audio equipment, tracking hardware and software
 
 ---
 
+## Why Did I Make This?
+
+It started with a new pair of headphones and a simple question. Could I use their built-in motion sensors to create a head-tracked spatial audio experience?
+
+The original plan was to experiment with a few command-line scripts, read the tracking data and see what I could do with it. Somewhere between getting the first sensor readings and figuring out how to rotate a 7.1 surround soundstage in real time, I accidentally ended up vibe-coding an application.
+
+As one does.
+
+The Audeze Maxwell 2 ANC is currently the only headset I own with built-in motion sensors, which is why it’s the only one with native tracking support in this version.
+
+As a Meta Quest 3 owner, it wasn’t long before I was using [OpenTrack](https://github.com/opentrack/opentrack) to retrieve tracking telemetry from SteamVR, which led me down another rabbit hole.
+
+Spatial Bridge was designed to be hardware-independent, with [OpenTrack](https://github.com/opentrack/opentrack) integration extending compatibility to other tracking devices and VR headsets. As time permits, I hope to explore native support for other IMU-equipped headphones. For now, I believe this covers most of what an enthusiast needs.
+
+What began as a little holiday coding experiment ended up as Spatial Bridge.
+
+---
+
 ## Listening Modes
 
 ### 🎧 Headphones
