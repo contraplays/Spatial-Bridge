@@ -1,6 +1,6 @@
 # Spatial Bridge FAQ
 
-For Spatial Bridge 2.4.0 RC2 on Windows. [Installation guide](README.txt) · [Troubleshooting and support](SUPPORT.md) · [Releases](https://github.com/contraplays/Spatial-Bridge/releases)
+Spatial Bridge for Windows · [Installation guide](README.txt) · [Troubleshooting and support](SUPPORT.md) · [Releases](https://github.com/contraplays/Spatial-Bridge/releases)
 
 | Tab | Jump to a control |
 |---|---|
@@ -9,9 +9,9 @@ For Spatial Bridge 2.4.0 RC2 on Windows. [Installation guide](README.txt) · [Tr
 | [Calibration](#calibration) | [Live orientation](#live-orientation) · [Guided calibration](#guided-calibration) |
 | [Settings](#settings) | [Head tracking](#head-tracking) · [Forward to OpenTrack](#forward-to-opentrack) · [Playback](#playback) · [Start at sign-in](#start-at-sign-in) · [Audio devices](#audio-devices) · [Reset notices](#reset-notices) · [Quit Spatial Bridge](#quit-spatial-bridge) |
 
-<!-- FAQ maintenance: Keep tabs and controls in app order. Add each new question under the control where the user starts. Group shared playback controls under Overview. Cross-link related controls instead of duplicating answers. Update the navigation table and preserve existing anchors when moving entries. -->
-
 ## Overview
+
+**First time here?** Choose your [listening environment](#listening-environment), select **Static** and try **Test speakers** at low volume. Once you hear the test, [connect your game or music](#audio-routing) and [choose a tracker](#tracking-source).
 
 <a name="listening-environments"></a>
 
@@ -19,77 +19,47 @@ For Spatial Bridge 2.4.0 RC2 on Windows. [Installation guide](README.txt) · [Tr
 
 #### Which listening environment should I choose?
 
-Choose based on **where you hear the audio**, even when wearing a VR headset.
+Choose the device you’ll listen through, even if you’re wearing a VR headset.
 
-- **Headphones** creates a virtual surround soundstage using stereo headphones, a Windows spatial audio renderer or a device with its own surround processing. For flat-screen gaming inside Virtual Desktop, start with **Standard** or choose **Spatial Audio Output** if you use a Windows spatial renderer.
-- **Home Theater** redistributes audio across physical surround speakers or a compatible surround soundbar as you turn your head.
+- **Headphones** — Start with **Standard** for any pair of stereo headphones.
+- **Home Theater** — Choose this for physical surround speakers or a soundbar that accepts 5.1 or 7.1 audio.
 
 #### Headphones
 
 ##### Standard (Recommended)
 
-Spatial Bridge renders stereo, 5.1 or 7.1 audio as a two-channel binaural mix for ordinary stereo headphones. Each virtual speaker has a position in three-dimensional space. As you turn your head, the speakers stay anchored in the virtual room.
+Spatial Bridge makes your headphones sound like speakers placed around you. With head tracking on, turn to the right and a voice from the screen will sound like it’s coming from your left.
 
-You can adjust each virtual speaker’s azimuth, elevation, distance and volume. The mix includes center dialogue and dedicated subwoofer effects when present in the source. No additional spatial audio software or license is required.
-
-**Best suited to**
-
-- PC gaming with stereo headphones.
-- [Flat-screen gaming inside Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop).
-- Watching movies on virtual screens using headphones.
-- Head-tracked virtual 5.1 and 7.1 surround sound.
-
-**Setup:** Select a 48 kHz stereo output. Disable Windows Spatial Sound and additional headphone surround effects to avoid processing the same audio twice.
+Choose a stereo output at **48 kHz**. Turn off Windows Spatial Sound and any extra surround effects on your headphones. You don’t need a separate spatial audio app or license.
 
 ##### Spatial Audio Output
 
-Spatial Bridge calculates each audio channel’s position relative to your head and sends directional audio objects to a compatible Windows spatial audio provider. The provider renders the final headphone mix. You can adjust virtual speaker positions in Spatial Bridge.
+Choose this if you want to keep using Windows Spatial Sound. Spatial Bridge tells Windows where each sound belongs as you move your head. Windows creates the headphone mix.
 
-**Best suited to**
-
-- Headphones using a compatible Windows spatial audio renderer.
-- [Flat-screen gaming inside Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop) with external spatial processing.
-- Listening setups where you want to keep using your existing Windows spatial audio provider.
-
-**Setup:** Enable your preferred Windows spatial audio provider on the headphone output before starting audio. External processing can affect fidelity, latency and positioning accuracy. If the provider cannot start, select **Standard** manually.
+Turn on **Spatial Sound** for your headphones in Windows before starting audio. If you hear a delay or the sound doesn’t start, try **Standard** with Spatial Sound off.
 
 ##### Built-in Surround Processing (Experimental)
 
-Spatial Bridge rotates the soundstage horizontally and sends discrete 5.1 or 7.1 PCM channels to a compatible headset or USB audio processor. The receiving device handles the final surround virtualization.
-
-**Setup:** Check that Windows offers a 5.1 or 7.1 speaker layout for the playback device. Some headsets advertised as virtual 7.1 expose only a stereo output. In that case, use **Standard** or **Spatial Audio Output**.
+Choose this if your headset handles surround sound itself. Check its speaker settings in Windows. If you can select **5.1** or **7.1**, Spatial Bridge can send separate channels to the device. If Windows offers only **Stereo**, use **Standard** or **Spatial Audio Output**, even if the headset advertises virtual 7.1.
 
 #### Home Theater
 
 ##### Dynamic Surround (Early Development)
 
-Spatial Bridge redistributes audio across your physical speakers as you turn your head. It uses horizontal rotation (yaw) and discrete 5.1 or 7.1 PCM output, including a dedicated subwoofer channel.
+Use this for seated VR, movies or simulators when you listen through physical surround speakers. As you turn, Spatial Bridge shifts the sound between speakers. For example, turn 90° to the right and dialogue moves toward the speaker you’re now facing.
 
-For example, turn 90° to the right and center dialogue moves toward your right side, so it remains in front of you as you face the new direction. With the default 7.1 layout, the right side speaker takes the center role. With 5.1, the front right and right surround speakers can blend to create a virtual center.
-
-**Best suited to**
-
-- Seated VR experiences using physical surround speakers.
-- Watching movies in VR using an existing home theater.
-- Racing and flight simulators with physical surround systems.
-- Surround soundbars and home theater systems that accept multichannel PCM.
-
-**Setup:** Match the Windows speaker configuration to your physical layout. In **Speakers**, set each speaker’s angle from your seat. Use your receiver’s calibration system for distances, timing and individual channel levels.
+Match the Windows speaker layout to your room. In **Speakers**, set each speaker’s angle as seen from your seat. Use your receiver to adjust distance and volume.
 
 #### Listening mode comparison
 
-| Feature | Standard | Spatial Audio Output | Built-in Surround Processing | Home Theater |
-|---|---|---|---|---|
-| Best for | Stereo headphones | Windows spatial renderers | Surround-capable headphones | Physical speakers |
-| Head tracking | Yes | Yes | Yes | Yes |
-| Yaw | Yes | Yes | Yes | Yes |
-| Pitch and roll | Yes | Yes | No | No |
-| Final rendering | Spatial Bridge | Windows provider | Receiving device | Physical speaker system |
-| Adjustable elevation | Yes | Yes | No | No |
-| Stereo input | Yes | Yes | Yes | Yes |
-| 5.1 / 7.1 input | Yes | Yes | Yes | Yes |
-| Output format | Binaural stereo | Spatial audio objects | Multichannel PCM | Multichannel PCM |
-| Status | Recommended | Compatibility mode | Experimental | Early development |
+All four modes accept stereo, 5.1 and 7.1 audio.
+
+| Mode | Who creates the surround effect? | Which movements affect sound? |
+|---|---|---|
+| Standard | Spatial Bridge | Turning, nodding and tilting |
+| Spatial Audio Output | Windows Spatial Sound | Turning, nodding and tilting |
+| Built-in Surround Processing | Your headset or audio device | Turning left or right |
+| Home Theater | Your physical speakers | Turning left or right |
 
 <a name="headsets-and-vr"></a>
 
@@ -101,19 +71,25 @@ For example, turn 90° to the right and center dialogue moves toward your right 
 
 **Standard** works with any stereo headphones. You can use a supported headset’s built-in motion sensor or a separate tracker. Choose **Static** to listen without head tracking.
 
-#### Why can I hear audio through my headphones but head tracking isn’t working?
+<a name="why-can-i-hear-audio-through-my-headphones-but-head-tracking-isnt-working"></a>
 
-Spatial Bridge receives audio and head movement separately. To check tracking, select your device or tracking software under **Overview → Tracking source**, then turn your head and watch **Yaw**.
+#### Why do I hear sound but get no head tracking?
 
-If the value stays fixed, check that your tracker is connected and sending movement data. If you’re using a built-in sensor, confirm that your connection supports tracking as well as audio. Open [Calibration](#calibration) to check the live readings and follow the setup instructions for your source.
+Playing audio doesn’t automatically turn on tracking. Under **Overview → Tracking source**, select your tracker and turn your head. The **Yaw** reading should change.
+
+If it stays still, open [Calibration](#calibration). Some headsets play music over Bluetooth but need a USB cable or wireless dongle for tracking.
 
 #### How do I use OpenTrack as a tracking source?
 
-For a webcam or another tracker connected to [OpenTrack](https://github.com/opentrack/opentrack), choose **Overview → Tracking source → OpenTrack** in Spatial Bridge. In OpenTrack, select your tracker as **Input**, set **Output** to **UDP over network**, enter `127.0.0.1:4243` for the same PC and press **Start**.
+If you use a webcam or another tracker through [OpenTrack](https://github.com/opentrack/opentrack), set up both apps on the same PC.
+
+1. In Spatial Bridge, choose **Overview → Tracking source → OpenTrack**.
+2. In OpenTrack, select your tracker as **Input** and **UDP over network** as **Output**.
+3. Set the address to `127.0.0.1` and the port to `4243`. Press **Start** and turn your head to check that **Yaw** changes in Spatial Bridge.
 
 #### Can I use these modes without head tracking?
 
-Yes. Select **Static** as your tracking source to keep the soundstage fixed. This is useful for conventional surround virtualization, speaker calibration, audio comparisons and games that already manage their own head-tracked audio.
+Yes. Choose **Static** to keep the soundstage fixed. Try it when testing speakers or when a game already adjusts the sound as you turn.
 
 <a name="how-do-i-use-a-quest-3-without-opentrack"></a>
 
@@ -126,14 +102,14 @@ Spatial Bridge reads your Quest 3’s head movements directly from SteamVR while
 1. Connect your Quest to the Windows PC through Virtual Desktop and its Streamer app. Start **SteamVR** and wait for the environment to load. Double-tap the left controller button to go back to the desktop.
 2. In Spatial Bridge, choose **Overview → Tracking source → SteamVR Direct**. Leave audio stopped for this check. Face the center of your virtual monitor and press **Alt+C**. Turn right and nod. Verify that **Yaw** and **Pitch** still change on Spatial Bridge’s **Overview**.
 
-If the telemetry values begin to change, Spatial Bridge is receiving live SteamVR data and you are ready to start audio processing.
+If both numbers change, Spatial Bridge is receiving your head movements from SteamVR. You’re ready to start audio.
 
-**Headphones are recommended** as Virtual Desktop Audio can take over the audio signal and deliver the unprocessed stream to the headset. Connect and select your headphones as the output for best performance.
+**We recommend headphones connected to your PC.** Virtual Desktop Audio can send the game’s sound straight to your Quest before Spatial Bridge processes it. Select your headphones as **Output** in Spatial Bridge.
 
 ##### 2. Add immersive audio
 
 1. In Windows Volume Mixer, route the game to **CABLE Input**. In Spatial Bridge, select **Loopback / CABLE Input** as the input. Use 48 kHz and disable effects on the virtual cable.
-2. Select **Headphones → Standard** and choose your connected headphones as **Output**. If you use a compatible Windows spatial renderer, choose **Spatial Audio Output**.
+2. Select **Headphones → Standard** and choose your headphones as **Output**. If you use Windows Spatial Sound, choose **Spatial Audio Output**.
 3. Start audio at low volume. Keep the game camera still and turn your head to check the soundstage.
 
 See [Audio routing](#audio-routing) if the game is silent.
@@ -142,55 +118,63 @@ See [Audio routing](#audio-routing) if the game is silent.
 
 #### Why does the sound seem to turn twice in VR?
 
-Some games already rotate their audio with the camera. Compare **Static** and **SteamVR Direct** using a stationary sound. If Static already gives the correct direction, leave it selected for that title. A movie with a fixed surround soundtrack is a useful test of Spatial Bridge’s rotation.
+Some games already move sounds when the camera turns. Stand still near a steady sound and compare **Static** with **SteamVR Direct**. If the sound stays in the right place with **Static**, use it for that game.
 
 <a name="opentrack-and-recentering"></a>
 
 ### Recenter
 
-#### Why does Spatial Bridge show 0° yaw while OpenTrack Game data still shows 40°?
+#### How do I make the screen the center again?
 
-Compare the **same axis** in all three displays while holding still. If Spatial Bridge and OpenTrack’s **Raw tracker data** both show 0°, the centered yaw reached OpenTrack. **Game data** shows the result after OpenTrack processes that input. A second center reference or an output offset can move it away from zero. Spatial Bridge sends angles over UDP. Its Recenter button does not reset OpenTrack’s profile.
+Face the middle of your screen and select **Recenter** or press **Alt+C**. If you also want to reset nodding or tilting, check **Pitch** and **Roll** under **Settings → Head tracking → Recenter axes**.
 
-To let Spatial Bridge handle centering, try these steps in a copy of your OpenTrack profile. The menu names below are from [OpenTrack 2026.1.0](https://github.com/opentrack/opentrack/blob/opentrack-2026.1.0/gui/options-dialog.ui).
+<a name="why-does-spatial-bridge-show-0-yaw-while-opentrack-game-data-still-shows-40"></a>
 
-1. Stop tracking in OpenTrack. Open **Options → Shortcuts**.
-2. Set **Centering method** to **Disabled** and clear **Center at startup**.
-3. Under **Options → Output**, set the **Custom center pose** offsets to zero. Save the profile and restart tracking.
-4. In Spatial Bridge, check **Settings → Head Tracking → Recenter axes**. Select **Yaw**, **Pitch** and **Roll** if you want all three reset.
-5. Face forward, press **Alt+C** once and hold still while any smoothing settles. Compare **Raw tracker data** and **Game data** again.
+#### Why is my camera still off-center after I press Recenter?
 
-| What you see | What to check next |
-|---|---|
-| Raw angles match Spatial Bridge, but Game data stays offset | Try a fresh OpenTrack profile with centering disabled, zero offsets and a 1:1 mapping. Temporarily disable filtering to isolate the cause. |
-| Raw angles stay frozen or disagree substantially | Turn your head to confirm the values are live. Check the UDP direction and port below, and close any other sender using that port. |
-| Both displays return near zero, but the camera stays off-center | Check the game or camera mod’s own center setting and verify it uses the selected OpenTrack output. |
+If you’re forwarding to OpenTrack, face forward and check **Yaw** in **Raw tracker data**. If it reads 0°, Spatial Bridge sent the correct angle. OpenTrack may be applying its own center to **Game data**.
 
-Small differences between live displays can come from movement, timing or rounding. A single screenshot cannot identify which profile setting caused an offset.
+To let Spatial Bridge handle centering, try these steps in a copy of your OpenTrack profile.
 
-See [Guided calibration](#guided-calibration) for tracker setup and [Head tracking](#head-tracking) to choose which axes return to center.
+1. Stop tracking in OpenTrack. Under **Options → Shortcuts**, set **Centering method** to **Disabled** and uncheck **Center at startup**.
+2. Under **Options → Output**, set **Custom center pose** values to zero. Save and restart tracking.
+3. Face forward, press **Alt+C** and check **Game data** again.
+
+If **Raw tracker data** doesn’t move, check [Forward to OpenTrack](#forward-to-opentrack). If both readings are near zero but the camera is still off-center, check the game’s own camera settings.
 
 ### Audio routing
 
-#### Test speakers works, but my game or music is silent. Where do I look first?
+#### What should I select for Input and Output?
 
-**Test speakers** generates its own sound. It checks playback without testing the live input. Start music, then follow the signal.
+**Input** is where Spatial Bridge picks up sound. **Output** is where you listen. If you use VB-CABLE, set up the audio path like this.
 
-1. **No green bars on CABLE Input in Windows?** In Windows Volume Mixer, route the game or music app to **CABLE Input**. Check its volume and mute state. Restart the player if it kept its previous device.
-2. **Windows shows activity but Spatial Bridge does not?** On Overview, select **Loopback / CABLE Input** or **Recording / CABLE Output**. Match the format at both ends, use **48 kHz**, disable enhancements and spatial sound on both cable endpoints, and leave **Listen to this device** off.
-3. **Spatial Bridge meters move but you hear nothing?** Choose your actual headphones or HDMI receiver as **Output**. End the speaker test, start live audio at low volume and check the output volume. Use **Settings → Rescan devices** if the device is missing.
+1. In **Windows Volume Mixer**, select **CABLE Input** as the output for your game or music app.
+2. In **Overview → Audio routing**, choose **Loopback / CABLE Input** as **Input**.
+3. Choose your headphones or HDMI receiver as **Output**. Start at low volume and select **Start audio**.
+
+If you haven’t set up a virtual audio cable yet, follow the [installation guide](README.txt).
+
+<a name="test-speakers-works-but-my-game-or-music-is-silent-where-do-i-look-first"></a>
+
+#### Why can I hear the speaker test but not my game or music?
+
+**Test speakers** plays its own sound. To check the game’s audio, end the test, select **Start audio** at low volume and play music or a game.
+
+1. **No movement on the Windows CABLE Input meter?** Check the [routing steps](#audio-routing), unmute the app and restart it if needed.
+2. **Windows shows sound but the Spatial Bridge meters stay still?** Set both ends of the cable to **48 kHz** with the same channel count. Disable audio enhancements and spatial sound on both ends. Leave **Listen to this device** off. If needed, try **Recording / CABLE Output** as the input.
+3. **Spatial Bridge meters move but you hear nothing?** Check your output device and volume. If your device is missing, select **Settings → Rescan devices**.
 
 #### Why does HDMI crackle only during live playback?
 
-Watch which counters **increase while you hear the problem**. Compare the same passage after each change.
+Watch the numbers next to **Gaps in**, **Gaps out** and **Clips** while the sound crackles. Try one change at a time and replay the same passage.
 
-| Counter | First check |
+| If this number rises | What to try |
 |---|---|
-| Gaps in | Match capture rates and channel counts. Compare loopback with the recording endpoint. |
-| Gaps out | The playback queue ran empty. Check the HDMI output format and compare with a low-volume speaker test. |
-| Clips | Lower Spatial Bridge gain by 3 dB and replay the passage. |
+| Gaps in | Set both ends of the virtual cable to 48 kHz and the same number of channels. |
+| Gaps out | Check that Windows is set to 48 kHz and a speaker layout your HDMI receiver supports. Try **Test speakers** at low volume. |
+| Clips | Lower the volume in **Audio routing** by 3 dB. |
 
-If it continues, include the input method, output channel count, sample rate and changing counters in your [support report](SUPPORT.md).
+If the problem continues, tell [support](SUPPORT.md) which number increased and which input and output you selected.
 
 ### Start audio
 
@@ -200,37 +184,17 @@ If it continues, include the input method, output channel count, sample rate and
 
 #### Why does Spatial Bridge display a multiplayer warning?
 
-Game publishers independently determine which third-party applications are permitted. Anti-cheat systems may also restrict legitimate software because of technical compatibility or security requirements.
+**We recommend quitting Spatial Bridge before playing multiplayer games or games with anti-cheat protection.** Each publisher sets its own rules. Compatibility is unverified, and your account could be suspended or banned.
 
-The warning exists to inform users of these uncertainties. Spatial Bridge processes audio already delivered by Windows and uses independently measured physical head orientation. It does not require access to the game's internal operations.
+If Spatial Bridge is in the Windows system tray, open its menu and select **Quit**.
 
 #### Is Spatial Bridge considered cheating software?
 
-Spatial Bridge is a spatial audio processing application designed to enhance immersion through head-tracked audio rendering.
-
-When operating exclusively as a head-tracked audio renderer, Spatial Bridge presents a comparatively low apparent policy risk because it processes Windows audio externally without modifying game files, accessing game memory, injecting code or automating gameplay.
-
-However, compatibility with individual games and anti-cheat systems remains unverified.
+Spatial Bridge uses sound from Windows and movement from your tracker. It doesn’t change game files or read game memory. Only the game publisher can tell you whether your setup is allowed.
 
 #### How is Spatial Bridge different from other audio applications?
 
-Spatial Bridge shares architectural similarities with conventional Windows audio applications such as Voicemeeter, Equalizer APO, HeSuVi and SteelSeries Sonar.
-
-Its distinguishing feature is the ability to dynamically reposition audio using physical head-tracking telemetry.
-
-| Functionality | Spatial Bridge |
-|---|---|
-| Windows audio capture | Yes |
-| External audio processing | Yes |
-| Virtual surround rendering | Yes |
-| Physical head tracking | Yes |
-| Game memory access | No |
-| Game file modification | No |
-| Game process injection | No |
-| Gameplay automation | No |
-| Enemy or footstep identification | No |
-| Proprietary kernel driver | No |
-| Optional tracking telemetry forwarding | Yes |
+Spatial Bridge adjusts where you hear sounds as you move your head. For example, a voice can stay near your virtual screen when you turn to look away.
 
 #### What do game publishers say about third-party applications?
 
@@ -242,26 +206,15 @@ Its distinguishing feature is the ability to dynamically reposition audio using 
 | Embark Studios | ARC Raiders | [Ban and Enforcement Policy](https://id.embark.games/arc-raiders/support/faq/161-ban-and-enforcement-policy) |
 | Epic Games | Fortnite | [Third-Party Software Policy](https://www.epicgames.com/help/c-34254770/c-40491939/a15028164?lang=en-US) |
 
-These policies generally address unauthorized modifications, unfair advantages, automation and interference with game integrity. None constitutes explicit approval of Spatial Bridge.
+These links explain each publisher’s rules. They don’t indicate approval of Spatial Bridge.
 
 #### Does OpenTrack forwarding change the risk?
 
-Potentially. Spatial Bridge supports two distinct use cases.
-
-- **Audio rendering:** Head orientation controls the spatial audio environment.
-- **Telemetry forwarding:** Head orientation is transmitted to external applications that may control game cameras or other functionality.
-
-The second use case introduces additional software and game-policy considerations. Users are responsible for determining whether their chosen tracking applications, camera integrations and modifications are permitted.
+It can. If you forward head movements to control a game camera, the game’s rules for camera tools and mods may also apply.
 
 #### Can you guarantee I will not receive an account ban?
 
-**No.** Spatial Bridge has not been officially certified or approved by the game publishers listed above or their anti-cheat providers.
-
-We recommend avoiding Spatial Bridge while playing multiplayer or anti-cheat-protected games. Quit the application completely before launching these games.
-
-**Use at your own risk.** The software is provided as is, without warranties. Users are responsible for complying with applicable game and platform Terms of Service. To the fullest extent permitted by law, the developers assume no liability for restrictions, suspensions, bans or other enforcement actions.
-
-See the [End User License Agreement](https://github.com/contraplays/Spatial-Bridge/blob/main/EULA.txt) for complete terms.
+**No.** Use Spatial Bridge at your own risk. You’re responsible for following the rules of your game and platform. See the [End User License Agreement](EULA.txt) for the full terms.
 
 <a name="speakers-and-surround"></a>
 
@@ -271,28 +224,26 @@ See the [End User License Agreement](https://github.com/contraplays/Spatial-Brid
 
 #### Does 7.1 input mean the game is sending surround? What happens to center and LFE?
 
-An eight-channel device can still carry stereo. Select a 5.1 or 7.1 speaker mix in the game, match the Windows layout and check individual channel meters during playback. Spatial Bridge cannot recover discrete channels after another app mixes them down.
+No. **7.1** tells you how many channels the device can carry. The game might still be sending stereo. Choose **5.1** or **7.1** in both the game and Windows, then watch the individual speaker meters during play.
 
-**Standard** includes center dialogue and the low-frequency effects (LFE) channel in the stereo headphone mix. **Home Theater** sends discrete multichannel PCM to a compatible output. Check the receiver’s bass management if the subwoofer is quiet.
+The **center** channel often carries dialogue. **LFE** carries low bass effects. **Standard** includes both in your headphone mix when the game supplies them. **Home Theater** keeps a separate subwoofer channel. If the subwoofer is quiet, check the bass settings on your receiver.
 
 ### Speaker position
 
 #### Why does Speakers show only Angle? Where are elevation, distance and trim?
 
-The controls depend on the listening mode. **Angle** is the horizontal direction, also called azimuth.
+The controls depend on your listening mode.
 
-| Mode | Speaker controls |
-|---|---|
-| Headphones → Standard or Spatial Audio Output | Virtual speaker azimuth, elevation, distance and trim |
-| Headphones → Built-in Surround Processing or Home Theater → Dynamic Surround | Horizontal speaker angles |
+- **Standard** and **Spatial Audio Output** let you change a virtual speaker’s direction (**azimuth**), height (**elevation**), distance and volume (**trim**).
+- **Built-in Surround Processing** and **Home Theater** let you adjust **Angle**, the direction of each speaker to your left or right.
 
-For the full virtual layout, select **Overview → Headphones → Standard**, then reopen **Speakers**. For physical speakers, use receiver calibration for distance, timing and level corrections.
+For all four controls, choose **Overview → Headphones → Standard**, then reopen **Speakers**.
 
 #### Why does my home theater play mostly through the center?
 
-Start with **Static → Test speakers** at low volume. Check each speaker separately. If channels play in the wrong places, verify the HDMI device and Windows speaker configuration. A 5.1 output should expose six channels and a 7.1 output eight. A stereo-only endpoint cannot deliver discrete surround.
+Choose **Static** as your tracking source and run **Test speakers** at low volume. If sounds come from the wrong places, select the correct HDMI device in Windows and check that its speaker layout matches your room.
 
-If the test passes, check which input meters move during live playback. To test rotation, simulate a **+90°** turn with the center test signal. With the default 7.1 layout it should move toward the right side speaker. With 5.1 it can blend across the right front and surround speakers. Select **Live** afterward.
+If the test sounds right, check [whether your game is sending surround sound](#51-and-71). To test a right turn, play the center test sound and select **+90°**. With the default 7.1 layout, you should hear it on your right. With 5.1, you may hear it between the front right and right surround speakers. Select **Live** when you finish.
 
 ## Calibration
 
@@ -300,7 +251,13 @@ If the test passes, check which input meters move during live playback. To test 
 
 #### How do I check that my tracker is working?
 
-Select your **Tracking source** on **Overview**, then open **Calibration**. Turn left and right to check yaw, nod to check pitch and tilt your head sideways to check roll. You can leave audio stopped. **Static** keeps the stage fixed.
+Choose a tracker under **Overview → Tracking source** and open **Calibration**. You can leave audio stopped.
+
+| Move your head | Watch this reading |
+|---|---|
+| Turn left and right | Yaw |
+| Nod up and down | Pitch |
+| Tilt one ear toward your shoulder | Roll |
 
 ### Guided calibration
 
@@ -308,37 +265,43 @@ Select your **Tracking source** on **Overview**, then open **Calibration**. Turn
 
 #### How do I calibrate a headset with a built-in motion sensor?
 
-Select your supported headset under **Overview → Tracking source**. If your dongle has a PC mode, select it. For a wired USB connection, use a data cable. Some headsets support Bluetooth audio but require USB or a dongle for tracking. Close other tools using the sensor.
+Select your headset under **Overview → Tracking source**. If your dongle has a PC mode, select it. For a wired connection, use a USB data cable. Close other apps using the sensor.
 
-If **Guided calibration** prompts you to nod, follow these steps.
+If **Guided calibration** asks you to nod, follow these steps.
 
-Face the screen and hold still. Select **Begin calibration**, nod down slowly about 20°, then return to center and pause. Check your movement and select **Finish**. Select **Use yaw only** to skip the nod if you only need left and right rotation.
+1. Face the screen, hold still and select **Begin calibration**.
+2. Nod down slowly about 20°, then return to center and pause.
+3. Check that the readings follow your movements and select **Finish**.
+
+If you only need left and right turns, select **Use yaw only** to skip the nod.
 
 #### What should I do if Calibration says “Waiting for OpenTrack”?
 
-When **OpenTrack** is the tracking source, set its output to **UDP over network**. On the same PC, send to `127.0.0.1` on port `4243` with 1:1 rotation. Start tracking, face forward and select **Recenter**. To send data in the opposite direction, see [Forward to OpenTrack](#forward-to-opentrack).
+Check the [OpenTrack input setup](#how-do-i-use-opentrack-as-a-tracking-source). Make sure OpenTrack is running and sending to port **4243**. Once the readings move, face forward and select **Recenter**.
 
 #### How do I set a fixed front direction with SteamVR Direct?
 
 Start SteamVR and put on the headset. Once **Calibration** shows that Spatial Bridge is receiving headset orientation, face your virtual screen and press **Alt+C**. Turn off [Auto-center](#head-tracking) to keep that direction fixed.
 
-If tracking is unavailable, check **Calibration** for a status or error code. Keep `openvr_api.dll` beside the EXE. After SteamVR reconnects, check center again. Spatial Bridge recentering leaves your SteamVR play space unchanged.
+If the readings stay still, check that SteamVR sees your headset. Make sure you extracted the entire download into one folder. After reconnecting, face forward and recenter again.
 
 ## Settings
 
 ### Head tracking
 
-#### Why did my view drift, or move back to center while I was looking sideways?
+<a name="why-did-my-view-drift-or-move-back-to-center-while-i-was-looking-sideways"></a>
 
-With **Auto-center** enabled in Headphones mode, holding any direction steady for 10 seconds starts a 2.5-second correction. Turning interrupts it. A long look to the side can become the new center, including when audio is stopped. Turn Auto-center off for a fixed VR reference, or select only **Yaw** to correct horizontal drift.
+#### Why does my view move back to center when I look sideways?
 
-Manual and automatic centering use the same checked axes. If **Alt+C** is unavailable, use **Recenter** on Overview or in the tray menu. Check for a keyboard shortcut conflict and restart Spatial Bridge after freeing the shortcut.
+With **Auto-center** on in Headphones mode, holding any direction steady for 10 seconds makes it your new center. The adjustment takes 2.5 seconds. Turning interrupts it. This also works when audio is stopped.
+
+Turn **Auto-center** off if you often look sideways for a while, especially in VR. To correct only left or right drift, leave just **Yaw** checked under **Recenter axes**. The same choices apply to **Recenter** and **Alt+C**.
 
 ### Forward to OpenTrack
 
 #### Can I use tracking without starting audio?
 
-Yes. Select a direct source, enable forwarding and check **Raw tracker data** in OpenTrack. You can leave audio stopped and skip the virtual cable. Only yaw, pitch and roll are forwarded. X, Y and Z stay at zero. Adjust camera sensitivity in OpenTrack. Forwarding starts off each time Spatial Bridge launches.
+Yes. Leave audio stopped and follow the steps below. You don’t need a virtual audio cable for camera control alone.
 
 <a name="which-direction-should-i-send-tracking-data"></a>
 
@@ -346,24 +309,24 @@ Yes. Select a direct source, enable forwarding and check **Raw tracker data** in
 
 #### How do I forward head movements to a camera mod or another program?
 
-1. Under **Overview → Tracking source**, select **SteamVR Direct** or a supported headset with native tracking. In **Settings**, enable **Forward to OpenTrack**. For both apps on the same PC, leave **Destination** at `127.0.0.1:4242`.
-2. In OpenTrack, select **UDP over network** as **Input**, set port **4242** and choose the **Output** your target supports. For example, select **freetrack 2.0 Enhanced** if the mod calls for FreeTrack. Enable the matching head-tracking option in the game or mod.
-3. For a camera that only pans and tilts, open **Options → Output → Axis assignment**. Set the **Yaw** source to **Yaw**, **Pitch** to **Pitch** and **Roll** to **Disabled**. Disable **X**, **Y** and **Z** as well for rotation only. These settings leave Spatial Bridge’s audio tracking unchanged.
-4. Press **Start** in OpenTrack. Turn, nod and tilt. **Raw tracker data** should reflect all three rotations. **Game data** should show yaw and pitch with roll at zero. Adjust camera sensitivity under **Mapping** so you can look around without turning away from the virtual screen.
+1. In Spatial Bridge, select **SteamVR Direct** or a supported headset under **Overview → Tracking source**.
+2. In OpenTrack, choose **UDP over network** as **Input** and set the port to **4242**. Choose the **Output** your game or mod requires, then press **Start**.
+3. In Spatial Bridge, open **Settings**. For the same PC, leave **Destination** at `127.0.0.1:4242`. Turn on **Forward to OpenTrack**.
+4. Turn your head and check that **Raw tracker data** changes in OpenTrack. Use **Mapping** to adjust camera sensitivity. If the camera is off-center, see [Recenter](#recenter).
 
-**If the camera is off-center**, follow [OpenTrack and recentering](#opentrack-and-recentering). If Game data moves but the camera does not, check the receiving program’s supported protocol and profile. If audio turns twice when the camera moves, compare with forwarding off to isolate the game’s own audio rotation.
+For a camera that only pans and tilts, open **Options → Output → Axis assignment** in OpenTrack. Keep **Yaw** and **Pitch** enabled and disable **Roll**. This leaves headphone tracking unchanged.
 
-Use this setup with compatible offline games. Avoid multiplayer and anti-cheat-protected titles.
+Forwarding starts off each time you launch Spatial Bridge. It’s unavailable when **Tracking source** is **OpenTrack** or **Static**. For a second PC, use only a trusted local network. Enter that PC’s address and port in **Destination**, save, then turn forwarding back on.
 
-Use one direction at a time. Forwarding is unavailable with **OpenTrack** input or **Static**. For a local receiver, keep the default destination **127.0.0.1:4242**. For a second PC, set **Settings → Destination** to its private LAN address and listening port. UDP is unencrypted. Saving a destination turns forwarding off, so enable it again.
+Use camera control with compatible offline games. See the [multiplayer warning](#why-does-spatial-bridge-display-a-multiplayer-warning).
 
 ### Playback
 
 #### Why does direct playback sound different? Should I enable another spatial effect?
 
-**Standard** creates a binaural stereo mix. Disable additional headphone spatial processing in this mode. For a comparison with stereo music, turn off early reflections and try **Settings → Stereo bypass**. Bypass applies only to stereo sources.
+**Standard** makes your headphones sound like speakers around you. Leave extra surround effects off so the sound isn’t processed twice. To compare with ordinary stereo music, turn off **Early reflections** under **Speakers** and try **Settings → Stereo bypass**. Bypass only affects stereo sources.
 
-**Spatial Audio Output** requires a compatible Windows spatial provider enabled on the selected headphone output. **Built-in Surround Processing** requires a device that accepts multichannel PCM. Keep effects off on the virtual cable in every mode.
+If you want Windows to handle spatial sound, choose **Spatial Audio Output** instead. Leave effects off on both ends of the virtual cable in every mode.
 
 <a name="updates-and-startup"></a>
 
@@ -371,7 +334,9 @@ Use one direction at a time. Forwarding is unavailable with **OpenTrack** input 
 
 #### Do my settings survive a restart? Why is tracking still active after Stop audio?
 
-Saved preferences carry over. A fresh launch starts with audio and forwarding off. **Stop audio** stops playback while tracking can continue. **Tray** or **Esc** keeps the current session running. To end the session, choose **Quit Spatial Bridge** or close the window with **X** in this release.
+Yes. Spatial Bridge saves your preferences. Audio and forwarding start off each time you launch the app, including at Windows sign-in.
+
+**Stop audio** stops playback. Tracking can continue for camera control. Turn off **Forward to OpenTrack** to stop sending head movements. **Tray** or **Esc** keeps the session running in the background. To exit, select **Quit Spatial Bridge** or close the window with **X**.
 
 ### Audio devices
 
@@ -379,13 +344,13 @@ Use **Windows Sound** to check your devices and **Rescan devices** to refresh th
 
 ### Reset notices
 
-See [Why does Spatial Bridge display a multiplayer warning?](#why-does-spatial-bridge-display-a-multiplayer-warning) for the notice shown when you start audio.
+Select **Reset notices** to see previously dismissed messages again, including the [multiplayer warning](#why-does-spatial-bridge-display-a-multiplayer-warning) the next time you start audio.
 
 ### Quit Spatial Bridge
 
 #### I downloaded an update. Why do I still see the old version?
 
-Quit the old copy from its tray menu, extract the entire **Portable.zip** into a new folder and run the versioned EXE there. Check the title bar and any pinned shortcuts. GitHub’s automatic source archives contain the public documentation. The Windows executable is in the [portable release](https://github.com/contraplays/Spatial-Bridge/releases).
+Quit the old copy from the Windows system tray. Download the **Portable.zip** file from [Releases](https://github.com/contraplays/Spatial-Bridge/releases), extract the whole folder and open Spatial Bridge from there. Check the version in the title bar and update any pinned shortcuts.
 
 ---
 
