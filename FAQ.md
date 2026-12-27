@@ -214,14 +214,16 @@ The **center** channel often carries dialogue. **LFE** carries low bass effects.
 
 ### Speaker position
 
-#### Why does Speakers show only Angle? Where are elevation, distance and trim?
+<a name="why-does-speakers-show-only-angle-where-are-elevation-distance-and-trim"></a>
 
-The controls depend on your listening mode.
+#### Why are some speaker adjustments unavailable?
 
-- **Standard** and **Spatial Audio Output** let you change a virtual speaker’s direction (**azimuth**), height (**elevation**), distance and volume (**trim**).
-- **Built-in Surround Processing** and **Home Theater** let you adjust **Angle**, the direction of each speaker to your left or right.
+Available controls depend on whether Spatial Bridge is positioning virtual speakers or routing audio to physical speakers.
 
-For all four controls, choose **Overview → Headphones → Standard**, then reopen **Speakers**.
+- **Standard** and **Spatial Audio Output** allow you to adjust each virtual speaker’s direction (azimuth), height (elevation), distance and volume (trim).
+- **Built-in Surround Processing** and **Home Theater** allow you to adjust speaker angles to match your listening environment. Distance, volume and other calibration settings should be managed through your headset’s surround processor, AV receiver or sound system.
+
+Physical speakers should be calibrated using your equipment’s own calibration tools.
 
 #### Why does my home theater play mostly through the center?
 
