@@ -1,77 +1,165 @@
 # Spatial Bridge
 
-I built Spatial Bridge after trying a new pair of headphones and wondering why dialogue sounded faint and surround effects were hard to place. I wanted to hear what would happen if I could put a set of virtual speakers around my desk and turn my head between them.
+*Real-time, head-tracked spatial audio for headphones and home theaters.*
 
-**Imagine someone speaking from the center of your screen.** With head tracking on and headphones in Standard mode, turn your head to the right. You should hear the voice to your left, as though the speaker stayed by the screen.
+Spatial Bridge is a hardware-independent spatial audio engine that combines stereo, 5.1 and 7.1 audio streams with motion data from compatible devices and head-tracking applications to dynamically position sound in three-dimensional space.
 
-Spatial Bridge takes stereo, 5.1 or 7.1 audio from a Windows game or media app and adjusts what you hear as you move. You can use everyday stereo headphones, or rotate the sound across your home theater speakers as you turn.
+Spatial Bridge delivers immersive binaural 3D audio through standard stereo headphones and supports 3D headphones with built-in surround processing. It can also send audio and positional information to compatible third-party spatial renderers or dynamically redistribute audio across surround soundbars and home theater systems.
 
-**[Download Spatial Bridge for Windows x64](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.2.0-rc2/Spatial-Bridge-v2.2.0-rc2-Portable.zip)** · [Release notes and checksum](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.2.0-rc2) · [Full setup guide](README.txt)
+Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-Free for personal use. **2.2.0 RC2** is an unsigned public release candidate for Windows 10 (1607 or newer) and Windows 11, 64-bit. Hardware testing is ongoing.
+**[Download Spatial Bridge](https://github.com/contraplays/Spatial-Bridge/releases)** · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.2.0-rc2) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt)
 
-> [!WARNING]
-> **Playing multiplayer?** We recommend closing Spatial Bridge before launching multiplayer or anti-cheat protected games. It processes audio outside the game and does not inject code into the game. That doesn’t guarantee a publisher allows it or that anti-cheat software won’t block it. Check the game’s rules. If you use it anyway, you do so at your own risk, including possible suspension or a permanent ban.
->
-> To exit completely, right-click the tray icon and choose **Quit**. Closing the window leaves it running.
+---
 
-## Hear it for yourself
+## Listening Modes
 
-You can try the built-in speaker test without a tracker, a virtual cable or a running game.
+### 🎧 Headphones
 
-1. Extract the ZIP. Quit any older copy from the system tray, then run `SpatialBridge-2.2.0-rc2.exe`. Start with the volume low. You don’t need Python or an earlier version.
-2. On **Overview**, choose **Headphones → Standard** and select your headphones under **Output**. If you’re using physical surround speakers, choose **Home Theater** and your receiver instead.
-3. Set **Tracking source** to **Static**. Click **Test speakers**, then select **C** for the center channel.
-4. Try **0°**, **+90°** and **−90°**. These buttons simulate turning your head. In Standard mode, a simulated right turn should move the pulse to your left. In Home Theater, it should move to your right. Choose **Live** to clear the simulated angle and **Return to live** to end the test.
+#### Standard — Recommended
 
-## Which audio mode should I use?
+Experience immersive, head-tracked binaural 3D audio through any stereo headphones. Spatial Bridge handles all spatial rendering, preserving directional cues, center dialogue and low-frequency effects without requiring additional spatial audio software or licenses.
 
-### Headphones
+#### Spatial Audio Output — Compatibility Mode
 
-There are three ways to listen. **Start with Standard** if you’re unsure.
+Provides audio and positional information to compatible third-party spatial audio renderers through the Windows Spatial Audio interface. Spatial Bridge handles head tracking and spatial positioning while the selected renderer produces the final headphone mix.
 
-| Mode | What it does | When to choose it |
-| --- | --- | --- |
-| **Standard** | Spatial Bridge creates a two-channel binaural mix. It uses small differences in what reaches each ear to give sounds direction. Surround mixes keep the center dialogue and low-frequency effects. | For ordinary stereo headphones. Set the output to 48 kHz and turn off other spatial effects to avoid processing the sound twice. |
-| **Spatial Audio Output** | Spatial Bridge sends sounds and their positions to a compatible Windows spatial audio provider, which creates the headphone mix. | If you prefer your Windows spatial audio provider. Enable it on the headphone output first. If positioning or sound quality suffers, switch back to Standard. |
-| **Built-in Surround Processing (Experimental)** | Spatial Bridge rotates the surround channels and sends them to your headset’s own processor. | If Windows lets you configure the headset as a 5.1 or 7.1 playback device. A headset that appears only as stereo can use Standard. |
+#### Built-in Surround Processing (Experimental)
 
-### Home Theater
+Delivers dynamically repositioned 5.1 or 7.1 surround audio to headphones equipped with compatible built-in surround processing. The headphone device must expose a multichannel audio interface to Windows.
 
-**Dynamic Surround** moves the soundstage in the direction you turn. Imagine wearing a VR headset and looking 90° to the right. On a typical 7.1 system, the right side speaker takes over the center dialogue. On 5.1, you may hear a blend of the front and surround speakers.
+### 🔊 Home Theater — Early Development
 
-This mode follows left and right turns only. You’ll need a receiver or sound device that accepts 5.1 or 7.1 uncompressed audio (PCM) at 48 kHz. Open **Speakers** to match the on-screen layout to your room.
+Transform your existing surround system into a head-tracked spatial audio environment. Spatial Bridge dynamically redistributes audio across physical speakers as you turn, retaining discrete surround output, center dialogue and dedicated subwoofer effects.
 
-## What can track my head?
+Particularly suited for seated VR experiences, including racing simulators, flight simulators and watching movies in virtual theaters. Enjoy the immersion of virtual reality with the power, fidelity and physical bass response of your existing home theater system.
 
-| Tracking source | What you need | How to connect |
-| --- | --- | --- |
-| **Maxwell Direct** | A compatible Audeze Maxwell 2 ANC headset with built-in motion sensors. The Xbox/PC dongle is supported. | Set the paired dongle to **PC**, or remove it and use a USB data cable. Bluetooth alone won’t provide tracking. In **Calibration**, face forward, select **Begin calibration**, nod down about 20°, return to center and select **Finish**. |
-| **[OpenTrack](https://github.com/opentrack/opentrack)** | A tracker that already works in OpenTrack. This can include a VR headset such as Quest 3 if your PC setup feeds its movement into OpenTrack. | In OpenTrack, select your tracker as **Input** and **UDP over network** as **Output**. Send to `127.0.0.1` on port `4243` and click **Start**. In Spatial Bridge, choose **OpenTrack**, face forward and click **Recenter**. |
-| **Static** | No tracker needed. | Use it to set up your speakers, compare tracking on and off, or let the game handle positioning. Spatial Bridge won’t respond to head movement. |
+As you turn your head, the soundstage follows your orientation, allowing physical surround speakers to complement your virtual environment.
 
-For OpenTrack, start with a 1:1 rotation profile. If a game already turns its audio when you move your head, try **Static** to check whether the sound is rotating twice.
+Supports 5.1 and 7.1 surround soundbars and home theater systems through compatible multichannel audio connections, including HDMI.
 
-## Connect a game, movie or music app
+---
 
-Spatial Bridge works with apps that can send sound to a Windows playback device. A virtual audio cable carries that sound into Spatial Bridge. Your headphones or speakers play the result.
+## Supported Tracking Sources
 
-1. **Set up the cable.** If you don’t already have a virtual audio device, install [VB-CABLE](https://vb-audio.com/Cable/) and restart Windows.
-2. **Route your app.** In the app’s audio settings or Windows Volume Mixer, choose **CABLE Input** as its playback device. For surround, choose a 5.1 or 7.1 speaker mix in the game when available.
-3. **Match the format.** Set the cable to 48 kHz and match the channel layout to the source. Disable audio enhancements and spatial sound on both cable ends. Leave **Listen to this device** off.
-4. **Connect Spatial Bridge.** On **Overview**, set **Input** to **Loopback / CABLE Input** and **Output** to your actual headphones or receiver. Select your tracking source.
-5. **Press Start audio** and play something. The meters along the bottom show which channels are active.
+### Maxwell Direct
 
-**No sound?** Check whether the meters move. If they’re flat, confirm the app is playing to **CABLE Input** and restart it after changing devices. If the meters move, check the selected **Output** and its volume. [More troubleshooting](SUPPORT.md)
+Native head tracking using the built-in inertial measurement unit (IMU) of compatible Audeze Maxwell 2 ANC headphones.
 
-Choosing 7.1 in Windows won’t bring back separate center or surround channels if the game has already mixed them down to stereo.
+- Direct communication with the headset's motion sensors.
+- Wireless USB dongle or wired USB connectivity.
+- Integrated calibration and automatic drift correction.
+- No additional tracking software required.
 
-## Help shape Spatial Bridge
+### [OpenTrack](https://github.com/opentrack/opentrack)
 
-Have a headset you’d like to see supported, or a setup that works especially well? [Share your setup or request a feature](https://github.com/contraplays/Spatial-Bridge/issues). Please [report security concerns privately](SECURITY.md).
+Integrates with OpenTrack, expanding compatibility to a wide range of external head-tracking solutions.
 
-Enjoying Spatial Bridge? [Support development with a one-time contribution on Patreon](https://www.patreon.com/cw/u4449480/shop). All features and releases remain free for personal, noncommercial use.
+- VR headsets, including Meta Quest devices with compatible tracking configurations.
+- Webcam-based head tracking.
+- Infrared and optical tracking devices.
+- Compatible third-party motion tracking applications.
 
-Spatial Bridge is proprietary software. [License](EULA.txt) · [Privacy](PRIVACY.txt) · [Third-party notices](OPEN_SOURCE_NOTICES.txt) · [Release history](CHANGELOG.md)
+### Static
 
-— Contraplays
+Maintains a fixed soundstage without responding to head movement. Ideal for speaker calibration, audio testing, conventional spatial playback and games that already manage their own positional audio.
+
+---
+
+## System Requirements
+
+| Component | Requirements |
+|---|---|
+| Operating system | Windows 10 or Windows 11 (64-bit) |
+| Audio format | 48 kHz PCM |
+| Supported inputs | Stereo, 5.1 and 7.1 |
+| Headphone output | Stereo or compatible multichannel headphones |
+| Home theater output | 5.1 or 7.1 multichannel audio |
+| Virtual audio device | [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) or compatible alternative |
+| Head tracking | Compatible motion sensors or [OpenTrack](https://github.com/opentrack/opentrack) |
+| Internet connection | Not required for normal operation |
+
+Spatial Bridge is portable and requires no separate Python installation. Standard binaural rendering requires no additional spatial audio licenses.
+
+---
+
+## Getting Started
+
+1. Download and extract the latest portable release.
+2. Install a compatible virtual audio cable if one is not already available.
+3. Launch Spatial Bridge.
+4. Select your listening environment and preferred audio mode.
+5. Configure your virtual audio input and physical playback device.
+6. Select and calibrate your tracking source.
+7. Route your game or application's audio through the virtual audio cable.
+8. Select **Start Audio**.
+
+For optimal results, configure all audio devices at 48 kHz and disable unnecessary audio enhancements on the virtual audio cable.
+
+[Detailed Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [Troubleshooting](https://github.com/contraplays/Spatial-Bridge/blob/main/SUPPORT.md)
+
+---
+
+## ⚠️ Multiplayer and Anti-Cheat Notice
+
+Spatial Bridge operates independently of games, using Windows audio interfaces and external tracking data. It does not inject code into games, modify game files or access game memory.
+
+However, compatibility with anti-cheat systems cannot be guaranteed. Game publishers may impose restrictions on third-party applications, regardless of their intended functionality.
+
+We recommend avoiding use with multiplayer and anti-cheat-protected games. Always review the applicable game's terms of service before use.
+
+**Use at your own risk.** The developer makes no claims and assumes no responsibility for account restrictions, suspensions, bans or other enforcement actions.
+
+---
+
+## Privacy
+
+Spatial Bridge processes audio and head-tracking data locally on your computer.
+
+- No developer telemetry.
+- No audio recording.
+- No mandatory accounts.
+- No advertisements.
+- No mandatory internet connection.
+
+Audio and motion data are processed in real time and are not transmitted to the developer.
+
+---
+
+## Support Development
+
+**Enjoying Spatial Bridge?**
+
+Support its continued development with a one-time contribution. Your support helps improve audio quality, expand hardware compatibility and develop new features.
+
+### [♥ Support the Developer on Patreon](https://www.patreon.com/cw/u4449480/shop)
+
+Spatial Bridge will remain free for personal use. All features and releases remain available regardless of financial contributions.
+
+---
+
+## Release Status
+
+**v2.2.0 RC2 — Public Release Candidate**
+
+Spatial Bridge is currently undergoing public testing. Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
+
+Feedback, feature requests and compatibility reports are welcome.
+
+[Report an Issue](https://github.com/contraplays/Spatial-Bridge/issues) · [View Changelog](https://github.com/contraplays/Spatial-Bridge/blob/main/CHANGELOG.md)
+
+---
+
+## License and Attribution
+
+Spatial Bridge is proprietary software distributed free of charge for personal, noncommercial use.
+
+All product names, logos, brands, trademarks and registered trademarks belong to their respective owners. References to third-party products are solely for identification and compatibility purposes.
+
+Spatial Bridge is independently developed and is not affiliated with, sponsored by or endorsed by any referenced manufacturer or software provider.
+
+[End User License Agreement](https://github.com/contraplays/Spatial-Bridge/blob/main/EULA.txt) · [Privacy Policy](https://github.com/contraplays/Spatial-Bridge/blob/main/PRIVACY.txt) · [Third-Party Notices](https://github.com/contraplays/Spatial-Bridge/blob/main/OPEN_SOURCE_NOTICES.txt)
+
+---
+
+*Developed by [Contraplays](https://github.com/contraplays)*
