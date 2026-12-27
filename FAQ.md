@@ -126,10 +126,16 @@ You can play a regular Windows game on a virtual monitor in **[Virtual Desktop](
 
 ##### 1. Check tracking on the virtual monitor
 
-1. Connect your Quest to the Windows PC through Virtual Desktop and its Streamer app. Start **SteamVR** and confirm it shows the headset as tracked. A desktop stream alone is insufficient.
-2. In Spatial Bridge, choose **Overview → Tracking source → SteamVR Direct**. Leave audio stopped for this check. Face the center of your virtual monitor and press **Alt+C**.
-3. Open the game in its normal flat-screen mode. Use **Switch to Desktop** in Virtual Desktop if needed, keeping SteamVR running. With the virtual monitor visible, turn right and nod. Verify that **Yaw** and **Pitch** still change on Spatial Bridge’s Overview.
-4. If the angles freeze in desktop view, return to the SteamVR view through Virtual Desktop. Open the SteamVR dashboard and display the desktop or game window on **Theater Screen**. Check the angles again. Spatial Bridge requires a live SteamVR pose in the view you use to play.
+1. Connect your Quest to your Windows PC through Virtual Desktop and its Streamer app. Start **SteamVR** and wait for the VR environment to load.
+2. Double-tap the **menu button on the left controller** to return to the desktop. Leave SteamVR running.
+3. In Spatial Bridge, choose **Overview → Tracking source → SteamVR Direct**. Leave audio stopped for this check.
+4. Face the center of your virtual monitor and press **Alt+C** to recenter. Turn your head to the right, then nod. On **Overview**, check that **Yaw** changes as you turn and **Pitch** changes as you nod.
+
+If both values change, Spatial Bridge is receiving live SteamVR tracking data. You’re ready to start audio processing.
+
+**We recommend headphones connected to your PC.** Virtual Desktop Audio can take over playback and send the unprocessed audio directly to your Quest. To hear the processed mix, connect your headphones to the PC and select them under **Overview → Audio routing → Output** in Spatial Bridge.
+
+**If only some angles return to zero**, open **Settings → Head tracking → Recenter axes**. Check **Yaw**, **Pitch** and **Roll** to reset all three, or select just the axes you want to center. The same selection applies to **Auto-center** and manual recentering with **Alt+C**.
 
 For a fixed front direction, turn **Auto-center** off. Otherwise, holding a sideways glance for 10 seconds can shift your reference. Use **Alt+C** again after moving the virtual monitor.
 
