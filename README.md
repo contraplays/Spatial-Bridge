@@ -10,7 +10,7 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge v2.3.0 RC4 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.3.0-rc4/Spatial-Bridge-v2.3.0-rc4-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.3.0-rc4) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**[Download Spatial Bridge v2.4.0 RC2 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.4.0-rc2/Spatial-Bridge-v2.4.0-rc2-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.4.0-rc2) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 ---
 
@@ -22,7 +22,7 @@ The original plan was to experiment with a few command-line scripts, read the tr
 
 As one does.
 
-The Audeze Maxwell 2 ANC is currently the only headset I own with built-in motion sensors, which is why it’s the only one with native tracking support in this version.
+The Audeze Maxwell 2 ANC was the pair of headphones I had on hand, so it was the first model I built native tracking for.
 
 As a Meta Quest 3 owner, it wasn’t long before I was using [OpenTrack](https://github.com/opentrack/opentrack) to retrieve tracking telemetry from SteamVR, which led me down another rabbit hole.
 
@@ -62,7 +62,7 @@ Supports 5.1 and 7.1 surround soundbars and home theater systems through compati
 
 ## Supported Tracking Sources
 
-### Maxwell Direct
+### Audeze Maxwell 2 ANC
 
 Native head tracking using the built-in inertial measurement unit (IMU) of compatible Audeze Maxwell 2 ANC headphones.
 
@@ -70,6 +70,12 @@ Native head tracking using the built-in inertial measurement unit (IMU) of compa
 - Wireless USB dongle or wired USB connectivity.
 - Integrated calibration and automatic drift correction.
 - No additional tracking software required.
+
+### SteamVR Direct (Experimental)
+
+Spatial Bridge can read yaw, pitch and roll directly from a headset tracked by SteamVR on your PC. OpenTrack is optional. For Meta Quest 3, connect to your PC and confirm SteamVR sees the headset before selecting **SteamVR Direct**.
+
+Face forward and press **Alt+C**. Leave **Auto-center** off if you want the soundstage to stay fixed during long turns. Spatial Bridge uses rotation only and leaves your SteamVR play space unchanged.
 
 ### [OpenTrack](https://github.com/opentrack/opentrack)
 
@@ -96,7 +102,7 @@ Maintains a fixed soundstage without responding to head movement. Ideal for spea
 | Headphone output | Stereo or compatible multichannel headphones |
 | Home theater output | 5.1 or 7.1 multichannel audio |
 | Virtual audio device | [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) or compatible alternative |
-| Head tracking | Compatible motion sensors or [OpenTrack](https://github.com/opentrack/opentrack) |
+| Head tracking | Audeze Maxwell 2 ANC, a headset tracked by SteamVR on PC, or [OpenTrack](https://github.com/opentrack/opentrack) |
 | Internet connection | Not required for normal operation |
 
 Spatial Bridge is portable and requires no separate Python installation. Standard binaural rendering requires no additional spatial audio licenses.
@@ -105,7 +111,7 @@ Spatial Bridge is portable and requires no separate Python installation. Standar
 
 ## Getting Started
 
-1. Download and extract the latest portable release.
+1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR Direct.
 2. Install a compatible virtual audio cable if one is not already available.
 3. Launch Spatial Bridge.
 4. Select your listening environment and preferred audio mode.
@@ -134,7 +140,7 @@ We recommend avoiding use with multiplayer and anti-cheat-protected games. Alway
 
 ## Privacy
 
-Spatial Bridge processes audio and head-tracking data locally on your computer.
+Spatial Bridge processes audio and head-tracking data locally on your computer. Optional OpenTrack forwarding sends only head angles and zeroed position fields over unencrypted UDP. It defaults to this PC and can be configured for a trusted private network.
 
 - No developer telemetry.
 - No audio recording.
@@ -160,9 +166,9 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**v2.3.0 RC4 — Public Release Candidate**
+**v2.4.0 RC2 — Public Release Candidate**
 
-You can now forward Maxwell Direct tracking to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
+You can forward tracking from **SteamVR Direct** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
 
 Spatial Bridge is currently undergoing public testing. Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
 
