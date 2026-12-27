@@ -1,0 +1,39 @@
+Spatial Bridge Privacy Policy
+Version 2.2.0-rc2 | 26 December 2026
+Contraplays — Spatial Bridge Developer
+https://github.com/contraplays
+Privacy and support requests — contrabang@outlook.com
+
+What reaches the developer?
+
+Spatial Bridge does not collect information for the developer or transmit your audio, head movements, device information or preferences to us. There is no account, advertising, usage analytics, automatic crash reporting or automatic update check in the app. We do not sell your information, use it for targeted advertising, build profiles or make automated decisions about you. Emailing us separately discloses the information you choose to send.
+
+What happens on your PC?
+
+The app checks Windows audio devices, formats, identifiers and compatible headset interfaces to route sound. Live audio uses the selected playback loopback or recording endpoint. Every sound routed there can be processed, including voice chat or a microphone if selected or routed there. Use only streams you are authorized to process. Check your output before playing private material over speakers.
+
+For head tracking the app reads motion reports from a compatible headset or receives OpenTrack packets on this PC at 127.0.0.1 UDP port 4243. It uses yaw, pitch and roll. Other local programs can send packets to this port. Select Static for a fixed stage. Stopping audio can leave tracking active. Closing the window hides it in the tray. Choose Quit Spatial Bridge to exit.
+
+Audio and live tracking samples are processed in memory and may remain buffered until overwritten or exit. The app does not save recordings or a movement history. Windows, audio drivers, crash dumps, backups and other programs may handle data independently.
+
+Saved preferences and deletion
+
+The app stores settings in %LOCALAPPDATA%\Spatial Bridge (or a relative Spatial Bridge folder if the local profile path is unavailable). v21.bin can include hashes of device identifiers, calibration, audio levels, routing, tracking and interface preferences. Hashing does not guarantee anonymity. If you hide a notice after accepting it, hide-eula.txt or hide-multiplayer.txt stores a marker for that version of the notice. Older versions may leave accepted-eula.txt. Settings > Reset notices clears current suppression choices. No choices are sent to the developer.
+
+Start at sign-in saves the program path in the Spatial Bridge value under HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run. Local settings persist across restarts and upgrades until changed or removed. To erase them, disable Start at sign-in, quit from the tray and delete the Spatial Bridge settings folder. Delete the extracted program separately to uninstall. We cannot access or erase your local files remotely.
+
+External services
+
+Choosing Support on Patreon opens a fixed link in your browser. The app adds no identifiers or diagnostics. Patreon handles account and payment information under its own privacy policy. If you contribute or join, the developer may receive your profile name, email, payment amount, membership status and messages through Patreon to manage support, respond to requests and maintain required records. These records are separate from the app and may be retained for the duration of membership and as needed for accounting and legal obligations. Contact us about developer-held records and Patreon about your platform account. No Patreon account is needed for Spatial Bridge.
+
+If you approve opening the VB-Audio site, your browser contacts that provider. Visiting GitHub or another external site may reveal your IP address and browser details to that site. These sites, Windows and independently installed tracking and audio products have their own privacy practices.
+
+Contacting us and your choices
+
+Contraplays handles messages you send. Your address, message, attachments and email headers may be processed through Microsoft Outlook to answer questions, resolve problems or handle rights requests. You do not have to email us to use the app. Without contact details or necessary context we may be unable to respond. Avoid sending recordings, passwords, account identifiers or other people's information. We share correspondence only as needed for email delivery, legal obligations or the establishment, exercise or defense of claims.
+
+Where the GDPR applies, we rely on legitimate interests in responding to inquiries and troubleshooting, contractual necessity where handling a request is necessary to perform our agreement with you, and legal obligations for required responses. We retain correspondence only while needed to resolve and follow up on the matter, document compliance where necessary or deal with legal claims. We then delete it. Email services may process messages outside your country. Contact us for details about applicable transfer safeguards and how to obtain a copy.
+
+Depending on applicable law, you may request access, correction, deletion, restriction and portability where available, object to processing based on legitimate interests and complain to a supervisory authority, including where you live or work. Email us with the request and enough information to locate the correspondence. We may need limited verification. No consent to optional data collection is required to accept the license.
+
+This policy describes this release. Review the accompanying policy when installing a new version.

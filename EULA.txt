@@ -1,0 +1,51 @@
+Spatial Bridge End User License Agreement
+Revision 3 | Spatial Bridge 2.2.0-rc2 | 26 December 2026
+Licensor and developer — Contraplays, Spatial Bridge Developer
+https://github.com/contraplays
+contrabang@outlook.com
+
+Read these terms before use. Select "I agree" to accept or "Decline" to exit. You may review Privacy and Credits first. Acceptance covers this license only. Earlier releases remain governed by their own terms.
+
+1. Personal license and ownership
+
+Contraplays grants you a limited, nonexclusive, nontransferable, nonsublicensable license to install and run this release on devices you control solely for your own personal, noncommercial use. It is revocable under section 6. You may make only the copies technically necessary to install and run it, subject to the exceptions below.
+
+You may not copy, publish, share, redistribute, sell, rent, lend, sublicense, provide as a service or otherwise transfer this software or any portion of it. Business and organizational use require separate written permission. You may not modify, translate, adapt, create derivative works, extract embedded assets, reverse engineer, decompile or disassemble the software or remove ownership notices.
+
+The developer retains all rights in the original software and documentation that the developer owns. This license transfers no ownership or trademark rights. All rights not expressly granted are reserved. Third-party owners retain their rights. Their own terms govern their materials and take priority for those materials. See OPEN_SOURCE_NOTICES.txt.
+
+These restrictions yield wherever applicable law protects your rights despite contract terms, including any protected rights to make necessary backups, study or test operation, correct errors or achieve interoperability under the conditions set by law.
+
+Spatial Bridge is free for personal use. One-time purchases and recurring memberships on Patreon are optional. Neither changes your software license nor guarantees specific features, updates or individual technical support. Patreon transactions and any separately described membership benefits are governed by their applicable terms.
+
+2. Multiplayer and anti-cheat risk
+
+We strongly recommend that you do not run Spatial Bridge with multiplayer games or games protected by anti-cheat software. Quit the app from the system tray before launching such games. Closing its window can leave it running.
+
+Spatial Bridge processes Windows audio and tracking data outside the game. This design does not guarantee permission or compatibility. Game rules, detection methods and enforcement practices can change. You are responsible for checking and complying with the rules of each game, service and platform. Do not use the software to violate those rules or bypass anti-cheat controls.
+
+If you proceed, you assume the risks of anti-cheat alerts, blocks, kicks, suspensions, temporary or permanent bans, loss of account access, purchases, progress, rankings and other penalties. These consequences may occur even if you believe your use was permitted. No developer can guarantee reinstatement or recovery.
+
+3. Audio and system risks
+
+Use the software at your own risk. Start with low volume. Routing or device changes can cause unexpected sounds, feedback, distortion, latency or loss of audio. Stop playback if you experience discomfort or unexpected volume changes.
+
+4. No warranty
+
+To the fullest extent permitted by law, the software is provided "as is" and "as available" without any express, implied or statutory warranty, including warranties of merchantability, fitness for a particular purpose, noninfringement, accuracy, reliability or compatibility. No promise is made that the software will run without errors, defects or interruptions, that it is secure, or that defects will be corrected. No ongoing support, update or patch is promised except as required by law.
+
+5. Release and limitation of liability
+
+To the fullest extent permitted by applicable law, you release the developers, contributors, copyright holders and distributors of Spatial Bridge from all claims and liabilities arising out of or related to defects, installation, use, inability to use or removal of the software, including claims based on their own ordinary negligence.
+
+To that same extent, none of those parties is liable under any legal theory for direct, indirect, incidental, special, consequential, exemplary or punitive damages, including those arising from anti-cheat blocks, game bans, account penalties, data loss, lost revenue, equipment damage or injury, even if advised of the possibility of such harm.
+
+Nothing in this agreement excludes or limits liability or rights that cannot lawfully be excluded or limited, including applicable mandatory consumer protections. If a provision is unenforceable, the remaining provisions continue to apply to the extent allowed by law.
+
+These exclusions do not apply to fraud, gross negligence or willful misconduct. They do not limit any mandatory remedy for defective software or liability for death or personal injury where the law forbids that limit.
+
+6. Termination
+
+You may end this license at any time by stopping use and deleting your copies. The developer may revoke it for a material breach, including unauthorized distribution or commercial use, by giving you notice and allowing any opportunity to cure required by law. If a cure period applies, termination takes effect only if the breach remains unresolved when it expires.
+
+On termination, stop using the software and delete all copies under your control except as required or protected by law. Ownership, accrued rights, warranty disclaimers, liability limits and mandatory legal protections survive to the extent allowed by law.
