@@ -180,19 +180,13 @@ Check that your audio input and output use the same sample rate. We recommend **
 
 #### Why does Spatial Bridge display a multiplayer warning?
 
-Spatial Bridge processes audio that Windows has already received from your game and uses your tracker to measure how you move your head. It does this outside the game, without modifying game files or accessing game memory.
+Spatial Bridge uses audio from Windows and movement from your head tracker to adjust where you hear sounds as you turn. It works outside the game, without modifying game files or accessing game memory.
 
-Each publisher decides which third-party applications it allows. Anti-cheat systems can also block otherwise legitimate software for security or compatibility reasons. We haven’t verified how individual games and their anti-cheat systems handle Spatial Bridge, so we can’t rule out a block, account suspension or permanent ban.
+Each publisher decides which third-party applications it allows. Compatibility with individual games and their anti-cheat systems is unverified. If you also forward head movements through OpenTrack to control a camera, the game’s rules for camera tools and mods may apply.
+
+**Spatial Bridge is provided “as is,” without any guarantee of compatibility.** You use it at your own risk and are responsible for following the rules of your game and platform. Those rules may carry penalties, including account suspension or a permanent ban. See the [End User License Agreement](EULA.txt) for the full terms.
 
 **We recommend quitting Spatial Bridge before playing multiplayer games or games with anti-cheat protection.** If the app is running in the Windows system tray, open its menu and select **Quit**.
-
-#### Is Spatial Bridge considered cheating software?
-
-Spatial Bridge uses sound from Windows and movement from your tracker. It doesn’t change game files or read game memory. Only the game publisher can tell you whether your setup is allowed.
-
-#### How is Spatial Bridge different from other audio applications?
-
-Spatial Bridge adjusts where you hear sounds as you move your head. For example, a voice can stay near your virtual screen when you turn to look away.
 
 #### What do game publishers say about third-party applications?
 
@@ -205,14 +199,6 @@ Spatial Bridge adjusts where you hear sounds as you move your head. For example,
 | Epic Games | Fortnite | [Third-Party Software Policy](https://www.epicgames.com/help/c-34254770/c-40491939/a15028164?lang=en-US) |
 
 These links explain each publisher’s rules. They don’t indicate approval of Spatial Bridge.
-
-#### Does OpenTrack forwarding change the risk?
-
-It can. If you forward head movements to control a game camera, the game’s rules for camera tools and mods may also apply.
-
-#### Can you guarantee I will not receive an account ban?
-
-**No.** Use Spatial Bridge at your own risk. You’re responsible for following the rules of your game and platform. See the [End User License Agreement](EULA.txt) for the full terms.
 
 <a name="speakers-and-surround"></a>
 
