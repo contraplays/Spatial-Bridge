@@ -1,0 +1,133 @@
+# Spatial Bridge FAQ
+
+For Spatial Bridge 2.4.0 RC2 on Windows. [Installation guide](README.txt) · [Troubleshooting and support](SUPPORT.md) · [Releases](https://github.com/contraplays/Spatial-Bridge/releases)
+
+[OpenTrack and recentering](#opentrack-and-recentering) · [Headsets and VR](#headsets-and-vr) · [Audio routing](#audio-routing) · [Speakers and surround](#speakers-and-surround) · [Updates and startup](#updates-and-startup)
+
+## OpenTrack and recentering
+
+### Why does Spatial Bridge show 0° yaw while OpenTrack Game data still shows 40°?
+
+Compare the **same axis** in all three displays while holding still. If Spatial Bridge and OpenTrack’s **Raw tracker data** both show 0°, the centered yaw reached OpenTrack. **Game data** shows the result after OpenTrack processes that input. A second center reference or an output offset can move it away from zero. Spatial Bridge sends angles over UDP. Its Recenter button does not reset OpenTrack’s profile.
+
+To let Spatial Bridge handle centering, try these steps in a copy of your OpenTrack profile. The menu names below are from [OpenTrack 2026.1.0](https://github.com/opentrack/opentrack/blob/opentrack-2026.1.0/gui/options-dialog.ui).
+
+1. Stop tracking in OpenTrack. Open **Options → Shortcuts**.
+2. Set **Centering method** to **Disabled** and clear **Center at startup**.
+3. Under **Options → Output**, set the **Custom center pose** offsets to zero. Save the profile and restart tracking.
+4. In Spatial Bridge, check **Settings → Head Tracking → Recenter axes**. Select **Yaw**, **Pitch** and **Roll** if you want all three reset.
+5. Face forward, press **Alt+C** once and hold still while any smoothing settles. Compare **Raw tracker data** and **Game data** again.
+
+| What you see | What to check next |
+|---|---|
+| Raw angles match Spatial Bridge, but Game data stays offset | Try a fresh OpenTrack profile with centering disabled, zero offsets and a 1:1 mapping. Temporarily disable filtering to isolate the cause. |
+| Raw angles stay frozen or disagree substantially | Turn your head to confirm the values are live. Check the UDP direction and port below, and close any other sender using that port. |
+| Both displays return near zero, but the camera stays off-center | Check the game or camera mod’s own center setting and verify it uses the selected OpenTrack output. |
+
+Small differences between live displays can come from movement, timing or rounding. A single screenshot cannot identify which profile setting caused an offset.
+
+### Which direction should I send tracking data?
+
+| Goal | Spatial Bridge | OpenTrack |
+|---|---|---|
+| Use a Maxwell 2 ANC or SteamVR headset to drive a camera | Select **Audeze Maxwell 2 ANC** or **SteamVR Direct**. Enable **Settings → Forward to OpenTrack**. | Select **UDP over network** as the **input**, listen on port **4242** by default, choose the output your game supports and press **Start**. |
+| Use a webcam or another OpenTrack tracker to rotate audio | Select **OpenTrack** as the tracking source. | Select your tracker as the input. Set **UDP over network** as the **output** to **127.0.0.1:4243** and press **Start**. |
+
+Use one direction at a time. Forwarding is unavailable with **OpenTrack** input or **Static**. For a local receiver, keep the default destination **127.0.0.1:4242**. For a second PC, set **Settings → Destination** to its private LAN address and listening port. UDP is unencrypted. Saving a destination turns forwarding off, so enable it again.
+
+### Can I use tracking without starting audio?
+
+Yes. Select a direct source, enable forwarding and check **Raw tracker data** in OpenTrack. You can leave audio stopped and skip the virtual cable. Only yaw, pitch and roll are forwarded. X, Y and Z stay at zero. Adjust camera sensitivity in OpenTrack. Forwarding starts off each time Spatial Bridge launches.
+
+### Why did my view drift, or move back to center while I was looking sideways?
+
+With **Auto-center** enabled in Headphones mode, holding any direction steady for 10 seconds starts a 2.5-second correction. Turning interrupts it. A long look to the side can become the new center, including when audio is stopped. Turn Auto-center off for a fixed VR reference, or select only **Yaw** to correct horizontal drift.
+
+Manual and automatic centering use the same checked axes. If **Alt+C** is unavailable, use **Recenter** on Overview or in the tray menu. Check for a keyboard shortcut conflict and restart Spatial Bridge after freeing the shortcut.
+
+## Headsets and VR
+
+### Do I need special headphones? Why is my Maxwell playing audio without tracking?
+
+**Standard** works with ordinary stereo headphones. Tracking can come from a different device. Choose **Static** to listen without tracking.
+
+The direct headphone input is **Audeze Maxwell 2 ANC**, previously called Maxwell Direct. For a dongle, select PC mode. For wired USB, remove the dongle and use a data cable. Bluetooth audio alone does not provide this USB tracking connection. Close other tools using the sensor. Run **Calibration** and complete the nod step for pitch and roll.
+
+### How do I use a Quest 3 without OpenTrack?
+
+Connect the headset to your PC and confirm that SteamVR shows it as tracked. Select **SteamVR Direct**, face forward and press **Alt+C**. Check the angles before starting audio. A standalone Quest session alone does not supply a PC SteamVR pose.
+
+If tracking is unavailable, check **Calibration** for a status or error code. Keep `openvr_api.dll` beside the EXE. After SteamVR reconnects, check center again. Spatial Bridge recentering leaves your SteamVR play space unchanged.
+
+### Why does the sound seem to turn twice in VR?
+
+Some games already rotate their audio with the camera. Compare **Static** and **SteamVR Direct** using a stationary sound. If Static already gives the correct direction, leave it selected for that title. A movie with a fixed surround soundtrack is a useful test of Spatial Bridge’s rotation.
+
+## Audio routing
+
+### Test speakers works, but my game or music is silent. Where do I look first?
+
+**Test speakers** generates its own sound. It checks playback without testing the live input. Start music, then follow the signal.
+
+1. **No green bars on CABLE Input in Windows?** In Windows Volume Mixer, route the game or music app to **CABLE Input**. Check its volume and mute state. Restart the player if it kept its previous device.
+2. **Windows shows activity but Spatial Bridge does not?** On Overview, select **Loopback / CABLE Input** or **Recording / CABLE Output**. Match the format at both ends, use **48 kHz**, disable enhancements and spatial sound on both cable endpoints, and leave **Listen to this device** off.
+3. **Spatial Bridge meters move but you hear nothing?** Choose your actual headphones or HDMI receiver as **Output**. End the speaker test, start live audio at low volume and check the output volume. Use **Settings → Rescan devices** if the device is missing.
+
+### Why does direct playback sound different? Should I enable another spatial effect?
+
+**Standard** creates a binaural stereo mix. Disable additional headphone spatial processing in this mode. For a comparison with stereo music, turn off early reflections and try **Settings → Stereo bypass**. Bypass applies only to stereo sources.
+
+**Spatial Audio Output** requires a compatible Windows spatial provider enabled on the selected headphone output. **Built-in Surround Processing** requires a device that accepts multichannel PCM. Keep effects off on the virtual cable in every mode.
+
+## Speakers and surround
+
+### Why does Speakers show only Angle? Where are elevation, distance and trim?
+
+The controls depend on the listening mode. **Angle** is the horizontal direction, also called azimuth.
+
+| Mode | Speaker controls |
+|---|---|
+| Headphones → Standard or Spatial Audio Output | Virtual speaker azimuth, elevation, distance and trim |
+| Headphones → Built-in Surround Processing or Home Theater → Dynamic Surround | Horizontal speaker angles |
+
+For the full virtual layout, select **Overview → Headphones → Standard**, then reopen **Speakers**. For physical speakers, use receiver calibration for distance, timing and level corrections.
+
+### Does 7.1 input mean the game is sending surround? What happens to center and LFE?
+
+An eight-channel device can still carry stereo. Select a 5.1 or 7.1 speaker mix in the game, match the Windows layout and check individual channel meters during playback. Spatial Bridge cannot recover discrete channels after another app mixes them down.
+
+**Standard** includes center dialogue and the low-frequency effects (LFE) channel in the stereo headphone mix. **Home Theater** sends discrete multichannel PCM to a compatible output. Check the receiver’s bass management if the subwoofer is quiet.
+
+### Why does my home theater play mostly through the center?
+
+Start with **Static → Test speakers** at low volume. Check each speaker separately. If channels play in the wrong places, verify the HDMI device and Windows speaker configuration. A 5.1 output should expose six channels and a 7.1 output eight. A stereo-only endpoint cannot deliver discrete surround.
+
+If the test passes, check which input meters move during live playback. To test rotation, simulate a **+90°** turn with the center test signal. With the default 7.1 layout it should move toward the right side speaker. With 5.1 it can blend across the right front and surround speakers. Select **Live** afterward.
+
+### Why does HDMI crackle only during live playback?
+
+Watch which counters **increase while you hear the problem**. Compare the same passage after each change.
+
+| Counter | First check |
+|---|---|
+| Gaps in | Match capture rates and channel counts. Compare loopback with the recording endpoint. |
+| Gaps out | The playback queue ran empty. Check the HDMI output format and compare with a low-volume speaker test. |
+| Clips | Lower Spatial Bridge gain by 3 dB and replay the passage. |
+
+If it continues, include the input method, output channel count, sample rate and changing counters in your [support report](SUPPORT.md).
+
+## Updates and startup
+
+### I downloaded an update. Why do I still see the old version?
+
+Quit the old copy from its tray menu, extract the entire **Portable.zip** into a new folder and run the versioned EXE there. Check the title bar and any pinned shortcuts. GitHub’s automatic source archives contain the public documentation. The Windows executable is in the [portable release](https://github.com/contraplays/Spatial-Bridge/releases).
+
+### Do my settings survive a restart? Why is tracking still active after Stop audio?
+
+Saved preferences carry over. A fresh launch starts with audio and forwarding off. **Stop audio** stops playback while tracking can continue. **Tray** or **Esc** keeps the current session running. To end the session, choose **Quit Spatial Bridge** or close the window with **X** in this release.
+
+### Can I use Spatial Bridge in multiplayer games?
+
+Avoid multiplayer and anti-cheat-protected games. Compatibility is unverified, and restrictions or bans are possible. Quit Spatial Bridge from the tray before launching these games. See the [license](EULA.txt).
+
+Still stuck? [Check support options](SUPPORT.md). GitHub issues are public. Leave out private logs, account details, recordings and serial numbers.

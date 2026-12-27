@@ -10,7 +10,7 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge v2.4.0 RC2 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.4.0-rc2/Spatial-Bridge-v2.4.0-rc2-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.4.0-rc2) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**[Download Spatial Bridge v2.4.0 RC2 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.4.0-rc2/Spatial-Bridge-v2.4.0-rc2-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.4.0-rc2) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 ---
 
@@ -122,7 +122,7 @@ Spatial Bridge is portable and requires no separate Python installation. Standar
 
 For optimal results, configure all audio devices at 48 kHz and disable unnecessary audio enhancements on the virtual audio cable.
 
-[Detailed Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [Troubleshooting](https://github.com/contraplays/Spatial-Bridge/blob/main/SUPPORT.md)
+[Detailed Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [Troubleshooting](https://github.com/contraplays/Spatial-Bridge/blob/main/SUPPORT.md)
 
 ---
 

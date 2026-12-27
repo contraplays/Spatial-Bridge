@@ -6,6 +6,8 @@
 
 ## Before reporting
 
+Start with the [Spatial Bridge FAQ](FAQ.md) for [OpenTrack recentering](FAQ.md#opentrack-and-recentering), [SteamVR setup](FAQ.md#headsets-and-vr), [silent playback](FAQ.md#audio-routing) and [surround sound](FAQ.md#speakers-and-surround).
+
 Read the [setup guide](README.txt) first. For silence, check the Windows playback meters on the virtual cable, disable enhancements at both ends and verify the selected physical output. For a missing surround channel, check the Windows speaker layout and run Test speakers in Static mode. For tracking issues, check the selected source and recenter.
 
 ## Private requests
