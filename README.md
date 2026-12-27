@@ -2,6 +2,8 @@
 
 *Real-time, head-tracked spatial audio for headphones and home theaters.*
 
+![Spatial Bridge 2.1.8 Overview showing a 7.1 soundstage, Standard headphone mode and OpenTrack connected](assets/spatial-bridge-overview-2.1.8.webp)
+
 Spatial Bridge is a hardware-independent spatial audio engine that combines stereo, 5.1 and 7.1 audio streams with motion data from compatible devices and head-tracking applications to dynamically position sound in three-dimensional space.
 
 Spatial Bridge delivers immersive binaural 3D audio through standard stereo headphones and supports 3D headphones with built-in surround processing. It can also send audio and positional information to compatible third-party spatial renderers or dynamically redistribute audio across surround soundbars and home theater systems.
