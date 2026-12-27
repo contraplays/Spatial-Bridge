@@ -182,7 +182,7 @@ Check that your audio input and output use the same sample rate. We recommend **
 
 Spatial Bridge uses audio from Windows and movement from your head tracker to adjust where you hear sounds as you turn. It works outside the game, without modifying game files or accessing game memory.
 
-Each publisher decides which third-party applications it allows. Compatibility with individual games and their anti-cheat systems is unverified. If you also forward head movements through OpenTrack to control a camera, the game’s rules for camera tools and mods may apply.
+Compatibility with individual games and their anti-cheat systems has not been independently verified. The use of third-party applications is subject to each publisher’s respective policies and Terms of Service.
 
 **Spatial Bridge is provided “as is,” without any guarantee of compatibility.** You use it at your own risk and are responsible for following the rules of your game and platform. Those rules may carry penalties, including account suspension or a permanent ban. See the [End User License Agreement](EULA.txt) for the full terms.
 
