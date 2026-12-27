@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement to Spatial Bridge.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Omit personal details, serial numbers, recordings and private logs. [Report vulnerabilities privately](https://github.com/contraplays/Spatial-Bridge/security/advisories/new).
+  - type: textarea
+    id: goal
+    attributes:
+      label: "What are you trying to do?"
+      description: "Describe the listening setup or task you want to improve."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "How should Spatial Bridge behave?"
+      description: "Describe your preferred result."
+    validations:
+      required: true

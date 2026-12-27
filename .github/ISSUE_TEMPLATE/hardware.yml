@@ -1,0 +1,36 @@
+name: Hardware compatibility
+description: Share a working setup or a device compatibility problem.
+title: "[Hardware] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Omit personal details, serial numbers, recordings and private logs. [Report vulnerabilities privately](https://github.com/contraplays/Spatial-Bridge/security/advisories/new).
+  - type: input
+    id: device
+    attributes:
+      label: "Device model and connection"
+      description: "Include the manufacturer and connection type. Omit serial numbers."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Spatial Bridge and Windows versions"
+      description: "Include the release candidate number if shown."
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Audio and tracking setup"
+      description: "Include the listening mode, tracking source, connection, channel layout and sample rate if known."
+    validations:
+      required: false
+  - type: textarea
+    id: result
+    attributes:
+      label: "What worked or failed?"
+      description: "Describe what you tested and any settings that made a difference."
+    validations:
+      required: true

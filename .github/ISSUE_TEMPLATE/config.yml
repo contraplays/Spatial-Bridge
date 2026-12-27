@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/contraplays/Spatial-Bridge/security/advisories/new
+    about: Share security concerns directly with maintainers.
+  - name: Privacy requests
+    url: https://github.com/contraplays/Spatial-Bridge/blob/main/PRIVACY.txt
+    about: Use the private contact in the privacy policy.

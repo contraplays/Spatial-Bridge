@@ -17,7 +17,12 @@ All features and releases are free for personal use.
 
 Personal, noncommercial use only. Do not redistribute.
 Contraplays — Spatial Bridge Developer | https://github.com/contraplays
-Contact contrabang@outlook.com for privacy or license questions.
+For bugs, feature requests and hardware reports, use GitHub Issues.
+https://github.com/contraplays/Spatial-Bridge/issues/new/choose
+Reports are public. Omit personal details, recordings and private logs.
+Report security vulnerabilities privately at
+https://github.com/contraplays/Spatial-Bridge/security/advisories/new
+For private inquiries, see the contacts in PRIVACY.txt and EULA.txt.
 See PRIVACY.txt for local storage and deletion instructions.
 See OPEN_SOURCE_NOTICES.txt for data attribution and third-party terms.
 Use Privacy or Credits in the license window before accepting.

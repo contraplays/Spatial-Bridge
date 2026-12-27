@@ -1,0 +1,43 @@
+name: Bug report
+description: Report audio, tracking, setup or application problems.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Omit personal details, serial numbers, recordings and private logs. [Report vulnerabilities privately](https://github.com/contraplays/Spatial-Bridge/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: "Spatial Bridge and Windows versions"
+      description: "Include the release candidate number if shown."
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: "What happened?"
+      description: "Describe what you expected and what happened instead."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can we reproduce it?"
+      description: "List the steps or describe when the problem occurs."
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Audio and tracking setup"
+      description: "Include the listening mode, tracking source, connection, channel layout and sample rate if known."
+    validations:
+      required: false
+  - type: textarea
+    id: test
+    attributes:
+      label: "Speaker test result"
+      description: "If relevant, compare Test speakers in Static mode with live playback."
+    validations:
+      required: false

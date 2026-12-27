@@ -1,5 +1,7 @@
 # Security reports
 
-Email contrabang@outlook.com with the subject “Spatial Bridge security report”. Include the affected version, expected behavior, impact and minimal steps to reproduce. Avoid sharing secrets or personal data. Please keep reports out of public issues while they are investigated.
+[Report a vulnerability privately through GitHub](https://github.com/contraplays/Spatial-Bridge/security/advisories/new). Include the affected version, impact and minimal steps to reproduce. Leave out credentials and personal data. Keep vulnerability details out of public issues.
 
-For release integrity, compare the portable ZIP against SHA256SUMS.txt from the same release using Get-FileHash in PowerShell. A matching checksum checks file integrity. It does not authenticate the publisher.
+For routine audio, tracking or installation problems, [use GitHub Issues](https://github.com/contraplays/Spatial-Bridge/issues/new/choose).
+
+To check a portable ZIP, compare its PowerShell `Get-FileHash` result with the SHA-256 digest on the corresponding [release page](https://github.com/contraplays/Spatial-Bridge/releases). A matching digest checks file integrity. It does not authenticate the publisher.

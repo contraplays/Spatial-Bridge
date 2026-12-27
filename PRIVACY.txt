@@ -2,7 +2,7 @@ Spatial Bridge Privacy Policy
 Version 2.2.0-rc4 | 26 December 2026
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays
-Privacy and support requests — contrabang@outlook.com
+Privacy requests — contrabang@outlook.com
 
 What reaches the developer?
 
@@ -30,7 +30,9 @@ If you approve opening the VB-Audio site, your browser contacts that provider. V
 
 Contacting us and your choices
 
-Contraplays handles messages you send. Your address, message, attachments and email headers may be processed through Microsoft Outlook to answer questions, resolve problems or handle rights requests. You do not have to email us to use the app. Without contact details or necessary context we may be unable to respond. Avoid sending recordings, passwords, account identifiers or other people's information. We share correspondence only as needed for email delivery, legal obligations or the establishment, exercise or defense of claims.
+General support is available through GitHub Issues. Your GitHub username, issue text, comments and attachments are public. Others can copy them. Leave out personal details, recordings and private logs. Use GitHub private vulnerability reporting for security concerns and the email above for privacy requests.
+
+Contraplays handles email messages you send. Your address, message, attachments and email headers may be processed through Microsoft Outlook to answer questions, resolve problems or handle rights requests. You do not have to email us to use the app. Without contact details or necessary context we may be unable to respond. Avoid sending recordings, passwords, account identifiers or other people's information. We share correspondence only as needed for email delivery, legal obligations or the establishment, exercise or defense of claims.
 
 Where the GDPR applies, we rely on legitimate interests in responding to inquiries and troubleshooting, contractual necessity where handling a request is necessary to perform our agreement with you, and legal obligations for required responses. We retain correspondence only while needed to resolve and follow up on the matter, document compliance where necessary or deal with legal claims. We then delete it. Email services may process messages outside your country. Contact us for details about applicable transfer safeguards and how to obtain a copy.
 

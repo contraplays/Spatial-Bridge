@@ -164,9 +164,9 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 Spatial Bridge is currently undergoing public testing. Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
 
-Feedback, feature requests and compatibility reports are welcome.
+Use GitHub Issues for bugs, feature requests and hardware compatibility reports. Issues are public. [Report security vulnerabilities privately](SECURITY.md).
 
-[Report an Issue](https://github.com/contraplays/Spatial-Bridge/issues) · [View Changelog](https://github.com/contraplays/Spatial-Bridge/blob/main/CHANGELOG.md)
+[Report an Issue](https://github.com/contraplays/Spatial-Bridge/issues/new/choose) · [View Changelog](https://github.com/contraplays/Spatial-Bridge/blob/main/CHANGELOG.md)
 
 ---
 
