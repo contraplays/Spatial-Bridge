@@ -2,7 +2,7 @@
 
 For Spatial Bridge 2.4.0 RC2 on Windows. [Installation guide](README.txt) · [Troubleshooting and support](SUPPORT.md) · [Releases](https://github.com/contraplays/Spatial-Bridge/releases)
 
-[OpenTrack and recentering](#opentrack-and-recentering) · [Headsets and VR](#headsets-and-vr) · [Audio routing](#audio-routing) · [Speakers and surround](#speakers-and-surround) · [Updates and startup](#updates-and-startup)
+[OpenTrack and recentering](#opentrack-and-recentering) · [Headsets and VR](#headsets-and-vr) · [Quest + Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop) · [Audio routing](#audio-routing) · [Speakers and surround](#speakers-and-surround) · [Updates and startup](#updates-and-startup)
 
 ## OpenTrack and recentering
 
@@ -58,6 +58,38 @@ The direct headphone input is **Audeze Maxwell 2 ANC**, previously called Maxwel
 Connect the headset to your PC and confirm that SteamVR shows it as tracked. Select **SteamVR Direct**, face forward and press **Alt+C**. Check the angles before starting audio. A standalone Quest session alone does not supply a PC SteamVR pose.
 
 If tracking is unavailable, check **Calibration** for a status or error code. Keep `openvr_api.dll` beside the EXE. After SteamVR reconnects, check center again. Spatial Bridge recentering leaves your SteamVR play space unchanged.
+
+### How do I use Quest head tracking in a flat-screen game with Virtual Desktop?
+
+You can play a regular Windows game on a virtual monitor in **[Virtual Desktop](https://www.vrdesktop.net/)** while Spatial Bridge uses your Oculus or Meta Quest headset for spatial audio. If the game, a camera mod or another program accepts an [OpenTrack](https://github.com/opentrack/opentrack) output, you can also look around by turning your head left and right (**yaw**) or looking up and down (**pitch**). The game stays in 2D. Audio works even if the game has no camera tracking support.
+
+#### 1. Check tracking on the virtual monitor
+
+1. Connect your Quest to the Windows PC through Virtual Desktop and its Streamer app. Start **SteamVR** and confirm it shows the headset as tracked. A desktop stream alone is insufficient.
+2. In Spatial Bridge, choose **Overview → Tracking source → SteamVR Direct**. Leave audio stopped for this check. Face the center of your virtual monitor and press **Alt+C**.
+3. Open the game in its normal flat-screen mode. Use **Switch to Desktop** in Virtual Desktop if needed, keeping SteamVR running. With the virtual monitor visible, turn right and nod. Verify that **Yaw** and **Pitch** still change on Spatial Bridge’s Overview.
+4. If the angles freeze in desktop view, return to the SteamVR view through Virtual Desktop. Open the SteamVR dashboard and display the desktop or game window on **Theater Screen**. Check the angles again. Spatial Bridge requires a live SteamVR pose in the view you use to play.
+
+For a fixed front direction, turn **Auto-center** off. Otherwise, holding a sideways glance for 10 seconds can shift your reference. Use **Alt+C** again after moving the virtual monitor.
+
+#### 2. Add immersive audio
+
+1. In Windows Volume Mixer, route the game to **CABLE Input**. In Spatial Bridge, select **Loopback / CABLE Input** as the input. Use 48 kHz and disable effects on the virtual cable.
+2. For headphones, select **Headphones → Standard** and choose your actual listening device as the output. If you listen through the Quest, choose the Windows playback device Virtual Desktop streams to the headset. For physical surround speakers, select **Home Theater** and the multichannel HDMI output instead.
+3. Start audio at low volume. Try a steady sound with the camera stationary, then turn your head. Headphone rendering uses the headset’s orientation. Home Theater rotates the speaker mix using yaw only.
+
+If you only want camera control, skip the audio steps. See [audio routing](#audio-routing) if the game is silent.
+
+#### 3. Optionally send pitch and yaw to a camera mod or another program
+
+1. Keep **SteamVR Direct** selected in Spatial Bridge. In **Settings**, enable **Forward to OpenTrack**. For both apps on the same PC, leave **Destination** at `127.0.0.1:4242`.
+2. In OpenTrack, select **UDP over network** as **Input**, set port **4242** and choose the **Output** your target supports. For example, select **freetrack 2.0 Enhanced** if the mod calls for FreeTrack. Enable the matching head-tracking option in the game or mod.
+3. For a camera that only pans and tilts, open **Options → Output → Axis assignment**. Set the **Yaw** source to **Yaw**, **Pitch** to **Pitch** and **Roll** to **Disabled**. Disable **X**, **Y** and **Z** as well for rotation only. These settings leave Spatial Bridge’s audio tracking unchanged.
+4. Press **Start** in OpenTrack. Turn, nod and tilt. **Raw tracker data** should reflect all three rotations. **Game data** should show yaw and pitch with roll at zero. Adjust camera sensitivity under **Mapping** so you can look around without turning away from the virtual screen.
+
+**If the camera is off-center**, follow [OpenTrack and recentering](#opentrack-and-recentering). If Game data moves but the camera does not, check the receiving program’s supported protocol and profile. If audio turns twice when the camera moves, compare with forwarding off to isolate the game’s own audio rotation.
+
+Use this setup with compatible offline games. Avoid multiplayer and anti-cheat-protected titles.
 
 ### Why does the sound seem to turn twice in VR?
 
