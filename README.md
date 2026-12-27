@@ -10,7 +10,7 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge](https://github.com/contraplays/Spatial-Bridge/releases)** · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.2.0-rc4) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**[Download Spatial Bridge v2.3.0 RC4 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.3.0-rc4/Spatial-Bridge-v2.3.0-rc4-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.3.0-rc4) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 ---
 
@@ -160,7 +160,9 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**v2.2.0 RC4 — Public Release Candidate**
+**v2.3.0 RC4 — Public Release Candidate**
+
+You can now forward Maxwell Direct tracking to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
 
 Spatial Bridge is currently undergoing public testing. Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
 
