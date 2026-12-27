@@ -158,8 +158,16 @@ Quit the old copy from its tray menu, extract the entire **Portable.zip** into a
 
 Saved preferences carry over. A fresh launch starts with audio and forwarding off. **Stop audio** stops playback while tracking can continue. **Tray** or **Esc** keeps the current session running. To end the session, choose **Quit Spatial Bridge** or close the window with **X** in this release.
 
-### Can I use Spatial Bridge in multiplayer games?
+### Why does Spatial Bridge warn about multiplayer games?
 
-Avoid multiplayer and anti-cheat-protected games. Compatibility is unverified, and restrictions or bans are possible. Quit Spatial Bridge from the tray before launching these games. See the [license](EULA.txt).
+**Game rules vary, and anti-cheat compatibility is unverified.** We recommend quitting Spatial Bridge from the system tray before launching multiplayer or anti-cheat-protected games. Stopping audio alone can leave tracking and forwarding active.
+
+**Audio only.** When used solely for head-tracked audio, Spatial Bridge processes Windows audio and headset motion outside the game. It does not modify game files, access game memory, inject code into the game or automate gameplay. Based on that design, we consider the apparent risk of violating game rules comparatively low. That assessment does not guarantee that a particular game or anti-cheat system will allow it.
+
+**OpenTrack forwarding.** With **Forward to OpenTrack** enabled, Spatial Bridge can also send head angles to another program. If you use those angles to control an in-game camera, check the game’s rules for the receiving software, camera mod and input method separately.
+
+For example, [Bungie’s account policies](https://safety.bungie.net/hc/en-us/articles/42308518654100-Bungie-Game-Account-Restrictions-and-Banning-Policies) distinguish ordinary use of common tools such as OBS from using third-party software to violate game rules. The policy does not specifically approve Spatial Bridge.
+
+**Use at your own risk.** Blocks, account restrictions, suspensions or bans are possible. Check the rules for your game and platform and review the [license](EULA.txt).
 
 Still stuck? [Check support options](SUPPORT.md). GitHub issues are public. Leave out private logs, account details, recordings and serial numbers.
