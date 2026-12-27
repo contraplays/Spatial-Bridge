@@ -180,9 +180,11 @@ Check that your audio input and output use the same sample rate. We recommend **
 
 #### Why does Spatial Bridge display a multiplayer warning?
 
-**We recommend quitting Spatial Bridge before playing multiplayer games or games with anti-cheat protection.** Each publisher sets its own rules. Compatibility is unverified, and your account could be suspended or banned.
+Spatial Bridge processes audio that Windows has already received from your game and uses your tracker to measure how you move your head. It does this outside the game, without modifying game files or accessing game memory.
 
-If Spatial Bridge is in the Windows system tray, open its menu and select **Quit**.
+Each publisher decides which third-party applications it allows. Anti-cheat systems can also block otherwise legitimate software for security or compatibility reasons. We haven’t verified how individual games and their anti-cheat systems handle Spatial Bridge, so we can’t rule out a block, account suspension or permanent ban.
+
+**We recommend quitting Spatial Bridge before playing multiplayer games or games with anti-cheat protection.** If the app is running in the Windows system tray, open its menu and select **Quit**.
 
 #### Is Spatial Bridge considered cheating software?
 
