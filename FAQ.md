@@ -2,7 +2,7 @@
 
 For Spatial Bridge 2.4.0 RC2 on Windows. [Installation guide](README.txt) · [Troubleshooting and support](SUPPORT.md) · [Releases](https://github.com/contraplays/Spatial-Bridge/releases)
 
-[OpenTrack and recentering](#opentrack-and-recentering) · [Headsets and VR](#headsets-and-vr) · [Quest + Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop) · [Audio routing](#audio-routing) · [Speakers and surround](#speakers-and-surround) · [Updates and startup](#updates-and-startup)
+[OpenTrack and recentering](#opentrack-and-recentering) · [Headsets and VR](#headsets-and-vr) · [Quest + Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop) · [Audio routing](#audio-routing) · [Speakers and surround](#speakers-and-surround) · [Updates and startup](#updates-and-startup) · [Multiplayer and anti-cheat](#multiplayer-games-and-anti-cheat-compatibility)
 
 ## OpenTrack and recentering
 
@@ -158,16 +158,73 @@ Quit the old copy from its tray menu, extract the entire **Portable.zip** into a
 
 Saved preferences carry over. A fresh launch starts with audio and forwarding off. **Stop audio** stops playback while tracking can continue. **Tray** or **Esc** keeps the current session running. To end the session, choose **Quit Spatial Bridge** or close the window with **X** in this release.
 
-### Why does Spatial Bridge warn about multiplayer games?
+## Multiplayer Games and Anti-Cheat Compatibility
 
-**Game rules vary, and anti-cheat compatibility is unverified.** We recommend quitting Spatial Bridge from the system tray before launching multiplayer or anti-cheat-protected games. Stopping audio alone can leave tracking and forwarding active.
+### Is Spatial Bridge considered cheating software?
 
-**Audio only.** When used solely for head-tracked audio, Spatial Bridge processes Windows audio and headset motion outside the game. It does not modify game files, access game memory, inject code into the game or automate gameplay. Based on that design, we consider the apparent risk of violating game rules comparatively low. That assessment does not guarantee that a particular game or anti-cheat system will allow it.
+Spatial Bridge is a spatial audio processing application designed to enhance immersion through head-tracked audio rendering.
 
-**OpenTrack forwarding.** With **Forward to OpenTrack** enabled, Spatial Bridge can also send head angles to another program. If you use those angles to control an in-game camera, check the game’s rules for the receiving software, camera mod and input method separately.
+When operating exclusively as a head-tracked audio renderer, Spatial Bridge presents a comparatively low apparent policy risk because it processes Windows audio externally without modifying game files, accessing game memory, injecting code or automating gameplay.
 
-For example, [Bungie’s account policies](https://safety.bungie.net/hc/en-us/articles/42308518654100-Bungie-Game-Account-Restrictions-and-Banning-Policies) distinguish ordinary use of common tools such as OBS from using third-party software to violate game rules. The policy does not specifically approve Spatial Bridge.
+However, compatibility with individual games and anti-cheat systems remains unverified.
 
-**Use at your own risk.** Blocks, account restrictions, suspensions or bans are possible. Check the rules for your game and platform and review the [license](EULA.txt).
+### How is Spatial Bridge different from other audio applications?
+
+Spatial Bridge shares architectural similarities with conventional Windows audio applications such as Voicemeeter, Equalizer APO, HeSuVi and SteelSeries Sonar.
+
+Its distinguishing feature is the ability to dynamically reposition audio using physical head-tracking telemetry.
+
+| Functionality | Spatial Bridge |
+|---|---|
+| Windows audio capture | Yes |
+| External audio processing | Yes |
+| Virtual surround rendering | Yes |
+| Physical head tracking | Yes |
+| Game memory access | No |
+| Game file modification | No |
+| Game process injection | No |
+| Gameplay automation | No |
+| Enemy or footstep identification | No |
+| Proprietary kernel driver | No |
+| Optional tracking telemetry forwarding | Yes |
+
+<a name="why-does-spatial-bridge-warn-about-multiplayer-games"></a>
+
+### Why does Spatial Bridge display a multiplayer warning?
+
+Game publishers independently determine which third-party applications are permitted. Anti-cheat systems may also restrict legitimate software because of technical compatibility or security requirements.
+
+The warning exists to inform users of these uncertainties. Spatial Bridge processes audio already delivered by Windows and uses independently measured physical head orientation. It does not require access to the game's internal operations.
+
+### What do game publishers say about third-party applications?
+
+| Publisher | Games | Official policy |
+|---|---|---|
+| Bungie | Destiny 2, Marathon | [Account Restrictions and Banning Policies](https://safety.bungie.net/hc/en-us/articles/42308518654100-Bungie-Game-Account-Restrictions-and-Banning-Policies) |
+| Electronic Arts | Apex Legends | [Play by the Rules](https://help.ea.com/en/articles/apex-legends/play-by-the-rules/) |
+| Activision | Call of Duty, Modern Warfare, Warzone | [Security and Enforcement Policy](https://support.activision.com/articles/call-of-duty-security-and-enforcement-policy) |
+| Embark Studios | ARC Raiders | [Ban and Enforcement Policy](https://id.embark.games/arc-raiders/support/faq/161-ban-and-enforcement-policy) |
+| Epic Games | Fortnite | [Third-Party Software Policy](https://www.epicgames.com/help/c-34254770/c-40491939/a15028164?lang=en-US) |
+
+These policies generally address unauthorized modifications, unfair advantages, automation and interference with game integrity. None constitutes explicit approval of Spatial Bridge.
+
+### Does OpenTrack forwarding change the risk?
+
+Potentially. Spatial Bridge supports two distinct use cases.
+
+- **Audio rendering:** Head orientation controls the spatial audio environment.
+- **Telemetry forwarding:** Head orientation is transmitted to external applications that may control game cameras or other functionality.
+
+The second use case introduces additional software and game-policy considerations. Users are responsible for determining whether their chosen tracking applications, camera integrations and modifications are permitted.
+
+### Can you guarantee I will not receive an account ban?
+
+**No.** Spatial Bridge has not been officially certified or approved by the game publishers listed above or their anti-cheat providers.
+
+We recommend avoiding Spatial Bridge while playing multiplayer or anti-cheat-protected games. Quit the application completely before launching these games.
+
+**Use at your own risk.** The software is provided as is, without warranties. Users are responsible for complying with applicable game and platform Terms of Service. To the fullest extent permitted by law, the developers assume no liability for restrictions, suspensions, bans or other enforcement actions.
+
+See the [End User License Agreement](https://github.com/contraplays/Spatial-Bridge/blob/main/EULA.txt) for complete terms.
 
 Still stuck? [Check support options](SUPPORT.md). GitHub issues are public. Leave out private logs, account details, recordings and serial numbers.
