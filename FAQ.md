@@ -2,7 +2,87 @@
 
 For Spatial Bridge 2.4.0 RC2 on Windows. [Installation guide](README.txt) · [Troubleshooting and support](SUPPORT.md) · [Releases](https://github.com/contraplays/Spatial-Bridge/releases)
 
-[OpenTrack and recentering](#opentrack-and-recentering) · [Headsets and VR](#headsets-and-vr) · [Quest + Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop) · [Audio routing](#audio-routing) · [Speakers and surround](#speakers-and-surround) · [Updates and startup](#updates-and-startup) · [Multiplayer and anti-cheat](#multiplayer-games-and-anti-cheat-compatibility)
+[Listening Environments](#listening-environments) · [OpenTrack and recentering](#opentrack-and-recentering) · [Headsets and VR](#headsets-and-vr) · [Quest + Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop) · [Audio routing](#audio-routing) · [Speakers and surround](#speakers-and-surround) · [Updates and startup](#updates-and-startup) · [Multiplayer and anti-cheat](#multiplayer-games-and-anti-cheat-compatibility)
+
+## Listening Environments
+
+### Which listening environment should I choose?
+
+Choose based on **where you hear the audio**, even when wearing a VR headset.
+
+- **Headphones** creates a virtual surround soundstage using stereo headphones, a Windows spatial audio renderer or a device with its own surround processing. For flat-screen gaming inside Virtual Desktop, start with **Standard** or choose **Spatial Audio Output** if you use a Windows spatial renderer.
+- **Home Theater** redistributes audio across physical surround speakers or a compatible surround soundbar as you turn your head.
+
+### Headphones
+
+#### Standard (Recommended)
+
+Spatial Bridge renders stereo, 5.1 or 7.1 audio as a two-channel binaural mix for ordinary stereo headphones. Each virtual speaker has a position in three-dimensional space. As you turn your head, the speakers stay anchored in the virtual room.
+
+You can adjust each virtual speaker’s azimuth, elevation, distance and volume. The mix includes center dialogue and dedicated subwoofer effects when present in the source. No additional spatial audio software or license is required.
+
+**Best suited to**
+
+- PC gaming with stereo headphones.
+- [Flat-screen gaming inside Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop).
+- Watching movies on virtual screens using headphones.
+- Head-tracked virtual 5.1 and 7.1 surround sound.
+
+**Setup:** Select a 48 kHz stereo output. Disable Windows Spatial Sound and additional headphone surround effects to avoid processing the same audio twice.
+
+#### Spatial Audio Output
+
+Spatial Bridge calculates each audio channel’s position relative to your head and sends directional audio objects to a compatible Windows spatial audio provider. The provider renders the final headphone mix. You can adjust virtual speaker positions in Spatial Bridge.
+
+**Best suited to**
+
+- Headphones using a compatible Windows spatial audio renderer.
+- [Flat-screen gaming inside Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop) with external spatial processing.
+- Listening setups where you want to keep using your existing Windows spatial audio provider.
+
+**Setup:** Enable your preferred Windows spatial audio provider on the headphone output before starting audio. External processing can affect fidelity, latency and positioning accuracy. If the provider cannot start, select **Standard** manually.
+
+#### Built-in Surround Processing (Experimental)
+
+Spatial Bridge rotates the soundstage horizontally and sends discrete 5.1 or 7.1 PCM channels to a compatible headset or USB audio processor. The receiving device handles the final surround virtualization.
+
+**Setup:** Check that Windows offers a 5.1 or 7.1 speaker layout for the playback device. Some headsets advertised as virtual 7.1 expose only a stereo output. In that case, use **Standard** or **Spatial Audio Output**.
+
+### Home Theater
+
+#### Dynamic Surround (Early Development)
+
+Spatial Bridge redistributes audio across your physical speakers as you turn your head. It uses horizontal rotation (yaw) and discrete 5.1 or 7.1 PCM output, including a dedicated subwoofer channel.
+
+For example, turn 90° to the right and center dialogue moves toward your right side, so it remains in front of you as you face the new direction. With the default 7.1 layout, the right side speaker takes the center role. With 5.1, the front right and right surround speakers can blend to create a virtual center.
+
+**Best suited to**
+
+- Seated VR experiences using physical surround speakers.
+- Watching movies in VR using an existing home theater.
+- Racing and flight simulators with physical surround systems.
+- Surround soundbars and home theater systems that accept multichannel PCM.
+
+**Setup:** Match the Windows speaker configuration to your physical layout. In **Speakers**, set each speaker’s angle from your seat. Use your receiver’s calibration system for distances, timing and individual channel levels.
+
+### Listening mode comparison
+
+| Feature | Standard | Spatial Audio Output | Built-in Surround Processing | Home Theater |
+|---|---|---|---|---|
+| Best for | Stereo headphones | Windows spatial renderers | Surround-capable headphones | Physical speakers |
+| Head tracking | Yes | Yes | Yes | Yes |
+| Yaw | Yes | Yes | Yes | Yes |
+| Pitch and roll | Yes | Yes | No | No |
+| Final rendering | Spatial Bridge | Windows provider | Receiving device | Physical speaker system |
+| Adjustable elevation | Yes | Yes | No | No |
+| Stereo input | Yes | Yes | Yes | Yes |
+| 5.1 / 7.1 input | Yes | Yes | Yes | Yes |
+| Output format | Binaural stereo | Spatial audio objects | Multichannel PCM | Multichannel PCM |
+| Status | Recommended | Compatibility mode | Experimental | Early development |
+
+### Can I use these modes without head tracking?
+
+Yes. Select **Static** as your tracking source to keep the soundstage fixed. This is useful for conventional surround virtualization, speaker calibration, audio comparisons and games that already manage their own head-tracked audio.
 
 ## OpenTrack and recentering
 
