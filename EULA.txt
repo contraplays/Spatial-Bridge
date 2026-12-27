@@ -1,7 +1,7 @@
 SPATIAL BRIDGE
 END USER LICENSE AGREEMENT
-Revision 4  |  Spatial Bridge 2.3.0-rc4  |  27 December 2026
-This agreement applies to RC4. Earlier releases remain governed by their own terms.
+Revision 4  |  Spatial Bridge 2.4.0-rc2  |  27 December 2026
+This agreement applies to RC2. Earlier releases remain governed by their own terms.
 
 Licensor     Contraplays, Spatial Bridge Developer
 Contact      contrabang@outlook.com

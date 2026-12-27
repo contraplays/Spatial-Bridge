@@ -1,5 +1,12 @@
 # Release history
 
+## 2.4.0 RC2 • Pre-release
+
+- SteamVR Direct reads yaw, pitch and roll from an active PC SteamVR session. Headset position is ignored.
+- Forward the same orientation to OpenTrack, even when audio is stopped.
+- The tracking menu now identifies Audeze Maxwell 2 ANC by name. The Settings toggle now reads Auto-center.
+- Extract the full ZIP and keep `openvr_api.dll` beside the EXE. The package includes Valve’s OpenVR license.
+
 ## 2.3.0 RC4 • Pre-release
 
 - Forward Maxwell Direct tracking to OpenTrack over UDP with or without playback. Set the destination in Settings.
