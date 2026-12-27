@@ -40,7 +40,9 @@ Turn on **Spatial Sound** for your headphones in Windows before starting audio. 
 
 ##### Built-in Surround Processing (Experimental)
 
-Choose this if your headset handles surround sound itself. Check its speaker settings in Windows. If you can select **5.1** or **7.1**, Spatial Bridge can send separate channels to the device. If Windows offers only **Stereo**, use **Standard** or **Spatial Audio Output**, even if the headset advertises virtual 7.1.
+Spatial Bridge rotates the soundstage horizontally and sends discrete 5.1 or 7.1 PCM channels to a compatible headset or USB audio processor. The receiving device handles the final surround virtualization.
+
+**Setup:** Check that Windows offers a 5.1 or 7.1 speaker layout for the playback device. Some headsets advertised as virtual 7.1 expose only a stereo output. In that case, use **Standard** or **Spatial Audio Output**.
 
 #### Home Theater
 
