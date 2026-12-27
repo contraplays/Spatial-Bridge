@@ -95,11 +95,17 @@ For example, turn 90° to the right and center dialogue moves toward your right 
 
 ### Tracking source
 
-#### Do I need special headphones? Why is my Maxwell playing audio without tracking?
+<a name="do-i-need-special-headphones-why-is-my-maxwell-playing-audio-without-tracking"></a>
 
-**Standard** works with ordinary stereo headphones. Tracking can come from a different device. Choose **Static** to listen without tracking.
+#### Do I need special headphones?
 
-The direct headphone input is **Audeze Maxwell 2 ANC**, previously called Maxwell Direct. For a dongle, select PC mode. For wired USB, remove the dongle and use a data cable. Bluetooth audio alone does not provide this USB tracking connection. Close other tools using the sensor. Run **Calibration** and complete the nod step for pitch and roll.
+**Standard** works with any stereo headphones. You can use a supported headset’s built-in motion sensor or a separate tracker. Choose **Static** to listen without head tracking.
+
+#### Why can I hear audio through my headphones but head tracking isn’t working?
+
+Spatial Bridge receives audio and head movement separately. To check tracking, select your device or tracking software under **Overview → Tracking source**, then turn your head and watch **Yaw**.
+
+If the value stays fixed, check that your tracker is connected and sending movement data. If you’re using a built-in sensor, confirm that your connection supports tracking as well as audio. Open [Calibration](#calibration) to check the live readings and follow the setup instructions for your source.
 
 #### How do I use OpenTrack as a tracking source?
 
@@ -298,7 +304,13 @@ Select your **Tracking source** on **Overview**, then open **Calibration**. Turn
 
 ### Guided calibration
 
-#### How do I calibrate the Audeze Maxwell 2 ANC?
+<a name="how-do-i-calibrate-the-audeze-maxwell-2-anc"></a>
+
+#### How do I calibrate a headset with a built-in motion sensor?
+
+Select your supported headset under **Overview → Tracking source**. If your dongle has a PC mode, select it. For a wired USB connection, use a data cable. Some headsets support Bluetooth audio but require USB or a dongle for tracking. Close other tools using the sensor.
+
+If **Guided calibration** prompts you to nod, follow these steps.
 
 Face the screen and hold still. Select **Begin calibration**, nod down slowly about 20°, then return to center and pause. Check your movement and select **Finish**. Select **Use yaw only** to skip the nod if you only need left and right rotation.
 
@@ -334,7 +346,7 @@ Yes. Select a direct source, enable forwarding and check **Raw tracker data** in
 
 #### How do I forward head movements to a camera mod or another program?
 
-1. Select **SteamVR Direct** or **Audeze Maxwell 2 ANC** in Spatial Bridge. In **Settings**, enable **Forward to OpenTrack**. For both apps on the same PC, leave **Destination** at `127.0.0.1:4242`.
+1. Under **Overview → Tracking source**, select **SteamVR Direct** or a supported headset with native tracking. In **Settings**, enable **Forward to OpenTrack**. For both apps on the same PC, leave **Destination** at `127.0.0.1:4242`.
 2. In OpenTrack, select **UDP over network** as **Input**, set port **4242** and choose the **Output** your target supports. For example, select **freetrack 2.0 Enhanced** if the mod calls for FreeTrack. Enable the matching head-tracking option in the game or mod.
 3. For a camera that only pans and tilts, open **Options → Output → Axis assignment**. Set the **Yaw** source to **Yaw**, **Pitch** to **Pitch** and **Roll** to **Disabled**. Disable **X**, **Y** and **Z** as well for rotation only. These settings leave Spatial Bridge’s audio tracking unchanged.
 4. Press **Start** in OpenTrack. Turn, nod and tilt. **Raw tracker data** should reflect all three rotations. **Game data** should show yaw and pitch with roll at zero. Adjust camera sensitivity under **Mapping** so you can look around without turning away from the virtual screen.
