@@ -1,5 +1,5 @@
 Spatial Bridge Privacy Policy
-Version 2.2.0-rc4 | 26 December 2026
+Version 2.3.0-rc4 | 27 December 2026
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays
 Privacy requests — contrabang@outlook.com
@@ -12,13 +12,19 @@ What happens on your PC?
 
 The app checks Windows audio devices, formats, identifiers and compatible headset interfaces to route sound. Live audio uses the selected playback loopback or recording endpoint. Every sound routed there can be processed, including voice chat or a microphone if selected or routed there. Use only streams you are authorized to process. Check your output before playing private material over speakers.
 
+Spatial Bridge registers Alt+C with Windows to recenter while the app is running. It does not record keystrokes.
+
 For head tracking the app reads motion reports from a compatible headset or receives OpenTrack packets on this PC at 127.0.0.1 UDP port 4243. It uses yaw, pitch and roll. Other local programs can send packets to this port. Select Static for a fixed stage. Stopping audio can leave tracking active. The window close button quits. Tray or Escape keeps the app running in the background.
+
+Optional OpenTrack forwarding
+
+Forwarding starts off every launch. When enabled, Spatial Bridge sends live Maxwell yaw, pitch and roll with three zero position values to the selected UDP receiver, even if audio is stopped or the window is in the tray. The default 127.0.0.1:4242 stays on this PC. Another local application listening on that port could receive it. Choosing a private LAN destination sends motion data off this PC and exposes the source network address to the receiver. UDP provides no encryption, recipient verification or delivery confirmation. Use only trusted networks and devices. The packets contain no audio or device identifiers. Turn off Forward to OpenTrack in Settings or quit to stop sending.
 
 Audio and live tracking samples are processed in memory and may remain buffered until overwritten or exit. The app does not save recordings or a movement history. Windows, audio drivers, crash dumps, backups and other programs may handle data independently.
 
 Saved preferences and deletion
 
-The app stores settings in %LOCALAPPDATA%\Spatial Bridge (or a relative Spatial Bridge folder if the local profile path is unavailable). v21.bin can include hashes of device identifiers, calibration, audio levels, routing, tracking and interface preferences. Hashing does not guarantee anonymity. If you hide a notice after accepting it, hide-eula.txt or hide-multiplayer.txt stores a marker for that version of the notice. Older versions may leave accepted-eula.txt. Settings > Reset notices clears current suppression choices. No choices are sent to the developer.
+The app stores settings in %LOCALAPPDATA%\Spatial Bridge (or a relative Spatial Bridge folder if the local profile path is unavailable). v21.bin can include hashes of device identifiers, the forwarding destination, calibration, audio levels, routing, tracking and interface preferences. Hashing does not guarantee anonymity. If you hide a notice after accepting it, hide-eula.txt or hide-multiplayer.txt stores a marker for that version of the notice. Older versions may leave accepted-eula.txt. Settings > Reset notices clears current suppression choices. No choices are sent to the developer.
 
 Start at sign-in saves the program path in the Spatial Bridge value under HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run. Local settings persist across restarts and upgrades until changed or removed. To erase them, disable Start at sign-in, quit from the tray and delete the Spatial Bridge settings folder. Delete the extracted program separately to uninstall. We cannot access or erase your local files remotely.
 

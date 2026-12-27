@@ -1,5 +1,13 @@
 # Release history
 
+## 2.3.0 RC4 • Pre-release
+
+- Forward Maxwell Direct tracking to OpenTrack over UDP with or without playback. Set the destination in Settings.
+- Choose yaw, pitch and roll for manual and automatic recentering. All three start selected.
+- Press Alt+C to recenter from another app or the tray. Settings shows if the shortcut is unavailable.
+- Headphone auto-center works with audio stopped. Hold steady for 10 seconds for a 2.5-second correction.
+- The multiplayer warning appears when starting live audio. OpenTrack forwarding alone does not trigger it.
+
 ## 2.2.0 RC4 • Pre-release
 
 - Settings gives optional Patreon support its own coral banner.
