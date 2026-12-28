@@ -37,7 +37,7 @@ What began as a little holiday coding experiment ended up as Spatial Bridge.
 > [!NOTE]
 > **Important Windows Audio Setup**
 >
-> For 7.1 playback, configure VB-CABLE for surround and turn off audio effects so Spatial Bridge can process each channel independently.
+> For configure VB-CABLE for surround and turn off audio effects so Spatial Bridge can process each channel independently.
 >
 > Press **Win + R**, type `mmsys.cpl`, and press **Enter**.
 >
