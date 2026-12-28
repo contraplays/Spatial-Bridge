@@ -1,5 +1,12 @@
 # Release history
 
+## 2.5.0 RC2 • Pre-release
+
+- Added **Android Head Tracker (Bluetooth)** as an experimental Windows tracking source for compatible Android Head Tracker 1.x sensors.
+- Use the same centered yaw, pitch and roll for spatial audio and optional OpenTrack forwarding, even with audio stopped.
+- The tracker preserves an active sensor’s reporting interval and checks for changes before restoring settings on exit.
+- Offline simulations passed. Physical Bluetooth headset compatibility remains unverified.
+
 ## 2.4.0 RC3 • Pre-release
 
 - Use **Settings → Check for updates** to check GitHub for newer portable versions, including release candidates.

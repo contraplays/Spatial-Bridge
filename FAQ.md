@@ -99,6 +99,18 @@ Audio playback and motion tracking use separate inputs. Under **Overview → Tra
 
 If it stays still, open [Calibration](#calibration). Some headsets play music over Bluetooth but need a USB cable or wireless dongle for tracking.
 
+#### Android Head Tracker (Bluetooth) — Experimental
+
+Uses a compatible Bluetooth headset’s motion sensor to track head movements directly in Windows. You don’t need an Android phone.
+
+Pair your headset in Windows and choose **Overview → Tracking source → Android Head Tracker (Bluetooth)**. Leave audio stopped. Once connected, face the screen and press **Alt+C**. Turn, nod and tilt to check **Yaw**, **Pitch** and **Roll**.
+
+##### Why can I hear Bluetooth audio while Spatial Bridge is still searching?
+
+Windows can play audio from a headset without giving apps access to its motion sensor. This experimental mode requires the Android Head Tracker 1.x sensor layout. Individual models haven’t been verified yet.
+
+Wake your headset, close other tracking apps and reconnect it. If you have several trackers connected, disconnect the others. Spatial Bridge selects the first compatible sensor it finds.
+
 #### OpenTrack
 
 Extends head-tracking compatibility to webcams, infrared trackers, smartphones and other devices supported by [OpenTrack](https://github.com/opentrack/opentrack).
@@ -345,7 +357,7 @@ Yes. Audio processing is optional. Leave audio stopped and enable forwarding to 
 
 #### How do I forward head movements to a camera mod or another program?
 
-1. In Spatial Bridge, select **SteamVR Direct** or a supported headset under **Overview → Tracking source**.
+1. In Spatial Bridge, select **SteamVR Direct**, **Android Head Tracker (Bluetooth)** or a supported headset under **Overview → Tracking source**.
 2. In OpenTrack, choose **UDP over network** as **Input** and set the port to **4242**. Choose the **Output** your game or mod requires, then press **Start**.
 3. In Spatial Bridge, open **Settings**. For the same PC, leave **Destination** at `127.0.0.1:4242`. Turn on **Forward to OpenTrack**.
 4. Turn your head and check that **Raw tracker data** changes in OpenTrack. Use **Mapping** to adjust camera sensitivity. If the camera is off-center, see [Recenter](#recenter).

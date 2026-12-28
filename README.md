@@ -10,7 +10,7 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge v2.4.0 RC3 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.4.0-rc3/Spatial-Bridge-v2.4.0-rc3-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.4.0-rc3) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**[Download Spatial Bridge v2.5.0 RC2 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.5.0-rc2/Spatial-Bridge-v2.5.0-rc2-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.5.0-rc2) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 ---
 
@@ -71,6 +71,12 @@ Native head tracking using the built-in inertial measurement unit (IMU) of compa
 - Integrated calibration and automatic drift correction.
 - No additional tracking software required.
 
+### Android Head Tracker (Bluetooth) — Experimental
+
+Use a compatible Bluetooth headset’s motion sensor directly in Windows. No Android phone is required. Windows must expose a sensor that uses the Android Head Tracker 1.x report layout. Individual models are still unverified.
+
+Pair your headset in Windows, select **Android Head Tracker (Bluetooth)** under **Overview → Tracking source**, then face forward and press **Alt+C**. Turn, nod and tilt to check all three readings before starting audio.
+
 ### SteamVR Direct (Experimental)
 
 Spatial Bridge can read yaw, pitch and roll directly from a headset tracked by SteamVR on your PC. OpenTrack is optional. For Meta Quest 3, connect to your PC and confirm SteamVR sees the headset before selecting **SteamVR Direct**.
@@ -102,7 +108,7 @@ Maintains a fixed soundstage without responding to head movement. Ideal for spea
 | Headphone output | Stereo or compatible multichannel headphones |
 | Home theater output | 5.1 or 7.1 multichannel audio |
 | Virtual audio device | [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) or compatible alternative |
-| Head tracking | Audeze Maxwell 2 ANC, a headset tracked by SteamVR on PC, or [OpenTrack](https://github.com/opentrack/opentrack) |
+| Head tracking | Audeze Maxwell 2 ANC, a compatible Android Head Tracker 1.x Bluetooth sensor (experimental), a headset tracked by SteamVR on PC, or [OpenTrack](https://github.com/opentrack/opentrack) |
 | Internet connection | Not required for normal operation |
 
 Spatial Bridge is portable and requires no separate Python installation. Standard binaural rendering requires no additional spatial audio licenses.
@@ -166,11 +172,11 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**v2.4.0 RC3 — Public Release Candidate**
+**v2.5.0 RC2 — Public Release Candidate**
 
 Select **Settings → Check for updates** to see whether a newer portable version is available on GitHub. You can read the release notes or download the ZIP in your browser. Spatial Bridge only checks when you ask and never installs updates automatically.
 
-You can forward tracking from **SteamVR Direct** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
+You can forward tracking from **Android Head Tracker (Bluetooth)**, **SteamVR Direct** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
 
 Spatial Bridge is currently undergoing public testing. Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
 
