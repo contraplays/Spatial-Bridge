@@ -1,4 +1,4 @@
-SPATIAL BRIDGE 2.4.0-rc2   /   Read before use
+SPATIAL BRIDGE 2.4.0-rc3   /   Read before use
 
 MULTIPLAYER WARNING
 We strongly recommend that you do not use Spatial Bridge with multiplayer
@@ -28,7 +28,7 @@ See OPEN_SOURCE_NOTICES.txt for data attribution and third-party terms.
 Use Privacy or Credits in the license window before accepting.
 Read EULA.txt. Choose I agree to continue or Decline to exit.
 Both initial notices have a "Do not display this message again" checkbox.
-The first launch of 2.4.0-rc2 shows the revised license. Only I agree
+The first launch of 2.4.0-rc3 shows the revised license. Only I agree
 or Continue saves a checked box. Cancel, Decline and closing a notice
 save nothing. Changed notices are shown again. Each preference is stored
 separately under %LOCALAPPDATA%\Spatial Bridge in hide-eula.txt and
@@ -40,12 +40,12 @@ settings. The EULA returns next launch and the warning next live audio start.
 QUICK START   /   SteamVR Direct (experimental, Windows x64)
 
 1. Quit older copies from the tray. Extract the entire ZIP to a new folder.
-   Keep openvr_api.dll beside SpatialBridge-2.4.0-rc2.exe. No Python,
+   Keep openvr_api.dll beside SpatialBridge-2.4.0-rc3.exe. No Python,
    virtual tracking driver or separate OpenVR SDK installation is needed.
 2. Connect the headset to your PC. For Quest 3, use your usual PC VR
    connection. Open SteamVR and verify that SteamVR sees a tracked headset.
    A standalone Quest session alone does not provide a PC SteamVR pose.
-3. Run SpatialBridge-2.4.0-rc2.exe. On Overview choose SteamVR Direct
+3. Run SpatialBridge-2.4.0-rc3.exe. On Overview choose SteamVR Direct
    under Tracking source. The app waits for SteamVR without launching it.
    The first valid orientation becomes center. Face forward and press
    Alt+C or Recenter. No Maxwell calibration or OpenTrack input is needed.
@@ -75,7 +75,7 @@ QUICK START   /   Forward Maxwell or SteamVR tracking to OpenTrack
 
 No audio cable or live audio is required for tracking alone.
 1. Quit any prior Spatial Bridge from the tray. Extract the whole ZIP.
-   Run SpatialBridge-2.4.0-rc2.exe. Select Audeze Maxwell 2 ANC on Overview.
+   Run SpatialBridge-2.4.0-rc3.exe. Select Audeze Maxwell 2 ANC on Overview.
 2. Face forward and use Calibration for all three axes. Recenter alone
    works for yaw only if you have never calibrated pitch and roll.
 3. In OpenTrack set INPUT to UDP over network, listening on port 4242.
@@ -108,7 +108,7 @@ Destination (Settings only)
   If the game already rotates audio with its camera, check for double
   rotation. Use tracking alone if necessary.
 
-RC2   /   Startup and shutdown
+RC3   /   Startup and shutdown
 
 Audio starts stopped, including at Windows sign-in. Start audio from
 the window or tray and confirm the multiplayer warning if shown.
@@ -116,13 +116,13 @@ Calibration and End test do not start live audio. Mode changes stop
 playback without a prompt. Device recovery stays automatic only while
 you have requested playback.
 
-X, Alt+F4, Settings > Quit Spatial Bridge and tray > Quit exit RC2.
+X, Alt+F4, Settings > Quit Spatial Bridge and tray > Quit exit RC3.
 Tray and Escape intentionally leave the session running. Use the tray
-icon to restore a running session. Opening the same RC2 EXE a second
+icon to restore a running session. Opening the same RC3 EXE a second
 time brings back the existing window and stops playback and forwarding.
 Older builds can remain active after X. Quit them from the tray first.
 If an old version launches at sign-in, remove its sign-in entry in
-that version or accept the RC2 prompt to switch the executable.
+that version or accept the RC3 prompt to switch the executable.
 
 Quick test with offline media
 1. Start live audio, quit with X, reopen and check for Stopped.
@@ -135,7 +135,7 @@ If audio persists after exit, check Windows Volume Mixer for direct
 output, other audio tools and the cable's Listen to this device option.
 Spatial Bridge does not change default Windows playback assignments.
 
-SPATIAL BRIDGE 2.4.0-rc2   /   Auto-center
+SPATIAL BRIDGE 2.4.0-rc3   /   Auto-center
 
 Select Headphones on Overview, then Settings > Head tracking >
 Auto-center. This preference is off by default. Existing
@@ -164,13 +164,13 @@ the focused window. Quit any app using the shortcut and restart Spatial
 Bridge to retry registration. A live tracker is required. Disable auto-center
 if you spend long periods looking away from the screen.
 
-HOME THEATER 2.4.0-rc2   /   HDMI playback test
+HOME THEATER 2.4.0-rc3   /   HDMI playback test
 
 Keep HDMI at 24 bit, 48000 Hz, 7.1 if supported. Set CABLE Input
 to eight channels at 48000 Hz. Turn off enhancements and spatial
 processing on the cable and output. Use multichannel PCM on the receiver.
 
-1. Quit the previous version from its tray menu. Start SpatialBridge-2.4.0-rc2.exe.
+1. Quit the previous version from its tray menu. Start SpatialBridge-2.4.0-rc3.exe.
 2. Select Home Theater and Static. Confirm the HDMI output shows 8 ch.
    Set gain to -9 dB for testing. Play the same game scene for one minute.
 3. Watch the Overview counters while playing. A single gap on startup
@@ -187,17 +187,30 @@ This build gives Home Theater a larger reserve, typically around 50 ms
 of queued audio before device-specific latency. It handles clock drift
 across all channels together. Headphone buffering is unchanged.
 
-SPATIAL BRIDGE 2.4.0-rc2   /   Upgrade check
+CHECK FOR UPDATES   /   Optional
 
-Extract to a new folder and run SpatialBridge-2.4.0-rc2.exe directly.
-The title bar and tray tooltip should say Spatial Bridge 2.4.0-rc2.
-Settings shows Public Release Candidate in the right panel.
+In Settings, select Check for updates to compare this version with
+public GitHub releases, including release candidates. No account is
+needed. The app never checks automatically. If GitHub is unavailable,
+try again later. Audio and tracking work offline.
+
+If a newer version is available, choose Release notes to read about it
+or Download update to open the portable ZIP link in your browser.
+Quit Spatial Bridge, extract the entire new ZIP to a separate folder
+and launch the new app there. Keep openvr_api.dll beside the program.
+Your preferences carry over. Nothing is installed automatically.
+
+SPATIAL BRIDGE 2.4.0-rc3   /   Upgrade check
+
+Extract to a new folder and run SpatialBridge-2.4.0-rc3.exe directly.
+The title bar and tray tooltip should say Spatial Bridge 2.4.0-rc3.
+Settings shows Release Candidate in the right panel.
 If a previous copy is open, use Settings > Quit Spatial Bridge in that
 copy and click Retry in the new prompt. Older builds may hide on X.
 A shortcut pointing to an older folder will still open that copy.
 The portable app does not replace your old files or desktop shortcuts.
 
-AUDIO DEVICES   /   2.4.0-rc2
+AUDIO DEVICES   /   2.4.0-rc3
 
 Quit the previous build via Settings > Quit Spatial Bridge.
 On Overview click Input or Output device names to open the lists.
@@ -207,7 +220,7 @@ endpoint for Home Theater. Choose the environment first. Each mode
 remembers its own output. Switching devices while playing restarts the
 stream. If stopped, click Start audio. Rescan after connecting a device.
 
-WINDOW SIZE   /   2.4.0-rc2
+WINDOW SIZE   /   2.4.0-rc3
 
 Quit the previous version from its tray menu before opening this EXE.
 The existing audio configuration is shared with previous 2.1 releases.
@@ -226,12 +239,12 @@ zoom to the Windows scale and retains saved audio preferences.
 The app remembers the size on exit. Zoom is limited by available space.
 On wide screens you may see dark margins around the centered controls.
 
-SPATIAL BRIDGE 2.4.0-rc2    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
+SPATIAL BRIDGE 2.4.0-rc3    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
 
 FIRST TEST   /   No headset, OpenTrack or virtual cable needed
 
 1. Extract this ZIP. Quit any earlier Maxwell Rotate bridge, including
-   its tray icon. Launch SpatialBridge-2.4.0-rc2.exe. Begin with low volume.
+   its tray icon. Launch SpatialBridge-2.4.0-rc3.exe. Begin with low volume.
    You need no Python, previous download, installer or internet access.
    This is an unsigned test build.
 2. Click Home Theater. Choose the receiver or multichannel sound device
