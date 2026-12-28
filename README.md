@@ -1,6 +1,6 @@
 # Spatial Bridge
 
-*Transform your existing audio hardware into an immersive 3D positional sound environment with real-time head tracking and a fully customizable virtual soundstage.*
+*Transform your existing audio hardware into an immersive 3D positional sound environment with integrated real-time head tracking and a fully customizable virtual soundstage.*
 
 [![Spatial Bridge 2.6.0 RC3 with Overview centered between Speakers, Sound, Calibration and Settings. Open the full-resolution image.](assets/spatial-bridge-2.6.0-rc3.webp)](https://raw.githubusercontent.com/contraplays/Spatial-Bridge/main/assets/spatial-bridge-2.6.0-rc3.webp)
 
