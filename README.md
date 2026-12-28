@@ -111,7 +111,13 @@ Use your VR headset’s motion sensors to experience head-tracked spatial audio 
 Alternatively, you can play flat-screen games directly inside SteamVR using **Theater Mode**.
 
 > [!TIP]
-> Headphones are recommended. Virtual Desktop may redirect audio to your headset before Spatial Bridge processes it. Select your preferred headphones as the output device in Spatial Bridge.
+> **Choosing your audio output**
+>
+> For flat-screen gaming in VR applications such as Virtual Desktop, we recommend separate headphones or a physical home theater system. These applications may redirect audio directly to your headset before Spatial Bridge processes it, leaving the soundstage fixed relative to your head.
+>
+> Using a separate audio output allows your VR headset to provide motion tracking while Spatial Bridge dynamically positions sound through your preferred listening equipment.
+>
+> For native VR games, the headset’s own spatial audio is generally recommended. However, Spatial Bridge’s **Home Theater** mode offers an alternative, recreating a head-tracked listening experience through physical surround speakers.
 
 ### [OpenTrack](https://github.com/opentrack/opentrack)
 
