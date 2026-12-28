@@ -10,7 +10,7 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge v2.4.0 RC2 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.4.0-rc2/Spatial-Bridge-v2.4.0-rc2-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.4.0-rc2) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**[Download Spatial Bridge v2.4.0 RC3 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.4.0-rc3/Spatial-Bridge-v2.4.0-rc3-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.4.0-rc3) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 ---
 
@@ -166,7 +166,9 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**v2.4.0 RC2 — Public Release Candidate**
+**v2.4.0 RC3 — Public Release Candidate**
+
+Select **Settings → Check for updates** to see whether a newer portable version is available on GitHub. You can read the release notes or download the ZIP in your browser. Spatial Bridge only checks when you ask and never installs updates automatically.
 
 You can forward tracking from **SteamVR Direct** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
 
