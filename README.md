@@ -16,19 +16,21 @@ Spatial Bridge connects existing audio equipment, tracking hardware and software
 
 ## Why Did I Make This?
 
-It started with a new pair of headphones and a simple question. Could I use their built-in motion sensors to create a head-tracked spatial audio experience?
+It started with a new pair of headphones and a simple question: could I use their built-in motion sensors to create a head-tracked spatial audio experience?
 
-The original plan was to experiment with a few command-line scripts, read the tracking data and see what I could do with it. Somewhere between getting the first sensor readings and figuring out how to rotate a 7.1 surround soundstage in real time, I accidentally ended up vibe-coding an application.
+Somewhere between experimenting with command-line scripts and rotating a 7.1 surround soundstage in real time, I accidentally vibe-coded an entire application.
 
-As one does.
+As one does when on a "vacation."
 
-The Audeze Maxwell 2 ANC was the pair of headphones I had on hand, so it was the first model I built native tracking for.
+My new Audeze Maxwell 2 ANC headphones had built-in motion sensors, and naturally, I couldn't leave well enough alone.
 
-As a Meta Quest 3 owner, it wasn’t long before I was using [OpenTrack](https://github.com/opentrack/opentrack) to retrieve tracking telemetry from SteamVR and pass it on to Spatial Bridge, which led me down another rabbit hole to simply integrate SteamVR and then have Spatial Bridge forward the pitch, yaw and roll data to OpenTrack.
+Then I put on my Meta Quest 3 and thought, "Wait a minute... this thing has motion telemetry too." So I brought [OpenTrack](https://github.com/opentrack/opentrack) into the mix, configured SteamVR, and spatial audio worked like a charm. But then came another thought: OpenTrack is busy now, so why not integrate SteamVR directly into Spatial Bridge and feed the telemetry back to OpenTrack so it can go back to doing its thing?
 
-Spatial Bridge was designed to be hardware-independent 3D sound stage effect. As time permits, I hope to explore native support for other IMU-equipped headphones and software. For now, I believe this covers most of what an enthusiast needs.
+Apparently, I wasn't very good at being on vacation.
 
-What began as a little holiday coding experiment ended up as Spatial Bridge.
+**The goal of Spatial Bridge is simple: make immersive 3D positional audio accessible and give users control over their listening environment.**
+
+And that's how a little holiday coding experiment became Spatial Bridge. I hope you enjoy!
 
 ---
 
