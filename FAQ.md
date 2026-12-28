@@ -6,8 +6,9 @@ Spatial Bridge for Windows · [Installation guide](README.txt) · [Troubleshooti
 |---|---|
 | [Overview](#overview) | [Listening environment](#listening-environment) · [Tracking source](#tracking-source) · [Quest and Virtual Desktop](#how-do-i-use-quest-head-tracking-in-a-flat-screen-game-with-virtual-desktop) · [Recenter](#recenter) · [Audio routing](#audio-routing) · [Start audio](#start-audio) |
 | [Speakers](#speakers) | [5.1 and 7.1](#51-and-71) · [Speaker position](#speaker-position) |
+| [Sound](#sound) | [Equalizer](#equalizer) · [Presets](#presets) · [Playback](#playback) |
 | [Calibration](#calibration) | [Live orientation](#live-orientation) · [Guided calibration](#guided-calibration) |
-| [Settings](#settings) | [Head tracking](#head-tracking) · [Forward to OpenTrack](#forward-to-opentrack) · [Playback](#playback) · [Check for updates](#check-for-updates) · [Start at sign-in](#start-at-sign-in) · [Audio devices](#audio-devices) · [Reset notices](#reset-notices) · [Quit Spatial Bridge](#quit-spatial-bridge) |
+| [Settings](#settings) | [Head tracking](#head-tracking) · [Forward to OpenTrack](#forward-to-opentrack) · [Check for updates](#check-for-updates) · [Start at sign-in](#start-at-sign-in) · [Audio devices](#audio-devices) · [Reset notices](#reset-notices) · [Quit Spatial Bridge](#quit-spatial-bridge) |
 
 ## Overview
 
@@ -279,6 +280,36 @@ Choose **Static** as your tracking source and run **Test speakers** at low volum
 
 If the test sounds right, check [whether your game is sending surround sound](#51-and-71). To test a right turn, play the center test sound and select **+90°**. With the default 7.1 layout, you should hear it on your right. With 5.1, you may hear it between the front right and right surround speakers. Select **Live** when you finish.
 
+## Sound
+
+### Equalizer
+
+#### How do I adjust the sound without changing the speaker positions?
+
+Choose your output on **Overview**, then open **Sound**. The gray curve previews your settings. Select **Enable** to hear them. You can switch effects off at any time while head tracking stays active.
+
+In **Graphic**, drag a dot up or down to adjust one of ten fixed bands. In **Parametric**, drag sideways to change frequency. A higher **Q** narrows the range you adjust.
+
+If boosting a band causes distortion, lower **Preamp**. The optional **Peak limiter** reduces all channels together to preserve their balance.
+
+### Presets
+
+#### Can I keep different settings for headphones and speakers?
+
+Each Windows output has three slots, **A**, **B** and **C**. Choose a slot before editing. Spatial Bridge saves your changes automatically for that output.
+
+**Export** saves one slot as a `.sbeq` file. **Import** replaces the selected slot after confirmation. Imported effects start off so you can check the settings before enabling them.
+
+### Playback
+
+#### Why does direct playback sound different? Should I enable another spatial effect?
+
+**Standard** recreates the effect of listening to speakers positioned around you. Additional surround effects can process the same audio twice and alter its direction or tone.
+
+For a direct comparison with stereo music, disable **Early reflections** under **Speakers** and enable **Sound → Stereo bypass**. This applies only to stereo sources in Standard mode. Turn **Effects** off as well to compare without EQ.
+
+If you want Windows to handle spatial sound, choose **Spatial Audio Output** instead. Leave effects off on both ends of the virtual cable in every mode.
+
 ## Calibration
 
 ### Live orientation
@@ -368,16 +399,6 @@ Forwarding starts off each time you launch Spatial Bridge. It’s unavailable wh
 
 Use camera control with compatible offline games. See the [multiplayer warning](#why-does-spatial-bridge-display-a-multiplayer-warning).
 
-### Playback
-
-#### Why does direct playback sound different? Should I enable another spatial effect?
-
-**Standard** recreates the effect of listening to speakers positioned around you. Additional surround effects can process the same audio twice and alter its direction or tone.
-
-For a direct comparison with stereo music, disable **Early reflections** under **Speakers** and enable **Settings → Stereo bypass**. Bypass applies only to stereo sources.
-
-If you want Windows to handle spatial sound, choose **Spatial Audio Output** instead. Leave effects off on both ends of the virtual cable in every mode.
-
 <a name="updates-and-startup"></a>
 
 ### Check for updates
@@ -389,6 +410,10 @@ If a newer version is available, select **Release notes** to review the changes 
 ### Start at sign-in
 
 Launches Spatial Bridge when you sign in to Windows. Audio and forwarding remain off until you start them.
+
+#### Can I keep settings beside the app?
+
+Quit Spatial Bridge and create an empty file named `portable.ini` beside the executable. On the next launch, the app uses a separate **Data** folder and disables **Start at sign-in**. Disable any existing sign-in entry before switching. Remove the marker while the app is closed to return to your original settings.
 
 #### Do my settings survive a restart? Why is tracking still active after Stop audio?
 

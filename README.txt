@@ -1,4 +1,19 @@
-SPATIAL BRIDGE 2.5.0-rc2   /   Read before use
+SPATIAL BRIDGE 2.6.0-rc3   /   Read before use
+
+PUBLIC RELEASE CANDIDATE   /   No installer
+Extract the entire ZIP into a trusted folder that other users cannot change.
+Keep openvr_api.dll beside the EXE. SteamVR Direct checks the bundled DLL
+before loading it. If it is missing or invalid, extract a clean copy from
+the original package. Other tracking sources work independently.
+
+Default settings use %LOCALAPPDATA%\Spatial Bridge, as in 2.5.0.
+For folder-only settings, quit all copies and create an empty file named
+portable.ini next to the EXE before launch. Check that the name does not
+end in .txt. This mode uses a separate Data folder and disables Start at
+sign-in. Disable any previous sign-in entry in the original copy first.
+Remove portable.ini while closed to return to your original preferences.
+If storage is read-only, changes last only for this session. Windows,
+SteamVR and your browser may independently write files elsewhere.
 
 MULTIPLAYER WARNING
 We strongly recommend that you do not use Spatial Bridge with multiplayer
@@ -28,20 +43,63 @@ See OPEN_SOURCE_NOTICES.txt for data attribution and third-party terms.
 Use Privacy or Credits in the license window before accepting.
 Read EULA.txt. Choose I agree to continue or Decline to exit.
 Both initial notices have a "Do not display this message again" checkbox.
-The first launch of 2.5.0-rc2 shows the revised license. Only I agree
+The first launch of 2.6.0-rc3 shows the revised license. Only I agree
 or Continue saves a checked box. Cancel, Decline and closing a notice
 save nothing. Changed notices are shown again. Each preference is stored
-separately under %LOCALAPPDATA%\Spatial Bridge in hide-eula.txt and
+by default under %LOCALAPPDATA%\Spatial Bridge in hide-eula.txt and
 hide-multiplayer.txt. No acceptance data is sent to a server.
 Settings > Legal and privacy opens the full agreement at any time.
 Settings > Reset notices restores both prompts without changing audio
 settings. The EULA returns next launch and the warning next live audio start.
 
+SOUND   /   Equalizer and output processing
+
+1. On Overview, choose the output you listen to. Open Sound and confirm
+   the device name below the graph. Each Windows output has three presets
+   (A, B and C). Select a slot to edit it. Changes save automatically.
+2. Start with low volume. Effects start off on new outputs. The grey
+   curve previews your preset. Select Enable to hear it. Bypass turns
+   off the Sound effects while keeping tracking and spatial rendering.
+   Changes apply live, including during Test speakers.
+3. In Graphic mode, drag a dot up or down for gain. The ten fixed bands
+   cover 31 Hz to 16 kHz. In Parametric mode drag horizontally as well
+   to set frequency (20 Hz to 20 kHz). Use the arrows beside Equalizer
+   to select overlapping dots. A higher Q narrows a band's effect.
+   The two modes share gain values. Custom frequencies and Q are kept
+   when switching to Graphic and restored on return to Parametric.
+4. Dots show individual band gain. The curve includes the combined EQ,
+   preamp, bass, treble and loudness settings. The display stops at
+   +/-12 dB. Peak EQ gain estimates the combined response across the
+   graph, before limiting. A positive peak may require more headroom.
+5. Lower Preamp before boosting. Bass and Treble are 120 Hz and 6.5 kHz
+   shelves. Loudness adds a fixed low-volume contour (+4 dB bass,
+   +2 dB treble). It does not measure your Windows volume.
+6. Peak limiter reduces all channels together when a sample would exceed
+   98 percent of full scale. This is a sample limiter, not true-peak
+   protection. It cannot prevent distortion upstream or in a downstream
+   spatial renderer. The clipped sample count covers the current stream.
+7. Export saves a single .sbeq preset without a device identifier.
+   Import replaces the selected slot after confirmation and starts
+   bypassed. Reset preset restores flat settings with effects off.
+   Other equalizer formats are not supported. Export before changing
+   drivers, as Windows may assign a different device identifier.
+
+For Standard, processing follows binaural rendering. For Home Theater
+and Built-in Surround Processing, it follows speaker redistribution
+and includes the LFE channel. Spatial Audio Output applies the same
+filters to individual audio objects before Windows renders them.
+
+Stereo bypass has moved from Settings to Sound. It bypasses spatial
+processing for stereo sources in Standard mode and leaves the EQ
+available. For stereo EQ alone, choose Standard, enable Stereo bypass
+and route stereo audio through the bridge. Other Windows apps that
+play directly to your headphones are unaffected.
+
 QUICK START   /   Android Head Tracker (Bluetooth)   /   Experimental
 
 1. Quit prior copies and extract the entire ZIP. Pair your headset with
    Windows over Bluetooth. Close other apps using the motion sensor.
-2. Run SpatialBridge-2.5.0-rc2.exe. Under Overview > Tracking source
+2. Run SpatialBridge-2.6.0-rc3.exe. Under Overview > Tracking source
    choose Android Head Tracker (Bluetooth). Leave audio stopped.
 3. Wait for Connected. Face the screen and press Alt+C. Turn right,
    nod and tilt. Check Yaw, Pitch and Roll on Overview. To recenter
@@ -66,12 +124,12 @@ The app retries automatically. Face forward and recenter after reconnecting.
 QUICK START   /   SteamVR Direct (experimental, Windows x64)
 
 1. Quit older copies from the tray. Extract the entire ZIP to a new folder.
-   Keep openvr_api.dll beside SpatialBridge-2.5.0-rc2.exe. No Python,
+   Keep openvr_api.dll beside SpatialBridge-2.6.0-rc3.exe. No Python,
    virtual tracking driver or separate OpenVR SDK installation is needed.
 2. Connect the headset to your PC. For Quest 3, use your usual PC VR
    connection. Open SteamVR and verify that SteamVR sees a tracked headset.
    A standalone Quest session alone does not provide a PC SteamVR pose.
-3. Run SpatialBridge-2.5.0-rc2.exe. On Overview choose SteamVR Direct
+3. Run SpatialBridge-2.6.0-rc3.exe. On Overview choose SteamVR Direct
    under Tracking source. The app waits for SteamVR without launching it.
    The first valid orientation becomes center. Face forward and press
    Alt+C or Recenter. No Maxwell calibration or OpenTrack input is needed.
@@ -101,7 +159,7 @@ QUICK START   /   Forward headset or SteamVR tracking to OpenTrack
 
 No audio cable or live audio is required for tracking alone.
 1. Quit any prior Spatial Bridge from the tray. Extract the whole ZIP.
-   Run SpatialBridge-2.5.0-rc2.exe. Choose your direct tracker on Overview.
+   Run SpatialBridge-2.6.0-rc3.exe. Choose your direct tracker on Overview.
 2. Face forward and press Alt+C. For Audeze Maxwell 2 ANC, first use
    Calibration to enable pitch and roll.
 3. In OpenTrack set INPUT to UDP over network, listening on port 4242.
@@ -134,7 +192,7 @@ Destination (Settings only)
   If the game already rotates audio with its camera, check for double
   rotation. Use tracking alone if necessary.
 
-RC2   /   Startup and shutdown
+RC3   /   Startup and shutdown
 
 Audio starts stopped, including at Windows sign-in. Start audio from
 the window or tray and confirm the multiplayer warning if shown.
@@ -142,13 +200,13 @@ Calibration and End test do not start live audio. Mode changes stop
 playback without a prompt. Device recovery stays automatic only while
 you have requested playback.
 
-X, Alt+F4, Settings > Quit Spatial Bridge and tray > Quit exit RC2.
+X, Alt+F4, Settings > Quit Spatial Bridge and tray > Quit exit RC3.
 Tray and Escape intentionally leave the session running. Use the tray
-icon to restore a running session. Opening the same RC2 EXE a second
+icon to restore a running session. Opening the same RC3 EXE a second
 time brings back the existing window and stops playback and forwarding.
 Older builds can remain active after X. Quit them from the tray first.
 If an old version launches at sign-in, remove its sign-in entry in
-that version or accept the RC2 prompt to switch the executable.
+that version or accept the RC3 prompt to switch the executable.
 
 Quick test with offline media
 1. Start live audio, quit with X, reopen and check for Stopped.
@@ -161,7 +219,7 @@ If audio persists after exit, check Windows Volume Mixer for direct
 output, other audio tools and the cable's Listen to this device option.
 Spatial Bridge does not change default Windows playback assignments.
 
-SPATIAL BRIDGE 2.5.0-rc2   /   Auto-center
+SPATIAL BRIDGE 2.6.0-rc3   /   Auto-center
 
 Select Headphones on Overview, then Settings > Head tracking >
 Auto-center. This preference is off by default. Existing
@@ -190,13 +248,13 @@ the focused window. Quit any app using the shortcut and restart Spatial
 Bridge to retry registration. A live tracker is required. Disable auto-center
 if you spend long periods looking away from the screen.
 
-HOME THEATER 2.5.0-rc2   /   HDMI playback test
+HOME THEATER 2.6.0-rc3   /   HDMI playback test
 
 Keep HDMI at 24 bit, 48000 Hz, 7.1 if supported. Set CABLE Input
 to eight channels at 48000 Hz. Turn off enhancements and spatial
 processing on the cable and output. Use multichannel PCM on the receiver.
 
-1. Quit the previous version from its tray menu. Start SpatialBridge-2.5.0-rc2.exe.
+1. Quit the previous version from its tray menu. Start SpatialBridge-2.6.0-rc3.exe.
 2. Select Home Theater and Static. Confirm the HDMI output shows 8 ch.
    Set gain to -9 dB for testing. Play the same game scene for one minute.
 3. Watch the Overview counters while playing. A single gap on startup
@@ -226,17 +284,17 @@ Quit Spatial Bridge, extract the entire new ZIP to a separate folder
 and launch the new app there. Keep openvr_api.dll beside the program.
 Your preferences carry over. Nothing is installed automatically.
 
-SPATIAL BRIDGE 2.5.0-rc2   /   Upgrade check
+SPATIAL BRIDGE 2.6.0-rc3   /   Upgrade check
 
-Extract to a new folder and run SpatialBridge-2.5.0-rc2.exe directly.
-The title bar and tray tooltip should say Spatial Bridge 2.5.0-rc2.
+Extract to a new folder and run SpatialBridge-2.6.0-rc3.exe directly.
+The title bar and tray tooltip should say Spatial Bridge 2.6.0-rc3.
 Settings shows Release Candidate in the right panel.
 If a previous copy is open, use Settings > Quit Spatial Bridge in that
 copy and click Retry in the new prompt. Older builds may hide on X.
 A shortcut pointing to an older folder will still open that copy.
 The portable app does not replace your old files or desktop shortcuts.
 
-AUDIO DEVICES   /   2.5.0-rc2
+AUDIO DEVICES   /   2.6.0-rc3
 
 Quit the previous build via Settings > Quit Spatial Bridge.
 On Overview click Input or Output device names to open the lists.
@@ -246,7 +304,7 @@ endpoint for Home Theater. Choose the environment first. Each mode
 remembers its own output. Switching devices while playing restarts the
 stream. If stopped, click Start audio. Rescan after connecting a device.
 
-WINDOW SIZE   /   2.5.0-rc2
+WINDOW SIZE   /   2.6.0-rc3
 
 Quit the previous version from its tray menu before opening this EXE.
 The existing audio configuration is shared with previous 2.1 releases.
@@ -265,12 +323,12 @@ zoom to the Windows scale and retains saved audio preferences.
 The app remembers the size on exit. Zoom is limited by available space.
 On wide screens you may see dark margins around the centered controls.
 
-SPATIAL BRIDGE 2.5.0-rc2    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
+SPATIAL BRIDGE 2.6.0-rc3    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
 
 FIRST TEST   /   No headset, OpenTrack or virtual cable needed
 
 1. Extract this ZIP. Quit any earlier Maxwell Rotate bridge, including
-   its tray icon. Launch SpatialBridge-2.5.0-rc2.exe. Begin with low volume.
+   its tray icon. Launch SpatialBridge-2.6.0-rc3.exe. Begin with low volume.
    You need no Python, previous download, installer or internet access.
    This is an unsigned test build.
 2. Click Home Theater. Choose the receiver or multichannel sound device
@@ -357,7 +415,7 @@ Headphones / Standard (recommended)
   Built-in head-tracked binaural processing. Choose a 48 kHz stereo
   endpoint such as Maxwell Game. Disable additional spatial processing.
   Stereo near center stays direct with Room off. W toggles early
-  reflections. Settings offers stereo bypass. Surround keeps center and
+  reflections. Sound offers stereo bypass. Surround keeps center and
   LFE in the two-ear mix. Speakers edits the virtual layout and trims.
 
 Headphones / Spatial Audio Output
@@ -391,7 +449,7 @@ modes, -9 dB for native surround, 0 dB for direct stereo. Lower the
 level if clips rise. Buffer estimates exclude driver and wireless delay.
 X quits. Use Tray or Escape to keep running in the background.
 Start at sign-in is optional. Turn it off before moving or deleting the
-EXE. Preferences are stored in %LOCALAPPDATA%\Spatial Bridge\v21.bin.
+EXE. Default preferences are stored in %LOCALAPPDATA%\Spatial Bridge\v21.bin.
 To reset, quit and delete that file. Switch games back to their normal
 output before removing the bridge.
 

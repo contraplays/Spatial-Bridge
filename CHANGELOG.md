@@ -1,5 +1,12 @@
 # Release history
 
+## 2.6.0 RC3 • Pre-release
+
+- Added the **Sound** tab with ten-band graphic and parametric EQ, preamp, bass, treble, loudness and a linked peak limiter.
+- Added three automatic preset slots per output and individual `.sbeq` import and export. Moved **Stereo bypass** to Sound.
+- Added optional `portable.ini` storage and improved handling of long and non-English paths.
+- Restricted DLL lookup and added an integrity check for the OpenVR loader beside the executable.
+
 ## 2.5.0 RC2 • Pre-release
 
 - Added **Android Head Tracker (Bluetooth)** as an experimental Windows tracking source for compatible Android Head Tracker 1.x sensors.

@@ -1,5 +1,5 @@
 Spatial Bridge Privacy Policy
-Version 2.5.0-rc2 | 27 December 2026
+Version 2.6.0-rc3 | 28 December 2026
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays
 Privacy requests — contrabang@outlook.com
@@ -28,9 +28,11 @@ Audio and live tracking samples are processed in memory and may remain buffered 
 
 Saved preferences and deletion
 
-The app stores settings in %LOCALAPPDATA%\Spatial Bridge (or a relative Spatial Bridge folder if the local profile path is unavailable). v21.bin can include hashes of device identifiers, the forwarding destination, calibration, audio levels, routing, tracking and interface preferences. Hashing does not guarantee anonymity. If you hide a notice after accepting it, hide-eula.txt or hide-multiplayer.txt stores a marker for that version of the notice. Older versions may leave accepted-eula.txt. Settings > Reset notices clears current suppression choices. No choices are sent to the developer.
+The app stores settings in %LOCALAPPDATA%\Spatial Bridge by default. With portable.ini beside the executable, the app uses the Data subfolder there instead. If storage is unavailable, changes remain in memory for this session. v21.bin can include hashes of device identifiers, the forwarding destination, calibration, audio levels, routing, tracking and interface preferences. Hashing does not guarantee anonymity. If you hide a notice after accepting it, hide-eula.txt or hide-multiplayer.txt stores a marker for that version of the notice. Older versions may leave accepted-eula.txt. Settings > Reset notices clears current suppression choices. No choices are sent to the developer.
 
-Start at sign-in saves the program path in the Spatial Bridge value under HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run. Local settings persist across restarts and upgrades until changed or removed. To erase them, disable Start at sign-in, quit from the tray and delete the Spatial Bridge settings folder. Delete the extracted program separately to uninstall. We cannot access or erase your local files remotely.
+The Sound tab stores three presets per output in sound-v1.bin in the same settings folder. Saves use sound-v1.bin.tmp during replacement. Outputs are identified by a hash. Export writes a separate .sbeq file to the location you choose, including outside the app folder if selected. It contains effect settings without a device identifier. Delete exported files separately.
+
+In portable mode the app makes no sign-in registry changes and does not remove old entries. Windows, the browser and third-party runtimes may keep their own records. In default mode, Start at sign-in saves the program path in the Spatial Bridge value under HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run. Local settings persist across restarts and upgrades until changed or removed. To erase them, disable Start at sign-in, quit from the tray and delete the Spatial Bridge settings folder. Delete the extracted program separately to uninstall. We cannot access or erase your local files remotely.
 
 Manual update checks
 
