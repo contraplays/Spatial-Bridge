@@ -1,5 +1,11 @@
 # Release history
 
+## 2.4.0 RC3 • Pre-release
+
+- Use **Settings → Check for updates** to check GitHub for newer portable versions, including release candidates.
+- Open release notes or download the ZIP in your browser. Checks are manual and updates are never installed automatically.
+- Updated the installation guide and privacy policy to explain the optional GitHub connection.
+
 ## 2.4.0 RC2 • Pre-release
 
 - SteamVR Direct reads yaw, pitch and roll from an active PC SteamVR session. Headset position is ignored.
