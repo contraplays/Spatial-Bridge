@@ -36,10 +36,9 @@ What began as a little holiday coding experiment ended up as Spatial Bridge.
 
 > [!NOTE]
 > **Important Windows Audio Setup**
->
-> Match VB-CABLE to your source and turn off audio effects so Spatial Bridge can process each channel independently.
->
-> Press **Win + R**, type `mmsys.cpl`, and press **Enter**.
+> Spatial Bridge requires [VB-CABLE Virtual Audio Cable](https://vb-audio.com/Cable/). Install and set your audio output to **CABLE Input** and disable audio effects to allow independent channel processing.
+> 
+> To condigure, press **Win + R**, type `mmsys.cpl`, and press **Enter**.
 >
 > 1. Under **Playback**, select **CABLE Input → Configure**. Choose **7.1 Surround** for 7.1 playback, **5.1 Surround** for 5.1 or **Stereo** for two-channel audio. Complete the setup.
 > 2. Turn off **Audio Enhancements** and **Spatial Sound** wherever available on both **Playback → CABLE Input** and **Recording → CABLE Output**.
