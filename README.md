@@ -24,7 +24,7 @@ As one does.
 
 The Audeze Maxwell 2 ANC was the pair of headphones I had on hand, so it was the first model I built native tracking for.
 
-As a Meta Quest 3 owner, it wasn’t long before I was using [OpenTrack](https://github.com/opentrack/opentrack) to retrieve tracking telemetry from SteamVR, which led me down another rabbit hole.
+As a Meta Quest 3 owner, it wasn’t long before I was using [OpenTrack](https://github.com/opentrack/opentrack) to retrieve tracking telemetry from SteamVR and pass it on to Spatial Bridge, which led me down another rabbit hole to simply integrate SteamVR and then have Spatial Bridge forward the pitch, yaw and roll data to OpenTrack.
 
 Spatial Bridge was designed to be hardware-independent, with [OpenTrack](https://github.com/opentrack/opentrack) integration extending compatibility to other tracking devices and VR headsets. As time permits, I hope to explore native support for other IMU-equipped headphones. For now, I believe this covers most of what an enthusiast needs.
 
