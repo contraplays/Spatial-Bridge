@@ -96,9 +96,22 @@ Pair your headset in Windows, select **Android Head Tracker (Bluetooth)** under 
 
 ### SteamVR Direct (Experimental)
 
-Spatial Bridge can read yaw, pitch and roll directly from a headset tracked by SteamVR on your PC. OpenTrack is optional. For Meta Quest 3, connect to your PC and confirm SteamVR sees the headset before selecting **SteamVR Direct**.
+Use your VR headset’s motion sensors to experience head-tracked spatial audio while playing flat-screen games on a virtual monitor.
 
-Face forward and press **Alt+C**. Leave **Auto-center** off if you want the soundstage to stay fixed during long turns. Spatial Bridge uses rotation only and leaves your SteamVR play space unchanged.
+**Using Virtual Desktop with Meta Quest**
+
+1. Connect your Quest to your Windows PC using Virtual Desktop and its Streamer app.
+2. Launch SteamVR and wait for the environment to load.
+3. Double-tap the menu button on your left controller to return to the virtual desktop.
+4. In Spatial Bridge, select **Overview → Tracking source → SteamVR Direct**.
+5. Face the center of your virtual monitor and press **Alt+C** to recenter.
+6. Turn your head right and nod. Verify that **Yaw** and **Pitch** respond to your movements on the Overview tab.
+7. Select **Start audio**.
+
+Alternatively, you can play flat-screen games directly inside SteamVR using **Theater Mode**.
+
+> [!TIP]
+> Headphones are recommended. Virtual Desktop may redirect audio to your headset before Spatial Bridge processes it. Select your preferred headphones as the output device in Spatial Bridge.
 
 ### [OpenTrack](https://github.com/opentrack/opentrack)
 
