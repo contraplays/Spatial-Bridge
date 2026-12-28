@@ -8,7 +8,7 @@ Spatial Bridge for Windows · [Installation guide](README.txt) · [Troubleshooti
 | [Speakers](#speakers) | [5.1 and 7.1](#51-and-71) · [Speaker position](#speaker-position) |
 | [Sound](#sound) | [Equalizer](#equalizer) · [Presets](#presets) · [Playback](#playback) |
 | [Calibration](#calibration) | [Live orientation](#live-orientation) · [Guided calibration](#guided-calibration) |
-| [Settings](#settings) | [Head tracking](#head-tracking) · [Forward to OpenTrack](#forward-to-opentrack) · [Check for updates](#check-for-updates) · [Start at sign-in](#start-at-sign-in) · [Audio devices](#audio-devices) · [Reset notices](#reset-notices) · [Quit Spatial Bridge](#quit-spatial-bridge) |
+| [Settings](#settings) | [Head tracking](#head-tracking) · [Forward to OpenTrack](#forward-to-opentrack) · [Check for updates](#check-for-updates) · [Start at sign-in](#start-at-sign-in) · [Audio devices](#audio-devices) · [Window size](#window-size) · [Reset notices](#reset-notices) · [Quit Spatial Bridge](#quit-spatial-bridge) |
 
 ## Overview
 
@@ -78,6 +78,18 @@ All four modes accept stereo, 5.1 and 7.1 audio.
 | Built-in Surround Processing | Your headset or audio device | Turning left or right |
 | Home Theater | Spatial Bridge distributes audio across physical speakers | Turning left or right |
 
+#### Can I turn stereo music into 7.1 surround sound?
+
+A stereo recording gives Spatial Bridge two channels to position in front of you. You can turn your head and hear those virtual speakers stay in place. Selecting 7.1 in Windows won’t recreate separate center, rear or subwoofer tracks that the recording never contained.
+
+#### Does Spatial Bridge work with movies, music and streaming services?
+
+Yes, when the player sends stereo, 5.1 or 7.1 PCM audio through the selected input at 48 kHz. For movies, choose a surround soundtrack where available and have the player decode it to PCM. Spatial Bridge can’t process a compressed bitstream passed directly to a receiver.
+
+#### Does Spatial Bridge track individual sounds inside a game?
+
+The game decides where footsteps, voices and vehicles belong in its audio mix. Spatial Bridge receives the resulting channels from Windows and positions each channel as a speaker. It has no access to individual game objects.
+
 <a name="headsets-and-vr"></a>
 
 ### Tracking source
@@ -87,6 +99,10 @@ All four modes accept stereo, 5.1 and 7.1 audio.
 #### Do I need special headphones?
 
 No. **Standard** supports any stereo headphones. A compatible headset’s built-in motion sensor or a separate tracking device provides head orientation. Select **Static** for playback without head tracking.
+
+#### Can I use one device for tracking and another for audio?
+
+Yes. For example, choose **SteamVR Direct** as your tracking source and select headphones connected to your PC or an HDMI receiver as your output. The headset supplies your head movements while the selected device plays the sound.
 
 #### Built-in headset tracking
 
@@ -130,9 +146,9 @@ For both applications running on the same PC, use the following settings.
 
 #### Static
 
-Provides a fixed soundstage without head tracking.
+##### Can I use Spatial Bridge without a head tracker?
 
-Designed for conventional surround playback, speaker calibration, audio comparisons and applications that already manage their own spatial audio positioning.
+Yes. Choose **Static** to listen from a fixed position. You can still use binaural surround, adjust virtual speakers and apply EQ. Static also works well for speaker tests and games that already position sound as you turn.
 
 #### SteamVR Direct
 
@@ -153,12 +169,17 @@ Use [Virtual Desktop](https://www.vrdesktop.net/) to display a Windows game on a
 
 Changes in both readings confirm that Spatial Bridge is receiving live head movements from SteamVR. Audio processing can now begin.
 
-**Recommended output** — Headphones connected to your PC. Virtual Desktop Audio can send unprocessed game audio directly to your Quest. Select your headphones as **Output** in Spatial Bridge.
+> [!TIP]
+> **Choosing your audio output**
+>
+> For flat-screen games, use separate headphones connected to your PC or a physical surround system. Virtual Desktop may send the original audio straight to your Quest before Spatial Bridge can process it. A separate output lets the Quest supply head tracking while Spatial Bridge handles playback.
+>
+> For native VR games, start with the headset’s own spatial audio. If you prefer physical speakers, try **Home Theater** and [check for double rotation](#why-does-the-sound-seem-to-turn-twice-in-vr).
 
 ##### 2. Add immersive audio
 
 1. In Windows Volume Mixer, route the game to **CABLE Input**. In Spatial Bridge, select **Loopback / CABLE Input** as the input. Use 48 kHz and disable effects on the virtual cable.
-2. Select **Headphones → Standard** and choose your headphones as **Output**. If you use Windows Spatial Sound, choose **Spatial Audio Output**.
+2. For headphones, choose **Headphones → Standard**, or **Spatial Audio Output** if you use Windows Spatial Sound. For physical surround speakers, choose **Home Theater**. Select your headphones or multichannel playback device as **Output**.
 3. Start audio at low volume. Keep the game camera still and turn your head to check the soundstage.
 
 See [Audio routing](#audio-routing) if the game is silent.
@@ -205,6 +226,18 @@ For a game or music app using VB-CABLE, configure the devices in this order.
 
 If you haven’t set up a virtual audio cable yet, follow the [installation guide](README.txt).
 
+#### Should I choose Headphones or Home Theater in my game?
+
+For surround playback through **Standard**, choose **Home Theater**, **Speakers**, **5.1** or **7.1** in the game, even if you’re wearing headphones. Match the layout to your virtual cable. Turn off the game’s headphone virtualization so the game and Spatial Bridge don’t both apply a headphone effect.
+
+#### Can I process my game while leaving Discord or music unchanged?
+
+Yes. In **Windows Volume Mixer**, send only the game to **CABLE Input**. Send Discord and your music player directly to your usual headphones or speakers. Restart any app that keeps using its previous output.
+
+#### Why do I hear an echo or two copies of the same sound?
+
+You may be hearing the original audio alongside the processed mix. In `mmsys.cpl`, open **Recording → CABLE Output → Properties → Listen** and clear **Listen to this device**. Check that other audio tools aren’t also sending the cable signal to your headphones.
+
 <a name="test-speakers-works-but-my-game-or-music-is-silent-where-do-i-look-first"></a>
 
 #### Why can I hear the speaker test but not my game or music?
@@ -220,6 +253,10 @@ If you haven’t set up a virtual audio cable yet, follow the [installation guid
 Check that your audio input and output use the same sample rate. We recommend **48,000 Hz (48 kHz)** on both devices, including both ends of your virtual audio cable.
 
 **24-bit, 48,000 Hz (Studio Quality)** is recommended for both input and output where supported. Matching sample rates is more important than matching bit depth.
+
+#### Does Spatial Bridge add latency?
+
+Yes. The **buffered** figure on Overview estimates how much audio is waiting to play. Your total delay also depends on the virtual cable, Windows drivers, wireless connection and receiver. Home Theater uses a larger buffer to help keep multichannel playback steady.
 
 ### Start audio
 
@@ -261,7 +298,25 @@ A **7.1** input supports eight channels, but the game may still be sending stere
 
 The **center** channel typically carries dialogue. The **low-frequency effects (LFE)** channel carries dedicated bass effects. **Standard** includes both in the headphone mix when available. **Home Theater** preserves a separate subwoofer channel. If the subwoofer is quiet, check your receiver’s bass settings.
 
+#### Does Spatial Bridge support overhead speakers or 7.1.4 systems?
+
+You can adjust the elevation of virtual speakers in **Standard** and **Spatial Audio Output**. Spatial Bridge accepts stereo, 5.1 and 7.1 input. It doesn’t accept a native 7.1.4 mix or send separate height channels to physical speakers.
+
+#### Can I use an optical cable instead of HDMI?
+
+For **Home Theater**, Windows must offer 5.1 or 7.1 PCM on the playback device. Most optical connections carry only two channels of PCM, even when they support compressed surround formats. Use HDMI with a receiver or soundbar that accepts multichannel PCM.
+
+#### What happens to the subwoofer when I turn my head?
+
+In **Home Theater**, the dedicated low-frequency effects channel stays on the LFE output as the other channels rotate. Your receiver controls which bass frequencies reach the subwoofer. Choose **Test speakers → LFE** at low volume to check it.
+
 ### Speaker position
+
+#### Why does turning my head sound different on headphones and physical speakers?
+
+In **Standard**, the virtual speakers stay in place as you turn. Look right and a voice at the center of the screen should sound farther to your left.
+
+In **Home Theater**, the soundstage follows your horizontal turn. Look 90° right and the same voice moves toward the right surround speaker, keeping it in front of you.
 
 <a name="why-does-speakers-show-only-angle-where-are-elevation-distance-and-trim"></a>
 
@@ -288,9 +343,17 @@ If the test sounds right, check [whether your game is sending surround sound](#5
 
 Choose your output on **Overview**, then open **Sound**. The gray curve previews your settings. Select **Enable** to hear them. You can switch effects off at any time while head tracking stays active.
 
-In **Graphic**, drag a dot up or down to adjust one of ten fixed bands. In **Parametric**, drag sideways to change frequency. A higher **Q** narrows the range you adjust.
+#### What’s the difference between Graphic and Parametric EQ?
 
-If boosting a band causes distortion, lower **Preamp**. The optional **Peak limiter** reduces all channels together to preserve their balance.
+**Graphic** gives you ten fixed bands. Drag a dot up or down to adjust its gain. In **Parametric**, you can also drag sideways to choose the frequency and adjust **Q**. Switching back to Graphic preserves your custom frequencies and Q values for the next time you select Parametric.
+
+#### What does Q mean?
+
+Q controls how wide a range of frequencies you adjust. Use a lower Q for a broad change in tone or a higher Q to target a narrow peak.
+
+#### What does the Peak limiter do?
+
+When a sample would exceed 98% of full scale, the limiter reduces all channels together to preserve their balance. If boosting a band causes distortion, lower **Preamp** first. The limiter can’t repair distortion already present in the source.
 
 ### Presets
 
@@ -298,9 +361,23 @@ If boosting a band causes distortion, lower **Preamp**. The optional **Peak limi
 
 Each Windows output has three slots, **A**, **B** and **C**. Choose a slot before editing. Spatial Bridge saves your changes automatically for that output.
 
-**Export** saves one slot as a `.sbeq` file. **Import** replaces the selected slot after confirmation. Imported effects start off so you can check the settings before enabling them.
+#### Can I share my equalizer presets?
+
+Yes. Select a slot and choose **Export** to save a `.sbeq` file. It contains your effect settings without your device identifier.
+
+To use a shared preset, select the destination slot and choose **Import**. Confirm the replacement, then check the settings before enabling effects. Imported effects start off.
 
 ### Playback
+
+#### What’s the difference between bypassing effects and Stereo bypass?
+
+**Effects OFF** skips EQ, tone controls, loudness and limiting. Spatial rendering and head tracking can still operate.
+
+**Stereo bypass** skips spatial rendering for two-channel sources in **Standard**. You can still apply EQ. Surround sources continue through the spatial renderer.
+
+#### Can I use Spatial Bridge just as an equalizer?
+
+Yes. For stereo music, choose **Headphones → Standard**, turn on **Sound → Stereo bypass** and enable effects. Route your music through the virtual cable. Choose **Static** if you don’t need tracking.
 
 #### Why does direct playback sound different? Should I enable another spatial effect?
 
@@ -323,6 +400,18 @@ If you want Windows to handle spatial sound, choose **Spatial Audio Output** ins
 | Turn left and right | Yaw |
 | Nod up and down | Pitch |
 | Tilt one ear toward your shoulder | Roll |
+
+#### Why does the soundstage move in the wrong direction?
+
+Watch **Yaw** as you turn right. If it goes negative, toggle **Settings → Reverse yaw**, face forward and recenter. This also changes the yaw sent to OpenTrack.
+
+#### Does Spatial Bridge support six degrees of freedom (6DoF)?
+
+Spatial Bridge uses three rotations. **Yaw** follows turns, **Pitch** follows nods and **Roll** follows sideways tilts. Leaning forward or stepping sideways doesn’t move the listening position. **Home Theater** uses yaw only.
+
+#### Why does my headset gradually lose its center position?
+
+Some motion sensors drift over time. Face the screen and press **Alt+C** to reset the selected axes. For headphones, [Auto-center](#head-tracking) can correct gradual drift when you hold still.
 
 ### Guided calibration
 
@@ -407,6 +496,10 @@ Checks GitHub for newer portable versions, including release candidates, when yo
 
 If a newer version is available, select **Release notes** to review the changes or **Download update** to open the ZIP download in your browser. Spatial Bridge never installs updates automatically. Audio and tracking remain available offline.
 
+#### Is Spatial Bridge digitally signed?
+
+The **2.6.0 RC3** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
+
 ### Start at sign-in
 
 Launches Spatial Bridge when you sign in to Windows. Audio and forwarding remain off until you start them.
@@ -425,6 +518,20 @@ Spatial Bridge saves your preferences between sessions. **Stop audio** ends play
 
 Use **Windows Sound** to check your devices and **Rescan devices** to refresh the list. Choose **Input** and **Output** under [Overview → Audio routing](#audio-routing).
 
+#### Does Spatial Bridge permanently change my Windows audio settings?
+
+Spatial Bridge leaves your Windows default playback device unchanged. Routing choices you make in Windows or in a game may remain after you quit. To hear an app directly again, switch its output from **CABLE Input** to your headphones or speakers.
+
+#### What happens if I disconnect my headphones during playback?
+
+Spatial Bridge tries to reconnect while playback is active. If your headphones don’t reappear, reconnect them, choose **Settings → Rescan devices** and confirm **Overview → Output**. If playback is stopped, select **Start audio**.
+
+### Window size
+
+#### How do I make the interface larger or smaller?
+
+Use **+** or **−** beside the title, or press **Ctrl + Plus** or **Ctrl + Minus**. Press **Ctrl + 0** to return to your Windows display scaling.
+
 ### Reset notices
 
 Select **Reset notices** to see previously dismissed messages again, including the [multiplayer warning](#why-does-spatial-bridge-display-a-multiplayer-warning) the next time you start audio.
@@ -438,6 +545,15 @@ An older copy may still be running in the Windows system tray, or a shortcut may
 1. Quit the running copy from the system tray.
 2. Extract the entire **Portable.zip** from [Releases](https://github.com/contraplays/Spatial-Bridge/releases) into a new folder.
 3. Launch Spatial Bridge from that folder, confirm the version in the title bar and update any pinned shortcuts.
+
+#### How do I uninstall Spatial Bridge?
+
+1. Disable **Start at sign-in** if enabled, then quit Spatial Bridge from the window or tray.
+2. Switch any games or apps using **CABLE Input** back to their usual playback device.
+3. If you want to keep your presets, export them or back up the settings folder before deleting it. In portable mode, the **Data** folder is inside the application folder.
+4. Delete the extracted application folder. To remove default settings as well, delete `%LOCALAPPDATA%\Spatial Bridge`.
+
+Virtual audio drivers are installed separately. Keep them if other apps still use them.
 
 ---
 

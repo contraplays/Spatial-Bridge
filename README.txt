@@ -453,8 +453,10 @@ EXE. Default preferences are stored in %LOCALAPPDATA%\Spatial Bridge\v21.bin.
 To reset, quit and delete that file. Switch games back to their normal
 output before removing the bridge.
 
-Only the executable is required. Audio stays in memory. No telemetry
-service, recording, firmware modification or game injection is used.
+Extract the complete ZIP. SteamVR Direct requires the bundled openvr_api.dll
+beside the executable. Other tracking sources can run without that DLL.
+Audio stays in memory. No telemetry service, recording, firmware modification
+or game injection is used.
 This release candidate was cross-compiled and tested offline. Windows launch,
 device routing, actual tracking, spatial providers and reconnection
 still require testing on real equipment. The interface uses native

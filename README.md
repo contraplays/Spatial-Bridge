@@ -37,11 +37,11 @@ What began as a little holiday coding experiment ended up as Spatial Bridge.
 > [!NOTE]
 > **Important Windows Audio Setup**
 >
-> Configure VB-CABLE for surround and turn off audio effects so Spatial Bridge can process each channel independently.
+> Match VB-CABLE to your source and turn off audio effects so Spatial Bridge can process each channel independently.
 >
 > Press **Win + R**, type `mmsys.cpl`, and press **Enter**.
 >
-> 1. Under **Playback**, select **CABLE Input → Configure → 7.1 Surround** and complete the setup.
+> 1. Under **Playback**, select **CABLE Input → Configure**. Choose **7.1 Surround** for 7.1 playback, **5.1 Surround** for 5.1 or **Stereo** for two-channel audio. Complete the setup.
 > 2. Turn off **Audio Enhancements** and **Spatial Sound** wherever available on both **Playback → CABLE Input** and **Recording → CABLE Output**.
 > 3. In **Properties → Advanced**, set both devices to **48,000 Hz (48 kHz)**. Choose **24-bit, 48,000 Hz (Studio Quality)** where supported.
 
