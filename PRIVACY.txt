@@ -1,5 +1,5 @@
 Spatial Bridge Privacy Policy
-Version 2.6.0-rc3 | 28 December 2026
+Version 2.7.0-rc3 | 28 December 2026
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays
 Privacy requests — contrabang@outlook.com
@@ -10,7 +10,7 @@ Spatial Bridge does not collect information for the developer or transmit your a
 
 What happens on your PC?
 
-The app checks Windows audio devices, formats, identifiers and compatible headset interfaces to route sound. Live audio uses the selected playback loopback or recording endpoint. Every sound routed there can be processed, including voice chat or a microphone if selected or routed there. Use only streams you are authorized to process. Check your output before playing private material over speakers.
+The app checks Windows audio devices, formats, identifiers and compatible headset interfaces to route sound. Live audio uses the selected playback loopback or recording endpoint. Automatic input follows the Windows default playback device, which can change during a session. Select a device by name to keep that input fixed. Every sound routed there can be processed, including voice chat and microphone audio already mixed into that source. The input picker excludes recognized microphones and Bluetooth audio. Windows device properties help identify wired sources. Use only streams you are authorized to process. Check your output before playing private material over speakers.
 
 Spatial Bridge registers Alt+C with Windows to recenter while the app is running. It does not record keystrokes.
 

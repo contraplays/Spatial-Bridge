@@ -1,5 +1,12 @@
 # Release history
 
+## 2.7.0 RC3 • Pre-release
+
+- **Automatic selection (Default)** follows Windows playback changes. Manual inputs stay selected across restarts.
+- Added wired playback, compatible capture cards and line inputs alongside virtual cables. Bluetooth audio and microphone inputs are excluded.
+- Routing pauses if the input and output match. Settings explains how to resolve the conflict.
+- Stereo at 48 kHz remains available for spatial processing. All eight meter positions remain visible, with inactive channels dimmed.
+
 ## 2.6.0 RC3 • Pre-release
 
 - Added the **Sound** tab with ten-band graphic and parametric EQ, preamp, bass, treble, loudness and a linked peak limiter.

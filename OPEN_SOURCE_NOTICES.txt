@@ -1,4 +1,4 @@
-Spatial Bridge 2.6.0-rc3
+Spatial Bridge 2.7.0-rc3
 Open-Source Attribution and Third-Party Notices
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays

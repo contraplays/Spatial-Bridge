@@ -1,4 +1,4 @@
-SPATIAL BRIDGE 2.6.0-rc3   /   Read before use
+SPATIAL BRIDGE 2.7.0-rc3   /   Read before use
 
 PUBLIC RELEASE CANDIDATE   /   No installer
 Extract the entire ZIP into a trusted folder that other users cannot change.
@@ -14,6 +14,36 @@ sign-in. Disable any previous sign-in entry in the original copy first.
 Remove portable.ini while closed to return to your original preferences.
 If storage is read-only, changes last only for this session. Windows,
 SteamVR and your browser may independently write files elsewhere.
+
+AUDIO INPUTS   /   RC3
+In Overview > Input, Automatic selection (Default) follows the Windows
+default playback device, including while streaming. If you used automatic
+selection in RC2, check the selected device before starting. To stay on a
+specific cable or device, choose it by name. This choice survives restart.
+
+When the default matches your output, live routing pauses to avoid
+feedback. Choose a different output or change the Windows default.
+If the default is unavailable or excluded, the app waits. An active
+session resumes when the route is eligible. Stop audio cancels retries.
+The app leaves your Windows settings unchanged.
+Choose Output first if it currently matches the playback source you want.
+Use a different endpoint for playback and output to avoid feedback.
+
+Virtual Audio includes recognized VB-CABLE and Voicemeeter endpoints.
+Playback Devices captures the entire mix on a wired Windows playback
+device. The original device may still be audible alongside Spatial Bridge.
+Capture Devices lists supported line, HDMI and digital audio inputs.
+A USB interface or capture card needs an identifiable audio endpoint.
+Microphone, ambiguous recording and Bluetooth sources are excluded.
+Any sounds already mixed into a source will be processed together.
+
+Use 48,000 Hz with 2, 6 or 8 channels. For spatial stereo, select
+Headphones > Standard and leave Stereo bypass off under Sound. Yellow
+"2 ch in" is informational. The other six meters remain dim. Check
+Settings > Audio Devices for details. An amber rate needs correction.
+A green border confirms the input format only. No automatic resampling.
+If a driver replaces a device ID, select the device again on Overview.
+Stop audio cancels retries. New launches always start with audio stopped.
 
 MULTIPLAYER WARNING
 We strongly recommend that you do not use Spatial Bridge with multiplayer
@@ -43,7 +73,7 @@ See OPEN_SOURCE_NOTICES.txt for data attribution and third-party terms.
 Use Privacy or Credits in the license window before accepting.
 Read EULA.txt. Choose I agree to continue or Decline to exit.
 Both initial notices have a "Do not display this message again" checkbox.
-The first launch of 2.6.0-rc3 shows the revised license. Only I agree
+The first launch of 2.7.0-rc3 shows the revised license. Only I agree
 or Continue saves a checked box. Cancel, Decline and closing a notice
 save nothing. Changed notices are shown again. Each preference is stored
 by default under %LOCALAPPDATA%\Spatial Bridge in hide-eula.txt and
@@ -99,7 +129,7 @@ QUICK START   /   Android Head Tracker (Bluetooth)   /   Experimental
 
 1. Quit prior copies and extract the entire ZIP. Pair your headset with
    Windows over Bluetooth. Close other apps using the motion sensor.
-2. Run SpatialBridge-2.6.0-rc3.exe. Under Overview > Tracking source
+2. Run SpatialBridge-2.7.0-rc3.exe. Under Overview > Tracking source
    choose Android Head Tracker (Bluetooth). Leave audio stopped.
 3. Wait for Connected. Face the screen and press Alt+C. Turn right,
    nod and tilt. Check Yaw, Pitch and Roll on Overview. To recenter
@@ -124,12 +154,12 @@ The app retries automatically. Face forward and recenter after reconnecting.
 QUICK START   /   SteamVR Direct (experimental, Windows x64)
 
 1. Quit older copies from the tray. Extract the entire ZIP to a new folder.
-   Keep openvr_api.dll beside SpatialBridge-2.6.0-rc3.exe. No Python,
+   Keep openvr_api.dll beside SpatialBridge-2.7.0-rc3.exe. No Python,
    virtual tracking driver or separate OpenVR SDK installation is needed.
 2. Connect the headset to your PC. For Quest 3, use your usual PC VR
    connection. Open SteamVR and verify that SteamVR sees a tracked headset.
    A standalone Quest session alone does not provide a PC SteamVR pose.
-3. Run SpatialBridge-2.6.0-rc3.exe. On Overview choose SteamVR Direct
+3. Run SpatialBridge-2.7.0-rc3.exe. On Overview choose SteamVR Direct
    under Tracking source. The app waits for SteamVR without launching it.
    The first valid orientation becomes center. Face forward and press
    Alt+C or Recenter. No Maxwell calibration or OpenTrack input is needed.
@@ -159,7 +189,7 @@ QUICK START   /   Forward headset or SteamVR tracking to OpenTrack
 
 No audio cable or live audio is required for tracking alone.
 1. Quit any prior Spatial Bridge from the tray. Extract the whole ZIP.
-   Run SpatialBridge-2.6.0-rc3.exe. Choose your direct tracker on Overview.
+   Run SpatialBridge-2.7.0-rc3.exe. Choose your direct tracker on Overview.
 2. Face forward and press Alt+C. For Audeze Maxwell 2 ANC, first use
    Calibration to enable pitch and roll.
 3. In OpenTrack set INPUT to UDP over network, listening on port 4242.
@@ -219,7 +249,7 @@ If audio persists after exit, check Windows Volume Mixer for direct
 output, other audio tools and the cable's Listen to this device option.
 Spatial Bridge does not change default Windows playback assignments.
 
-SPATIAL BRIDGE 2.6.0-rc3   /   Auto-center
+SPATIAL BRIDGE 2.7.0-rc3   /   Auto-center
 
 Select Headphones on Overview, then Settings > Head tracking >
 Auto-center. This preference is off by default. Existing
@@ -248,13 +278,13 @@ the focused window. Quit any app using the shortcut and restart Spatial
 Bridge to retry registration. A live tracker is required. Disable auto-center
 if you spend long periods looking away from the screen.
 
-HOME THEATER 2.6.0-rc3   /   HDMI playback test
+HOME THEATER 2.7.0-rc3   /   HDMI playback test
 
 Keep HDMI at 24 bit, 48000 Hz, 7.1 if supported. Set CABLE Input
 to eight channels at 48000 Hz. Turn off enhancements and spatial
 processing on the cable and output. Use multichannel PCM on the receiver.
 
-1. Quit the previous version from its tray menu. Start SpatialBridge-2.6.0-rc3.exe.
+1. Quit the previous version from its tray menu. Start SpatialBridge-2.7.0-rc3.exe.
 2. Select Home Theater and Static. Confirm the HDMI output shows 8 ch.
    Set gain to -9 dB for testing. Play the same game scene for one minute.
 3. Watch the Overview counters while playing. A single gap on startup
@@ -284,17 +314,33 @@ Quit Spatial Bridge, extract the entire new ZIP to a separate folder
 and launch the new app there. Keep openvr_api.dll beside the program.
 Your preferences carry over. Nothing is installed automatically.
 
-SPATIAL BRIDGE 2.6.0-rc3   /   Upgrade check
+SPATIAL BRIDGE 2.7.0-rc3   /   Upgrade check
 
-Extract to a new folder and run SpatialBridge-2.6.0-rc3.exe directly.
-The title bar and tray tooltip should say Spatial Bridge 2.6.0-rc3.
+Extract to a new folder and run SpatialBridge-2.7.0-rc3.exe directly.
+The title bar and tray tooltip should say Spatial Bridge 2.7.0-rc3.
 Settings shows Release Candidate in the right panel.
 If a previous copy is open, use Settings > Quit Spatial Bridge in that
 copy and click Retry in the new prompt. Older builds may hide on X.
 A shortcut pointing to an older folder will still open that copy.
 The portable app does not replace your old files or desktop shortcuts.
 
-AUDIO DEVICES   /   2.6.0-rc3
+INPUT FORMAT WARNINGS   /   2.7.0-rc3
+
+Click a yellow input reading in the footer to open Settings > Audio Devices.
+Yellow "2 ch in" means the selected input is set to stereo. Stereo at
+48 kHz supports head-tracked spatial effects. Leave Stereo bypass off in
+Standard mode to hear them. For discrete surround, select your virtual
+playback device in mmsys.cpl > Playback > Configure and choose 5.1 or 7.1.
+This reading describes the device format, not which channels a game uses.
+
+A yellow rate means the input is outside the supported 48 kHz format.
+In Windows Sound > More sound settings, choose the relevant device under
+Playback or Recording, then Properties > Advanced. Select 48,000 Hz and
+apply. Check both cable ends. Select Rescan devices after making changes.
+No settings are changed automatically. A stopped session stays stopped.
+The speaker test uses its own signal and does not test the cable.
+
+AUDIO DEVICES   /   2.7.0-rc3
 
 Quit the previous build via Settings > Quit Spatial Bridge.
 On Overview click Input or Output device names to open the lists.
@@ -304,7 +350,7 @@ endpoint for Home Theater. Choose the environment first. Each mode
 remembers its own output. Switching devices while playing restarts the
 stream. If stopped, click Start audio. Rescan after connecting a device.
 
-WINDOW SIZE   /   2.6.0-rc3
+WINDOW SIZE   /   2.7.0-rc3
 
 Quit the previous version from its tray menu before opening this EXE.
 The existing audio configuration is shared with previous 2.1 releases.
@@ -323,12 +369,12 @@ zoom to the Windows scale and retains saved audio preferences.
 The app remembers the size on exit. Zoom is limited by available space.
 On wide screens you may see dark margins around the centered controls.
 
-SPATIAL BRIDGE 2.6.0-rc3    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
+SPATIAL BRIDGE 2.7.0-rc3    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
 
 FIRST TEST   /   No headset, OpenTrack or virtual cable needed
 
 1. Extract this ZIP. Quit any earlier Maxwell Rotate bridge, including
-   its tray icon. Launch SpatialBridge-2.6.0-rc3.exe. Begin with low volume.
+   its tray icon. Launch SpatialBridge-2.7.0-rc3.exe. Begin with low volume.
    You need no Python, previous download, installer or internet access.
    This is an unsigned test build.
 2. Click Home Theater. Choose the receiver or multichannel sound device
@@ -385,7 +431,7 @@ C recenters when the app is focused. Alt+C also works in the tray.
 LIVE GAME OR MEDIA AUDIO
 
 If your previous VB-CABLE configuration works, keep it. Otherwise use
-Settings > Get VB-CABLE when no supported virtual device is detected.
+the optional VB-CABLE link in Settings when no input or cable is found.
 This opens the vendor site only after confirmation. The separate
 driver requires administrator access to install and a Windows restart.
 https://vb-audio.com/Cable/
@@ -407,7 +453,7 @@ https://vb-audio.com/Cable/
    layout and sample rates. Try the other capture path or Settings >
    Rescan devices. For a new device, rescan before opening the selector.
    Invalidated audio streams retry automatically. A saved disconnected
-   device waits for reconnection. Select Automatic to clear the choice.
+   device waits for reconnection. Select Automatic selection (Default) to follow Windows.
 
 LISTENING ENVIRONMENTS
 

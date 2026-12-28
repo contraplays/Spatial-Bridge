@@ -10,7 +10,7 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge v2.6.0 RC3 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.6.0-rc3/Spatial-Bridge-v2.6.0-rc3-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.6.0-rc3) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**[Download Spatial Bridge v2.7.0 RC3 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.7.0-rc3/Spatial-Bridge-v2.7.0-rc3-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.7.0-rc3) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 ---
 
@@ -38,9 +38,11 @@ And that's how a little holiday coding experiment became Spatial Bridge. I hope 
 
 > [!NOTE]
 > **Important Windows Audio Setup**
-> Spatial Bridge requires [VB-CABLE Virtual Audio Cable](https://vb-audio.com/Cable/). Install and set your audio output to **CABLE Input** and disable audio effects to allow independent channel processing.
+> Choose **Overview → Input → Automatic selection (Default)** to follow Windows, or select a device by name to keep it fixed. Choose a different device for **Output**. Use 48 kHz PCM.
+>
+> [VB-CABLE](https://vb-audio.com/Cable/) is optional. It lets you isolate a game from other apps and avoid hearing the original device alongside Spatial Bridge.
 > 
-> To condigure, press **Win + R**, type `mmsys.cpl`, and press **Enter**.
+> To configure VB-CABLE, press **Win + R**, type `mmsys.cpl`, and press **Enter**.
 >
 > 1. Under **Playback**, select **CABLE Input → Configure**. Choose **7.1 Surround** for 7.1 playback, **5.1 Surround** for 5.1 or **Stereo** for two-channel audio. Complete the setup.
 > 2. Turn off **Audio Enhancements** and **Spatial Sound** wherever available on both **Playback → CABLE Input** and **Recording → CABLE Output**.
@@ -144,7 +146,7 @@ Maintains a fixed soundstage without responding to head movement. Ideal for spea
 | Supported inputs | Stereo, 5.1 and 7.1 |
 | Headphone output | Stereo or compatible multichannel headphones |
 | Home theater output | 5.1 or 7.1 multichannel audio |
-| Virtual audio device | [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) or compatible alternative |
+| Optional virtual audio device | [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) or compatible alternative |
 | Head tracking | Audeze Maxwell 2 ANC, a compatible Android Head Tracker 1.x Bluetooth sensor (experimental), a headset tracked by SteamVR on PC, or [OpenTrack](https://github.com/opentrack/opentrack) |
 | Internet connection | Not required for normal operation |
 
@@ -155,12 +157,12 @@ Spatial Bridge is portable and requires no separate Python installation. Standar
 ## Getting Started
 
 1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR Direct.
-2. Install a compatible virtual audio cable if one is not already available.
+2. If you want to isolate one app, install a compatible virtual audio cable or use an existing one.
 3. Launch Spatial Bridge.
 4. Select your listening environment and preferred audio mode.
-5. Configure your virtual audio input and physical playback device.
+5. Choose your input and a separate output under **Overview → Audio routing**.
 6. Select and calibrate your tracking source.
-7. Route your game or application's audio through the virtual audio cable.
+7. Send your game or app to the selected playback device, or connect a supported capture or line input.
 8. Select **Start Audio**.
 
 For optimal results, configure all audio devices at 48 kHz and disable unnecessary audio enhancements on the virtual audio cable.
@@ -209,7 +211,7 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**v2.6.0 RC3 — Public Release Candidate**
+**v2.7.0 RC3 — Public Release Candidate**
 
 Select **Settings → Check for updates** to see whether a newer portable version is available on GitHub. You can read the release notes or download the ZIP in your browser. Spatial Bridge only checks when you ask and never installs updates automatically.
 

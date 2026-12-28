@@ -218,6 +218,12 @@ If **Raw tracker data** doesn’t move, check [Forward to OpenTrack](#forward-to
 
 **Input** selects the audio Spatial Bridge processes. **Output** selects the headphones, receiver or sound system that plays the result.
 
+**Automatic selection (Default)** follows the Windows default playback device, even while streaming. Select a device by name to keep that input fixed across restarts. If the input and output match, routing pauses to prevent feedback. Choose a different output to resume.
+
+You can also select a wired playback device or a compatible line, USB or HDMI capture input. Windows must expose a supported audio endpoint. Bluetooth audio and microphones are excluded from the input list. Bluetooth head tracking remains a separate option.
+
+A playback input includes everything sent to that device. You may hear the original mix as well. To isolate one app, use a virtual cable.
+
 For a game or music app using VB-CABLE, configure the devices in this order.
 
 1. In **Windows Volume Mixer**, select **CABLE Input** as the output for your game or music app.
@@ -225,6 +231,12 @@ For a game or music app using VB-CABLE, configure the devices in this order.
 3. Choose your headphones or HDMI receiver as **Output**. Start at low volume and select **Start audio**.
 
 If you haven’t set up a virtual audio cable yet, follow the [installation guide](README.txt).
+
+#### Why is the channel count or sample rate yellow?
+
+**2 ch in** means only the stereo source will be virtualized. You can keep listening at 48 kHz. For head-tracked stereo in Standard mode, leave **Sound → Stereo bypass** off. The eight meters stay visible, with unused channels dimmed.
+
+A yellow sample rate means the input needs to be set to **48,000 Hz** before playback can start. Open **Settings → Audio Devices** for details.
 
 #### Should I choose Headphones or Home Theater in my game?
 
@@ -498,7 +510,7 @@ If a newer version is available, select **Release notes** to review the changes 
 
 #### Is Spatial Bridge digitally signed?
 
-The **2.6.0 RC3** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
+The **2.7.0 RC3** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
 
 ### Start at sign-in
 
