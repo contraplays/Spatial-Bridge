@@ -1,5 +1,5 @@
 Spatial Bridge Privacy Policy
-Version 2.8.0-rc1 | 28 December 2026
+Version 2.8.0-rc2 | 29 December 2026
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays
 Privacy requests — contrabang@outlook.com
@@ -18,11 +18,11 @@ With SteamVR Direct selected, Spatial Bridge requests the headset pose locally t
 
 Android Head Tracker (Bluetooth) checks local HID sensor descriptions and reads the product name, orientation and sensor reset counter. The app attempts to restore the sensor's previous reporting settings when you switch sources or quit. The product name and sensor reports are not included in OpenTrack packets.
 
-Other tracking modes read motion reports from a compatible headset or receive OpenTrack packets on this PC at 127.0.0.1 UDP port 4243. Spatial Bridge uses yaw, pitch and roll. Other local programs can send packets to this port. Select Static for a fixed stage. Stopping audio can leave tracking active. The window close button quits. Tray or Escape keeps the app running in the background.
+Other tracking modes read motion reports from a compatible headset or receive OpenTrack-compatible packets on this PC at 127.0.0.1 UDP port 4243. Spatial Bridge uses yaw, pitch and roll. Other local programs can send packets to this port. Select Static for a fixed stage. Stopping audio can leave tracking active. The window close button quits. Tray or Escape keeps the app running in the background.
 
 Optional OpenTrack forwarding
 
-Forwarding starts off every launch. When enabled, Spatial Bridge sends live headset or SteamVR yaw, pitch and roll with three zero position values to the selected UDP receiver, even if audio is stopped or the window is in the tray. The default 127.0.0.1:4242 stays on this PC. Another local application listening on that port could receive it. Choosing a private LAN destination sends motion data off this PC and exposes the source network address to the receiver. UDP provides no encryption, recipient verification or delivery confirmation. Use only trusted networks and devices. The packets contain no audio or device identifiers. Turn off Forward to OpenTrack in Settings or quit to stop sending.
+Forwarding starts off every launch. When enabled, Spatial Bridge sends live headset, SteamVR or Direct Tracker yaw, pitch and roll with three zero position values to the selected UDP receiver, even if audio is stopped or the window is in the tray. The default 127.0.0.1:4242 stays on this PC. Another local application listening on that port could receive it. Choosing a private LAN destination sends motion data off this PC and exposes the source network address to the receiver. UDP provides no encryption, recipient verification or delivery confirmation. Use only trusted networks and devices. The packets contain no audio or device identifiers. Turn off Forward to OpenTrack in Settings or quit to stop sending.
 
 Audio and live tracking samples are processed in memory and may remain buffered until overwritten or exit. The app does not save recordings or a movement history. Windows, audio drivers, crash dumps, backups and other programs may handle data independently.
 
