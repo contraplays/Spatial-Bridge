@@ -35,28 +35,6 @@ And that's how a little holiday coding experiment became Spatial Bridge. I hope 
 ---
 
 ## Listening Modes
-> [!NOTE]
->
-> ## Important Windows Audio Setup
->
-> A **7.1 audio device** is recommended for your input. If you have one, set it as the default playback device in Windows. Spatial Bridge takes that audio and routes it to a different output.
->
-> If you don't have one, we recommend [VB-CABLE](https://vb-audio.com/Cable/). It provides a virtual 7.1 device: set **CABLE Input** as your Windows default playback device instead.
->
-> In Spatial Bridge, go to **Overview → Input** and choose **Automatic selection (Default)** to follow your Windows default, or select a specific device to keep it fixed. Then set **Output** to your intended listening device, such as headphones. Spatial Bridge sends the virtualized audio to your output device.
->
-> **Important: The input and output devices must be different.**
->
-> **For full surround, set both your input device and your game to 7.1.** For best results, use **24-bit, 48 kHz** audio.
->
-> ### Configure VB-CABLE for Surround
->
-> Press **Win + R**, type `mmsys.cpl`, and press **Enter**.
->
-> 1. Under **Playback**, select **CABLE Input → Configure**. Choose **7.1 Surround** for full surround (or **5.1 Surround** or **Stereo** to match your source), then complete the setup.
-> 2. Turn off **Audio Enhancements** and **Spatial Sound**, where available, on both **Playback → CABLE Input** and **Recording → CABLE Output**. This lets games send separate surround channels to Spatial Bridge.
-> 3. In **Properties → Advanced**, set both devices to **24-bit, 48,000 Hz (Studio Quality)** where supported, or otherwise **48,000 Hz**.
-> 4. Under **Playback**, right-click **CABLE Input** and select **Set as Default Device**.
  
 > [!IMPORTANT]
 > Keep **Spatial Sound off** on your virtual input device so games send separate surround channels to Spatial Bridge.
@@ -86,6 +64,31 @@ As you turn your head, the soundstage follows your orientation, allowing physica
 
 Supports 5.1 and 7.1 surround soundbars and home theater systems through compatible multichannel audio connections, including HDMI.
 
+
+---
+> [!NOTE]
+>
+> ## Important Windows Audio Setup
+>
+> A **7.1 audio device** is recommended for your input. If you have one, set it as the default playback device in Windows. Spatial Bridge takes that audio and routes it to a different output.
+>
+> If you don't have one, we recommend [VB-CABLE](https://vb-audio.com/Cable/). It provides a virtual 7.1 device: set **CABLE Input** as your Windows default playback device instead.
+>
+> In Spatial Bridge, go to **Overview → Input** and choose **Automatic selection (Default)** to follow your Windows default, or select a specific device to keep it fixed. Then set **Output** to your intended listening device, such as headphones. Spatial Bridge sends the virtualized audio to your output device.
+>
+> **Important: The input and output devices must be different.**
+>
+> **For full surround, set both your input device and your game to 7.1.** For best results, use **24-bit, 48 kHz** audio.
+>
+> ### Configure VB-CABLE for Surround
+>
+> Press **Win + R**, type `mmsys.cpl`, and press **Enter**.
+>
+> 1. Under **Playback**, select **CABLE Input → Configure**. Choose **7.1 Surround** for full surround (or **5.1 Surround** or **Stereo** to match your source), then complete the setup.
+> 2. Turn off **Audio Enhancements** and **Spatial Sound**, where available, on both **Playback → CABLE Input** and **Recording → CABLE Output**. This lets games send separate surround channels to Spatial Bridge.
+> 3. In **Properties → Advanced**, set both devices to **24-bit, 48,000 Hz (Studio Quality)** where supported, or otherwise **48,000 Hz**.
+> 4. Under **Playback**, right-click **CABLE Input** and select **Set as Default Device**.
+>    
 ---
 
 ## Sound
