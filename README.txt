@@ -1,6 +1,14 @@
 SPATIAL BRIDGE 2.8.0-rc1   /   Read before use
 
-PUBLIC RELEASE CANDIDATE   /   No installer
+PUBLIC RELEASE CANDIDATE   /   Windows 10 or 11 x64   /   No installer
+
+Spatial Bridge uses head tracking to position stereo, 5.1 or 7.1 audio
+around you. Listen through stereo headphones, a compatible surround
+headset, a multichannel soundbar or a home theater receiver. Choose
+Static for a fixed soundstage without a tracker.
+
+GETTING STARTED
+
 Extract the entire ZIP into a trusted folder that other users cannot change.
 Keep openvr_api.dll beside the EXE. SteamVR Direct checks the bundled DLL
 before loading it. If it is missing or invalid, extract a clean copy from
@@ -15,11 +23,47 @@ Remove portable.ini while closed to return to your original preferences.
 If storage is read-only, changes last only for this session. Windows,
 SteamVR and your browser may independently write files elsewhere.
 
-AUDIO INPUTS   /   RC1
-In Overview > Input, Automatic selection (Default) follows the Windows
-default playback device, including while streaming. If you used automatic
-selection in RC2, check the selected device before starting. To stay on a
-specific cable or device, choose it by name. This choice survives restart.
+1. Launch SpatialBridge-2.8.0-rc1.exe. Start at low volume.
+2. On Overview, choose your listening environment and mode. For stereo
+   headphones, start with Headphones > Standard.
+3. Under Audio routing, choose two different devices. Input is where your
+   game or app sends sound. Output is where you want to hear it.
+4. Choose a tracking source. Calibrate it if needed, then face forward
+   and press Alt+C. Choose Static to test without head tracking.
+5. Start your game or media, select Start audio and check the meters.
+
+IMPORTANT WINDOWS AUDIO SETUP
+
+Use 48,000 Hz PCM for input and output. Choose 24-bit where supported.
+For full 7.1 surround, set both the game and its playback device to 7.1.
+Stereo and 5.1 sources also work. Keep Spatial Sound off on the virtual
+input so Windows can deliver separate channels to Spatial Bridge.
+
+If you already have a 7.1 playback device, you can use it as the Windows
+default and listen through a separate output. If you need a virtual
+device, VB-CABLE is an optional way to provide one.
+https://vb-audio.com/Cable/
+
+Configure VB-CABLE for surround
+1. Press Win+R, enter mmsys.cpl and press Enter.
+2. Under Playback, select CABLE Input > Configure. Choose 7.1 Surround
+   for full surround, or choose 5.1 Surround or Stereo to match your
+   source. Complete the wizard.
+3. Open Properties for Playback > CABLE Input and Recording > CABLE
+   Output. Turn off Audio Enhancements and Spatial Sound wherever
+   available on both ends. Leave Listen to this device off.
+4. Under Advanced on both ends, select 24-bit, 48,000 Hz (Studio Quality)
+   where supported. Otherwise select an available 48,000 Hz format.
+5. To route all default audio through the cable, right-click CABLE Input
+   under Playback and select Set as Default Device. To route just one
+   game, leave the Windows default alone and choose CABLE Input in the
+   game or Windows Volume Mixer. Select that cable by name in the app.
+
+AUDIO INPUTS
+
+On Overview > Input, Automatic selection (Default) follows the Windows
+default playback device, including while streaming. To keep a specific
+cable or device selected, choose it by name. This choice survives restart.
 
 When the default matches your output, live routing pauses to avoid
 feedback. Choose a different output or change the Windows default.
@@ -45,10 +89,52 @@ A green border confirms the input format only. No automatic resampling.
 If a driver replaces a device ID, select the device again on Overview.
 Stop audio cancels retries. New launches always start with audio stopped.
 
+LISTENING ENVIRONMENTS
+
+Headphones / Standard (recommended)
+  Spatial Bridge renders binaural 3D audio for stereo headphones. Choose
+  a 48 kHz stereo output and disable extra spatial processing. No extra
+  spatial audio license is needed. Center dialogue and LFE are included
+  in the headphone mix. Use Speakers to adjust virtual positions and
+  trim. W toggles early reflections. Stereo near center stays direct
+  with Room off. Leave Stereo bypass off for head-tracked stereo.
+
+Headphones / Spatial Audio Output (compatibility mode)
+  Spatial Bridge tracks your head and sends audio and positions to
+  Windows Sonic for Headphones, Dolby Atmos for Headphones or DTS
+  Headphone:X. The selected renderer produces the final headphone mix.
+  Enable one provider on the headphone output only. Keep Spatial Sound
+  off on the virtual cable to preserve surround channels and avoid
+  processing the sound twice. External processing can affect timing,
+  positioning and fidelity. If activation fails, select Standard.
+  This path requires 48 kHz mono float objects. It requests a dedicated
+  LFE object when available, otherwise uses a centered dynamic object.
+
+Headphones / Built-in Surround Processing (Experimental)
+  Sends head-tracked 5.1 or 7.1 PCM to a compatible multichannel device.
+  Windows must show a native 5.1 or 7.1 output. A stereo endpoint cannot
+  accept this signal. For surround headphones, enable their built-in
+  processing. You can also use multichannel speakers for flat-screen
+  games in Virtual Desktop.
+
+Home Theater / Dynamic Surround (early development)
+  For VR, driving and flight simulators, choose a receiver or soundbar
+  that Windows recognizes as a native 5.1 or 7.1 device, for example
+  over HDMI. Discrete speakers give the most control over placement.
+  This mode follows yaw only. Turning right moves center dialogue to
+  the right while LFE stays on its own channel. Adjust speaker angles
+  on Speakers. Match the output layout and drag speakers into place.
+  Use receiver calibration for distances, timing and levels. Coverage
+  depends on placement. The bridge uses discrete PCM, with no compressed
+  bitstream encoding or decoding. It does not identify individual sounds
+  inside a channel. A game may already rotate its audio with the VR view.
+  Compare OpenTrack with Static using a stationary in-game sound.
+  There is no automatic detection of game-side head tracking.
+
 AUDIO BUFFERING   /   Settings > Audio Devices
 
 Choose your output on Overview, then select a fixed buffering profile.
-Balanced (Recommended) keeps the timing from 2.7.0 RC3.
+Balanced (Recommended) is the default for each output.
 Low Latency reduces the audio reserve. Try it for responsive gameplay.
 High Stability adds a reserve to help prevent gaps on busy systems.
 If audio skips, try Balanced or High Stability.
@@ -60,15 +146,32 @@ is an estimate. Device, wireless and external processing delays are extra.
 Windows spatial renderers control their own output timing. With Spatial
 Audio Output, these choices only change the input side of the bridge.
 
-MULTIPLAYER WARNING
-We strongly recommend that you do not use Spatial Bridge with multiplayer
-or anti-cheat protected games. Quit from the tray before starting a game
-of that kind. The X now quits. Stopping audio leaves
-tracking active. Check the rules of each game before use.
+MULTIPLAYER AND ANTI-CHEAT NOTICE
 
-Use at your own risk. Anti-cheat blocks, suspensions and permanent bans
-are possible. To the extent permitted by law, the developers accept no
-liability for these outcomes. No guarantee of compatibility is made.
+Spatial Bridge processes audio delivered through Windows and uses
+independently measured head movements to reposition sound in real time.
+It does not inject code into games, intercept game assets, modify game
+files or access game memory. Its purpose is to enhance spatial audio
+immersion. It has no features designed to give an unfair competitive
+advantage.
+
+Compatibility with individual games and their anti-cheat systems cannot
+be guaranteed. Each publisher sets its own rules for third-party software.
+These rules can change. Review the applicable Terms of Service and
+third-party software policies before playing multiplayer games.
+
+Spatial Bridge is provided "as is" and used at your own risk. You are
+responsible for following game and platform policies and assume the risk
+of account restrictions, suspensions or permanent bans arising from
+your use of the software. See EULA.txt for full terms.
+
+Stopping audio leaves tracking active. To exit completely, close the
+window with X or choose Quit from the tray menu.
+
+SUPPORT AND LICENSE
+
+FAQ: https://github.com/contraplays/Spatial-Bridge/blob/main/FAQ.md
+Troubleshooting: https://github.com/contraplays/Spatial-Bridge/blob/main/SUPPORT.md
 
 Enjoying Spatial Bridge? Support development with a one-time contribution
 through the Shop. Settings > Support on Patreon opens
@@ -134,7 +237,7 @@ and Built-in Surround Processing, it follows speaker redistribution
 and includes the LFE channel. Spatial Audio Output applies the same
 filters to individual audio objects before Windows renders them.
 
-Stereo bypass has moved from Settings to Sound. It bypasses spatial
+Find Stereo bypass under Sound. It bypasses spatial
 processing for stereo sources in Standard mode and leaves the EQ
 available. For stereo EQ alone, choose Standard, enable Stereo bypass
 and route stereo audio through the bridge. Other Windows apps that
@@ -188,6 +291,22 @@ QUICK START   /   SteamVR Direct (experimental, Windows x64)
    use the live audio guide below. Turn off simulated rotation after tests.
    If the VR application already rotates the camera or sound for you,
    avoid applying the same rotation twice. Try a fixed movie soundtrack.
+
+Using Virtual Desktop with Meta Quest
+  Connect your Quest to the PC through Virtual Desktop and its Streamer
+  app. Start SteamVR and wait for the environment to load. Double-tap
+  the menu button on the left controller to return to the desktop.
+  Choose Overview > Tracking source > SteamVR Direct. Face the center
+  of the virtual monitor and press Alt+C. Turn right and nod. Confirm
+  that Yaw and Pitch respond on Overview before selecting Start audio.
+  You can also play flat-screen games in SteamVR Theater Mode.
+
+  For flat-screen games, use separate headphones or a physical home
+  theater system. Virtual Desktop may send audio straight to the headset
+  before Spatial Bridge processes it. Check that the game still sends
+  audio to your selected input. The headset can continue tracking motion.
+  For native VR games, the headset's own spatial audio is generally
+  recommended. Try Home Theater for playback through physical speakers.
 
 SteamVR Direct reads headset orientation only for use by Spatial Bridge.
 It does not change the SteamVR play space or control SteamVR cameras.
@@ -273,7 +392,7 @@ while facing the monitor. Live audio is optional. Auto-center works
 with tracking alone. Set camera sensitivity and ranges in OpenTrack.
 Holding a deliberate turn for 10 seconds can recenter the camera.
 
-All three live tracking sources work in the headphone modes.
+Live head tracking works in the headphone modes.
 Static, Home Theater and speaker tests do not auto-center.
 Hold any orientation steady for 10 seconds. Checked axes ease to zero
 over 2.5 seconds. Unchecked axes keep tracking. Movement beyond
@@ -327,7 +446,8 @@ If a newer version is available, choose Release notes to read about it
 or Download update to open the portable ZIP link in your browser.
 Quit Spatial Bridge, extract the entire new ZIP to a separate folder
 and launch the new app there. Keep openvr_api.dll beside the program.
-Your preferences carry over. Nothing is installed automatically.
+Default preferences carry over. For folder-only settings, copy portable.ini
+and the Data folder while the app is closed. Nothing installs automatically.
 
 SPATIAL BRIDGE 2.8.0-rc1   /   Upgrade check
 
@@ -360,7 +480,7 @@ AUDIO DEVICES   /   2.8.0-rc1
 Quit the previous build via Settings > Quit Spatial Bridge.
 On Overview click Input or Output device names to open the lists.
 Windows Sound and Rescan devices remain in Settings.
-Choose Maxwell Game for stereo headphones, or a compatible 5.1 or 7.1
+Choose your stereo headphone output, or a compatible 5.1 or 7.1
 endpoint for Home Theater. Choose the environment first. Each mode
 remembers its own output. Switching devices while playing restarts the
 stream. If stopped, click Start audio. Rescan after connecting a device.
@@ -384,14 +504,11 @@ zoom to the Windows scale and retains saved audio preferences.
 The app remembers the size on exit. Zoom is limited by available space.
 On wide screens you may see dark margins around the centered controls.
 
-SPATIAL BRIDGE 2.8.0-rc1    |    Public Release Candidate    |    Windows 10 (1607+) or 11 x64
-
-FIRST TEST   /   No headset, OpenTrack or virtual cable needed
+HOME THEATER TEST   /   No headset, OpenTrack or virtual cable needed
 
 1. Extract this ZIP. Quit any earlier Maxwell Rotate bridge, including
    its tray icon. Launch SpatialBridge-2.8.0-rc1.exe. Begin with low volume.
    You need no Python, previous download, installer or internet access.
-   This is an unsigned test build.
 2. Click Home Theater. Choose the receiver or multichannel sound device
    under Output. Windows must expose six or eight channels at 48000 Hz.
    In Win+R > mmsys.cpl > Playback, choose your receiver, Configure
@@ -445,11 +562,10 @@ C recenters when the app is focused. Alt+C also works in the tray.
 
 LIVE GAME OR MEDIA AUDIO
 
-If your previous VB-CABLE configuration works, keep it. Otherwise use
-the optional VB-CABLE link in Settings when no input or cable is found.
-This opens the vendor site only after confirmation. The separate
-driver requires administrator access to install and a Windows restart.
-https://vb-audio.com/Cable/
+For a single game or media app, follow the VB-CABLE setup above. If you
+need the driver, the VB-CABLE link in Settings opens the vendor site
+after confirmation when no input or cable is found. Installation needs
+administrator access and a Windows restart.
 
 1. Set your GAME output to CABLE Input (playback). Use Windows Volume
    mixer or the game's output selector. Restart games that cache devices.
@@ -470,39 +586,6 @@ https://vb-audio.com/Cable/
    Invalidated audio streams retry automatically. A saved disconnected
    device waits for reconnection. Select Automatic selection (Default) to follow Windows.
 
-LISTENING ENVIRONMENTS
-
-Headphones / Standard (recommended)
-  Built-in head-tracked binaural processing. Choose a 48 kHz stereo
-  endpoint such as Maxwell Game. Disable additional spatial processing.
-  Stereo near center stays direct with Room off. W toggles early
-  reflections. Sound offers stereo bypass. Surround keeps center and
-  LFE in the two-ear mix. Speakers edits the virtual layout and trims.
-
-Headphones / Spatial Audio Output
-  Sends directional objects to a compatible Windows spatial provider.
-  Enable one on the selected headphone endpoint before starting. External
-  processing can affect timing, positioning and fidelity. Standard is
-  recommended. If object activation fails, select Standard manually.
-  This path requires 48 kHz mono float objects. It requests a dedicated
-  LFE object when available, otherwise uses a centered dynamic object.
-
-Headphones / Built-in Surround Processing (Experimental)
-  Sends rotated 5.1 or 7.1 PCM to a headphone device exposing a compatible
-  multichannel endpoint. A stereo-only USB device will not accept it.
-
-Home Theater / Dynamic Surround
-  Rotates the stage in the direction of your head across 5.1 or 7.1
-  physical speakers. This mode follows yaw only. A turn right moves
-  center dialogue right. Speakers lets you adjust actual speaker angles
-  for your seat. Match the output layout and drag speakers into place.
-  Use receiver calibration for distances, timing and levels. Coverage
-  depends on placement. The bridge uses discrete PCM, with no compressed
-  bitstream encoding or decoding. It does not identify individual sounds
-  inside a channel. A game may already rotate its audio with the VR view.
-  Compare OpenTrack with Static using a stationary in-game sound.
-  There is no automatic detection of game-side head tracking.
-
 GENERAL
 
 Start at low volume. The release candidate uses -6 dB for speaker and external
@@ -518,10 +601,8 @@ Extract the complete ZIP. SteamVR Direct requires the bundled openvr_api.dll
 beside the executable. Other tracking sources can run without that DLL.
 Audio stays in memory. No telemetry service, recording, firmware modification
 or game injection is used.
-This release candidate was cross-compiled and tested offline. Windows launch,
-device routing, actual tracking, spatial providers and reconnection
-still require testing on real equipment. The interface uses native
-drawing and simplified speaker graphics based on the concept image.
+This release candidate is in public testing. Hardware compatibility,
+audio rendering and tracking accuracy are still being evaluated.
 
 CREDITS
 Motion interface references
