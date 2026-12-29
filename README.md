@@ -12,25 +12,6 @@ Spatial Bridge connects existing audio equipment, tracking hardware and software
 
 **[Download Spatial Bridge v2.8.0 RC1 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.8.0-rc1/Spatial-Bridge-v2.8.0-rc1-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.8.0-rc1) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
----
-
-## Why Did I Make This?
-
-It started with a new pair of headphones and a simple question: could I use their built-in motion sensors to create a head-tracked spatial audio experience?
-
-Somewhere between experimenting with command-line scripts and rotating a 7.1 surround soundstage in real time, I accidentally vibe-coded an entire application.
-
-As one does when on a "vacation."
-
-My new Audeze Maxwell 2 ANC headphones had built-in motion sensors, and naturally, I couldn't leave well enough alone.
-
-Then I put on my Meta Quest 3 and thought, "Wait a minute... this thing has motion telemetry too." So I brought [OpenTrack](https://github.com/opentrack/opentrack) into the mix, configured SteamVR, and spatial audio worked like a charm. But then came another thought: OpenTrack is busy now, so why not integrate SteamVR directly into Spatial Bridge and feed the telemetry back to OpenTrack so it can go back to doing its thing?
-
-Apparently, I wasn't very good at being on vacation.
-
-**The goal of Spatial Bridge is simple: make immersive 3D positional audio accessible and give users control over their listening environment.**
-
-And that's how a little holiday coding experiment became Spatial Bridge. I hope you enjoy!
 
 ---
 
