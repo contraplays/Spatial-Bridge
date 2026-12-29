@@ -29,23 +29,32 @@ Experience immersive, head-tracked binaural 3D audio through any stereo headphon
 
 #### Spatial Audio Output — Compatibility Mode
 
-Provides audio and positional information to compatible third-party spatial audio renderers through the Windows Spatial Audio interface. Spatial Bridge handles head tracking and spatial positioning while the selected renderer produces the final headphone mix. Enable Spatial sound effects on your output device not on Virtual Cable Input. 
+Provides audio and positional information to existing Windows spatial audio solutions: **Windows Sonic for Headphones**, **Dolby Atmos for Headphones**, and **DTS Headphone:X**. In this mode, Spatial Bridge handles head tracking and spatial positioning, then passes the audio and positional information through the Windows Spatial Audio interface to your selected renderer, which produces the final headphone mix.
+
+> [!NOTE]
+> Enable your chosen option **only on headphone output devices** in Windows Sound settings, and keep spatial sound off on the virtual cable. Enabling it on the cable collapses the audio to stereo before Spatial Bridge can process the separate surround channels, and enabling it on both devices also processes the sound twice and risk distortions. 
 
 #### Built-in Surround Processing (Experimental)
 
-Delivers dynamically repositioned 5.1 or 7.1 surround audio to headphones equipped with compatible built-in surround processing. The headphone device must expose a multichannel audio interface to Windows.
+Delivers head-tracked 5.1 or 7.1 surround to home theater systems or compatible surround headphones. Spatial Bridge takes the surround audio from your game or media, shifts the soundstage in real time as you turn your head, and sends a standard multichannel signal to your playback device.
 
-### 🔊 Home Theater — Early Development
+**Ideal for head-tracked or flat-screen games in Virtual Desktop with real speakers.**
 
-Transform your existing surround system into a head-tracked spatial audio environment. Spatial Bridge dynamically redistributes audio across physical speakers as you turn, retaining discrete surround output, center dialogue and dedicated subwoofer effects.
-
-Particularly suited for seated VR experiences, including racing simulators, flight simulators and watching movies in virtual theaters. Enjoy the immersion of virtual reality with the power, fidelity and physical bass response of your existing home theater system.
-
-As you turn your head, the soundstage follows your orientation, allowing physical surround speakers to complement your virtual environment.
-
-Supports 5.1 and 7.1 surround soundbars and home theater systems through compatible multichannel audio connections, including HDMI.
+> [!NOTE]
+> **Hardware requirements:** Your home theater system or USB/wireless 7.1 headphones must appear in Windows as a native **5.1 or 7.1 multichannel audio device** not **Stereo**. Headphones also need their own built-in surround processing turned on for best effect.
 
 
+
+### 🔊 Home Theater Mode *(Early Development)*
+
+Transform your existing physical surround sound system into a head-tracked spatial audio environment. Spatial Bridge dynamically redistributes audio across your physical speakers as you turn your head, preserving discrete surround channels, center-channel dialogue, and dedicated subwoofer bass along the axis.
+
+* **Built for VR & Simulators:** Ideal for racing sims, flight sims, and VR games played inside a real speaker setup. Enjoy the immersion of virtual reality with the power, fidelity and physical bass response of your existing home theater system.
+* **Orientation-Synced Soundstage:** As you look around, the virtual soundstage shifts smoothly across your physical speakers so real-world surround channels align with what you see in VR.
+* **Wide Compatibility:** Supports 5.1 and 7.1 surround soundbars and home theater receivers via multichannel connections (such as HDMI). Works best with full-size discrete home theater speaker layouts.
+
+> [!NOTE]
+> **Setup Requirement:** Your AVR or soundbar must appear to Windows as a native **5.1 or 7.1 multichannel device**.
 ---
 
 ## Sound
