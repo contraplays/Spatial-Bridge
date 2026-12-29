@@ -173,7 +173,7 @@ For optimal results, configure all audio devices at 48 kHz and disable unnecessa
 
 ## ⚠️ Multiplayer and Anti-Cheat Notice
 
-Spatial Bridge processes audio delivered through Windows and uses independently measured head-tracking data to reposition sound in real time, to create dynamic soundstage. The application works like a sound equializer and relies on the same protocols. It does not inject code into games, intercept game assets, modify game files or access game memory. Its purpose is to enhance spatial audio immersion, with no functionality designed to provide an unfair competitive advantage.
+Spatial Bridge processes audio delivered through Windows and uses independently measured head-tracking data to reposition sound in real time on a dynamic soundstage. The application works like a sound equializer and relies on the same protocols. It does not inject code into games, intercept game assets, modify game files or access game memory. Its purpose is to enhance spatial audio immersion, with no functionality designed to provide an unfair competitive advantage.
 
 However, compatibility with individual games and their anti-cheat systems cannot be guaranteed. Policies governing third-party applications vary by publisher and may change over time. We recommend reviewing the applicable Terms of Service and third-party software policies before using Spatial Bridge in multiplayer games.
 
