@@ -66,6 +66,13 @@ Supports 5.1 and 7.1 surround soundbars and home theater systems through compati
 
 
 ---
+
+## Sound
+
+The **Sound** tab lets you adjust the tone of your headphones or speakers while keeping head tracking active. Choose a ten-band graphic or parametric equalizer, adjust bass and treble, and compare three presets per output. Effects start off for new outputs.
+
+[Explore the Sound controls](FAQ.md#sound)
+
 > [!NOTE]
 >
 > ## Important Windows Audio Setup
@@ -89,13 +96,7 @@ Supports 5.1 and 7.1 surround soundbars and home theater systems through compati
 > 3. In **Properties → Advanced**, set both devices to **24-bit, 48,000 Hz (Studio Quality)** where supported, or otherwise **48,000 Hz**.
 > 4. Under **Playback**, right-click **CABLE Input** and select **Set as Default Device**.
 >    
----
 
-## Sound
-
-The **Sound** tab lets you adjust the tone of your headphones or speakers while keeping head tracking active. Choose a ten-band graphic or parametric equalizer, adjust bass and treble, and compare three presets per output. Effects start off for new outputs.
-
-[Explore the Sound controls](FAQ.md#sound)
 
 ## Supported Tracking Sources
 
