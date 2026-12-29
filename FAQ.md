@@ -270,6 +270,8 @@ Check that your audio input and output use the same sample rate. We recommend **
 
 Yes. The **buffered** figure on Overview estimates how much audio is waiting to play. Your total delay also depends on the virtual cable, Windows drivers, wireless connection and receiver. Home Theater uses a larger buffer to help keep multichannel playback steady.
 
+In **Settings → Audio Devices → Audio Buffering**, choose **Low Latency** for faster response, **Balanced (Recommended)** for the previous default timing, or **High Stability** if you hear skips. Spatial Bridge remembers the setting for each output. Changing it briefly restarts active playback. With Spatial Audio Output, the setting affects only the input side.
+
 ### Start audio
 
 <a name="multiplayer-games-and-anti-cheat-compatibility"></a>
@@ -510,7 +512,7 @@ If a newer version is available, select **Release notes** to review the changes 
 
 #### Is Spatial Bridge digitally signed?
 
-The **2.7.0 RC3** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
+The **2.8.0 RC1** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
 
 ### Start at sign-in
 
