@@ -173,13 +173,11 @@ For optimal results, configure all audio devices at 48 kHz and disable unnecessa
 
 ## ⚠️ Multiplayer and Anti-Cheat Notice
 
-Spatial Bridge operates independently of games, using Windows audio interfaces and external tracking data. It does not inject code into games, modify game files or access game memory.
+Spatial Bridge processes audio delivered through Windows and uses independently measured head-tracking data to reposition sound in real time. It does not inject code into games, intercept game assets, modify game files or access game memory. Its purpose is to enhance spatial audio immersion, with no functionality designed to provide an unfair competitive advantage.
 
-However, compatibility with anti-cheat systems cannot be guaranteed. Game publishers may impose restrictions on third-party applications, regardless of their intended functionality.
+However, compatibility with individual games and their anti-cheat systems cannot be guaranteed. Policies governing third-party applications vary by publisher and may change over time. We recommend reviewing the applicable Terms of Service and third-party software policies before using Spatial Bridge in multiplayer games.
 
-We recommend avoiding use with multiplayer and anti-cheat-protected games. Always review the applicable game's terms of service before use.
-
-**Use at your own risk.** The developer makes no claims and assumes no responsibility for account restrictions, suspensions, bans or other enforcement actions.
+**Spatial Bridge is provided “as is” and used at your own risk.** You are responsible for complying with applicable game and platform policies and assume the risk of any account restrictions, suspensions or permanent bans arising from your use of this software. See the [End User License Agreement](https://github.com/contraplays/Spatial-Bridge/blob/main/EULA.txt) for full terms.
 
 ---
 
