@@ -10,7 +10,7 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge v2.8.0 RC1 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.8.0-rc1/Spatial-Bridge-v2.8.0-rc1-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.8.0-rc1) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**[Download Spatial Bridge v2.8.0 RC2 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.8.0-rc2/Spatial-Bridge-v2.8.0-rc2-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.8.0-rc2) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 
 ---
@@ -217,7 +217,7 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**v2.8.0 RC1 — Public Release Candidate**
+**v2.8.0 RC2 — Public Release Candidate**
 
 Choose **Settings → Audio Devices → Audio Buffering** to set Low Latency, Balanced (Recommended) or High Stability for each output device.
 
