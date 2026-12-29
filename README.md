@@ -39,25 +39,24 @@ And that's how a little holiday coding experiment became Spatial Bridge. I hope 
 > [!NOTE]
 >
 > ## Important Windows Audio Setup
-
-In Spatial Bridge, go to **Overview → Input** and choose **Automatic selection (Default)** to follow your Windows default audio device, or select a specific device to keep it fixed. **The input and output devices must be different.**
-
-[VB-CABLE](https://vb-audio.com/Cable/) is optional but recommended. It provides a virtual 5.1 or 7.1 input that Spatial Bridge can process with virtual head-tracked speaker positions, then send to your stereo or surround output.
-
-If you have a 7.1-capable sound card, you can skip VB-CABLE. However, the sound card and the output device can't be the same.
-
-**For full surround, set both your audio input device (the one receiving the game audio) and your game to 7.1.** For best results, use **24-bit, 48 kHz** audio.
-
-### Configure VB-CABLE for Surround
-
-Press **Win + R**, type `mmsys.cpl`, and press **Enter**.
-
-1. Under **Playback**, select **CABLE Input → Configure**. Choose **7.1 Surround** for full surround (or **5.1 Surround** or **Stereo** to match your source), then complete the setup.
-2. Turn off **Audio Enhancements** and **Spatial Sound**, where available, on both **Playback → CABLE Input** and **Recording → CABLE Output**.
-3. In **Properties → Advanced**, set both devices to **24-bit, 48,000 Hz (Studio Quality)** where supported, or otherwise **48,000 Hz**.
-
+>
+> In Spatial Bridge, go to **Overview → Input** and choose **Automatic selection (Default)** to follow your Windows default audio device, or select a specific device to keep it fixed. **The input and output devices must be different.**
+>
+> [VB-CABLE](https://vb-audio.com/Cable/) is optional but recommended. It provides a virtual 5.1 or 7.1 input that Spatial Bridge can process with virtual head-tracked speaker positions, then send to your stereo or surround output.
+>
+> If you have a 7.1-capable sound card, you can skip VB-CABLE. However, the sound card and the output device can't be the same. **For full surround, set both your audio input device (the one receiving the game audio) and your game to 7.1.** For best results, use **24-bit, 48 kHz** audio.
+>
+> ### Configure VB-CABLE for Surround
+>
+> Press **Win + R**, type `mmsys.cpl`, and press **Enter**.
+>
+> 1. Under **Playback**, select **CABLE Input → Configure**. Choose **7.1 Surround** for full surround (or **5.1 Surround** or **Stereo** to match your source), then complete the setup.
+> 2. Turn off **Audio Enhancements** and **Spatial Sound**, where available, on both **Playback → CABLE Input** and **Recording → CABLE Output**.
+> 3. In **Properties → Advanced**, set both devices to **24-bit, 48,000 Hz (Studio Quality)** where supported, or otherwise **48,000 Hz**.
+> 
 > [!IMPORTANT]
-> Keep **Spatial Sound off** on your virtual input device so games send separate surround channels to Spatial Bridg
+> Keep **Spatial Sound off** on your virtual input device so games send separate surround channels to Spatial Bridge.
+> 
 
 ### 🎧 Headphones
 
