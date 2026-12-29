@@ -128,6 +128,22 @@ Windows can play audio from a headset without giving apps access to its motion s
 
 Wake your headset, close other tracking apps and reconnect it. If you have several trackers connected, disconnect the others. Spatial Bridge selects the first compatible sensor it finds.
 
+#### Direct Tracker (UDP)
+
+##### How do I use Spatial Webcam with Spatial Bridge?
+
+1. In Spatial Bridge, choose **Overview → Tracking source → Direct Tracker (UDP)**. Leave audio stopped for this check.
+2. Start the camera in [Spatial Webcam](https://github.com/contraplays/Spatial-Webcam). Face your screen and press **C** or select **Set center**, then enable **Spatial Bridge**. You need to set center once per camera session before the webcam sends data.
+3. Turn, nod and tilt your head. Check that **Yaw**, **Pitch** and **Roll** change in Spatial Bridge’s **Calibration** tab.
+
+You can now start audio, [forward tracking to OpenTrack](#forward-to-opentrack) or do both. **Alt+C** recenters Spatial Bridge without changing the webcam’s reference. If you step out of view, the soundstage holds its last orientation and forwarding pauses. Both resume automatically when tracking returns.
+
+##### Which tracking source should I choose for UDP?
+
+Choose **Direct Tracker (UDP)** when a compatible app on this PC sends OpenTrack-format data directly to `127.0.0.1:4243`. Use one sender at a time. If you also forward to OpenTrack, set its input to port **4242** and direct its output to the game to avoid a loop.
+
+Choose **OpenTrack** when OpenTrack sends data to Spatial Bridge. This option is receive-only.
+
 #### OpenTrack
 
 Extends head-tracking compatibility to webcams, infrared trackers, smartphones and other devices supported by [OpenTrack](https://github.com/opentrack/opentrack).
@@ -491,7 +507,7 @@ Yes. Audio processing is optional. Leave audio stopped and enable forwarding to 
 
 #### How do I forward head movements to a camera mod or another program?
 
-1. In Spatial Bridge, select **SteamVR Direct**, **Android Head Tracker (Bluetooth)** or a supported headset under **Overview → Tracking source**.
+1. In Spatial Bridge, select **Direct Tracker (UDP)**, **SteamVR Direct**, **Android Head Tracker (Bluetooth)** or a supported headset under **Overview → Tracking source**.
 2. In OpenTrack, choose **UDP over network** as **Input** and set the port to **4242**. Choose the **Output** your game or mod requires, then press **Start**.
 3. In Spatial Bridge, open **Settings**. For the same PC, leave **Destination** at `127.0.0.1:4242`. Turn on **Forward to OpenTrack**.
 4. Turn your head and check that **Raw tracker data** changes in OpenTrack. Use **Mapping** to adjust camera sensitivity. If the camera is off-center, see [Recenter](#recenter).
