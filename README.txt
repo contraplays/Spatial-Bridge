@@ -1,4 +1,4 @@
-SPATIAL BRIDGE 2.8.0-rc1   /   Read before use
+SPATIAL BRIDGE 2.8.0-rc2   /   Read before use
 
 PUBLIC RELEASE CANDIDATE   /   Windows 10 or 11 x64   /   No installer
 
@@ -23,7 +23,7 @@ Remove portable.ini while closed to return to your original preferences.
 If storage is read-only, changes last only for this session. Windows,
 SteamVR and your browser may independently write files elsewhere.
 
-1. Launch SpatialBridge-2.8.0-rc1.exe. Start at low volume.
+1. Launch SpatialBridge-2.8.0-rc2.exe. Start at low volume.
 2. On Overview, choose your listening environment and mode. For stereo
    headphones, start with Headphones > Standard.
 3. Under Audio routing, choose two different devices. Input is where your
@@ -191,7 +191,7 @@ See OPEN_SOURCE_NOTICES.txt for data attribution and third-party terms.
 Use Privacy or Credits in the license window before accepting.
 Read EULA.txt. Choose I agree to continue or Decline to exit.
 Both initial notices have a "Do not display this message again" checkbox.
-The first launch of 2.8.0-rc1 shows the revised license. Only I agree
+The first launch of 2.8.0-rc2 shows the revised license. Only I agree
 or Continue saves a checked box. Cancel, Decline and closing a notice
 save nothing. Changed notices are shown again. Each preference is stored
 by default under %LOCALAPPDATA%\Spatial Bridge in hide-eula.txt and
@@ -247,7 +247,7 @@ QUICK START   /   Android Head Tracker (Bluetooth)   /   Experimental
 
 1. Quit prior copies and extract the entire ZIP. Pair your headset with
    Windows over Bluetooth. Close other apps using the motion sensor.
-2. Run SpatialBridge-2.8.0-rc1.exe. Under Overview > Tracking source
+2. Run SpatialBridge-2.8.0-rc2.exe. Under Overview > Tracking source
    choose Android Head Tracker (Bluetooth). Leave audio stopped.
 3. Wait for Connected. Face the screen and press Alt+C. Turn right,
    nod and tilt. Check Yaw, Pitch and Roll on Overview. To recenter
@@ -272,12 +272,12 @@ The app retries automatically. Face forward and recenter after reconnecting.
 QUICK START   /   SteamVR Direct (experimental, Windows x64)
 
 1. Quit older copies from the tray. Extract the entire ZIP to a new folder.
-   Keep openvr_api.dll beside SpatialBridge-2.8.0-rc1.exe. No Python,
+   Keep openvr_api.dll beside SpatialBridge-2.8.0-rc2.exe. No Python,
    virtual tracking driver or separate OpenVR SDK installation is needed.
 2. Connect the headset to your PC. For Quest 3, use your usual PC VR
    connection. Open SteamVR and verify that SteamVR sees a tracked headset.
    A standalone Quest session alone does not provide a PC SteamVR pose.
-3. Run SpatialBridge-2.8.0-rc1.exe. On Overview choose SteamVR Direct
+3. Run SpatialBridge-2.8.0-rc2.exe. On Overview choose SteamVR Direct
    under Tracking source. The app waits for SteamVR without launching it.
    The first valid orientation becomes center. Face forward and press
    Alt+C or Recenter. No Maxwell calibration or OpenTrack input is needed.
@@ -319,11 +319,28 @@ fails, verify SteamVR is running, the headset is awake and tracked and
 both programs run in the same Windows session. Select Static and switch
 back to SteamVR Direct to retry. Switching sources turns forwarding off.
 
-QUICK START   /   Forward headset or SteamVR tracking to OpenTrack
+QUICK START   /   Direct Tracker (UDP)
+
+1. In Overview > Tracking source, choose Direct Tracker (UDP).
+2. In Spatial Webcam, face your screen, select Set center and enable
+   Spatial Bridge. For another OpenTrack-compatible tracker on this PC,
+   send UDP to 127.0.0.1:4243. Use one sender at a time.
+3. Check Calibration for live yaw, pitch and roll. Press Alt+C to set
+   the center in Spatial Bridge. This leaves the webcam's center intact.
+4. Start audio if desired. To use OpenTrack too, enable Settings >
+   Forward to OpenTrack and set its UDP input to port 4242. Keep its
+   output pointed at the game. Never route it back to Spatial Bridge.
+5. If tracking stops, the stage holds its last orientation and sending
+   pauses. Tracking resumes automatically when fresh data arrives.
+
+Only rotation is used. X, Y and Z are forwarded as zeros.
+The OpenTrack tracking source remains receive-only.
+
+QUICK START   /   Forward tracking to OpenTrack
 
 No audio cable or live audio is required for tracking alone.
 1. Quit any prior Spatial Bridge from the tray. Extract the whole ZIP.
-   Run SpatialBridge-2.8.0-rc1.exe. Choose your direct tracker on Overview.
+   Run SpatialBridge-2.8.0-rc2.exe. Choose your direct tracker on Overview.
 2. Face forward and press Alt+C. For Audeze Maxwell 2 ANC, first use
    Calibration to enable pitch and roll.
 3. In OpenTrack set INPUT to UDP over network, listening on port 4242.
@@ -356,7 +373,7 @@ Destination (Settings only)
   If the game already rotates audio with its camera, check for double
   rotation. Use tracking alone if necessary.
 
-RC1   /   Startup and shutdown
+RC2   /   Startup and shutdown
 
 Audio starts stopped, including at Windows sign-in. Start audio from
 the window or tray and confirm the multiplayer warning if shown.
@@ -364,13 +381,13 @@ Calibration and End test do not start live audio. Mode changes stop
 playback without a prompt. Device recovery stays automatic only while
 you have requested playback.
 
-X, Alt+F4, Settings > Quit Spatial Bridge and tray > Quit exit RC1.
+X, Alt+F4, Settings > Quit Spatial Bridge and tray > Quit exit RC2.
 Tray and Escape intentionally leave the session running. Use the tray
-icon to restore a running session. Opening the same RC1 EXE a second
+icon to restore a running session. Opening the same RC2 EXE a second
 time brings back the existing window and stops playback and forwarding.
 Older builds can remain active after X. Quit them from the tray first.
 If an old version launches at sign-in, remove its sign-in entry in
-that version or accept the RC1 prompt to switch the executable.
+that version or accept the RC2 prompt to switch the executable.
 
 Quick test with offline media
 1. Start live audio, quit with X, reopen and check for Stopped.
@@ -383,7 +400,7 @@ If audio persists after exit, check Windows Volume Mixer for direct
 output, other audio tools and the cable's Listen to this device option.
 Spatial Bridge does not change default Windows playback assignments.
 
-SPATIAL BRIDGE 2.8.0-rc1   /   Auto-center
+SPATIAL BRIDGE 2.8.0-rc2   /   Auto-center
 
 Select Headphones on Overview, then Settings > Head tracking >
 Auto-center. This preference is off by default. Existing
@@ -412,13 +429,13 @@ the focused window. Quit any app using the shortcut and restart Spatial
 Bridge to retry registration. A live tracker is required. Disable auto-center
 if you spend long periods looking away from the screen.
 
-HOME THEATER 2.8.0-rc1   /   HDMI playback test
+HOME THEATER 2.8.0-rc2   /   HDMI playback test
 
 Keep HDMI at 24 bit, 48000 Hz, 7.1 if supported. Set CABLE Input
 to eight channels at 48000 Hz. Turn off enhancements and spatial
 processing on the cable and output. Use multichannel PCM on the receiver.
 
-1. Quit the previous version from its tray menu. Start SpatialBridge-2.8.0-rc1.exe.
+1. Quit the previous version from its tray menu. Start SpatialBridge-2.8.0-rc2.exe.
 2. Select Home Theater and Static. Confirm the HDMI output shows 8 ch.
    Set gain to -9 dB for testing. Play the same game scene for one minute.
 3. Watch the Overview counters while playing. A single gap on startup
@@ -449,17 +466,17 @@ and launch the new app there. Keep openvr_api.dll beside the program.
 Default preferences carry over. For folder-only settings, copy portable.ini
 and the Data folder while the app is closed. Nothing installs automatically.
 
-SPATIAL BRIDGE 2.8.0-rc1   /   Upgrade check
+SPATIAL BRIDGE 2.8.0-rc2   /   Upgrade check
 
-Extract to a new folder and run SpatialBridge-2.8.0-rc1.exe directly.
-The title bar and tray tooltip should say Spatial Bridge 2.8.0-rc1.
+Extract to a new folder and run SpatialBridge-2.8.0-rc2.exe directly.
+The title bar and tray tooltip should say Spatial Bridge 2.8.0-rc2.
 Settings shows Release Candidate in the right panel.
 If a previous copy is open, use Settings > Quit Spatial Bridge in that
 copy and click Retry in the new prompt. Older builds may hide on X.
 A shortcut pointing to an older folder will still open that copy.
 The portable app does not replace your old files or desktop shortcuts.
 
-INPUT FORMAT WARNINGS   /   2.8.0-rc1
+INPUT FORMAT WARNINGS   /   2.8.0-rc2
 
 Click a yellow input reading in the footer to open Settings > Audio Devices.
 Yellow "2 ch in" means the selected input is set to stereo. Stereo at
@@ -475,7 +492,7 @@ apply. Check both cable ends. Select Rescan devices after making changes.
 No settings are changed automatically. A stopped session stays stopped.
 The speaker test uses its own signal and does not test the cable.
 
-AUDIO DEVICES   /   2.8.0-rc1
+AUDIO DEVICES   /   2.8.0-rc2
 
 Quit the previous build via Settings > Quit Spatial Bridge.
 On Overview click Input or Output device names to open the lists.
@@ -485,7 +502,7 @@ endpoint for Home Theater. Choose the environment first. Each mode
 remembers its own output. Switching devices while playing restarts the
 stream. If stopped, click Start audio. Rescan after connecting a device.
 
-WINDOW SIZE   /   2.8.0-rc1
+WINDOW SIZE   /   2.8.0-rc2
 
 Quit the previous version from its tray menu before opening this EXE.
 The existing audio configuration is shared with previous 2.1 releases.
@@ -507,7 +524,7 @@ On wide screens you may see dark margins around the centered controls.
 HOME THEATER TEST   /   No headset, OpenTrack or virtual cable needed
 
 1. Extract this ZIP. Quit any earlier Maxwell Rotate bridge, including
-   its tray icon. Launch SpatialBridge-2.8.0-rc1.exe. Begin with low volume.
+   its tray icon. Launch SpatialBridge-2.8.0-rc2.exe. Begin with low volume.
    You need no Python, previous download, installer or internet access.
 2. Click Home Theater. Choose the receiver or multichannel sound device
    under Output. Windows must expose six or eight channels at 48000 Hz.
@@ -556,7 +573,8 @@ Static
   Keeps the soundstage fixed while you calibrate, test or listen. The
   game can still change the direction of sounds in its own mix.
 
-If tracking stops, the renderer faces forward after about half a second.
+Direct Tracker holds its last orientation during tracking loss. Other
+tracking sources face forward after about half a second without data.
 It resumes when valid samples arrive. Recenter after reconnecting.
 C recenters when the app is focused. Alt+C also works in the tray.
 
