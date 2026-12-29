@@ -1,5 +1,11 @@
 # Release history
 
+## [2.8.0 RC1](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.8.0-rc1) • Pre-release
+
+- Added **Low Latency**, **Balanced (Recommended)** and **High Stability** in Settings → Audio Devices → Audio Buffering. Balanced preserves the timing of 2.7.0 RC3.
+- Spatial Bridge remembers the profile for each output device. Changing it briefly restarts active playback and leaves stopped audio stopped.
+- Improved vertical spacing in the audio status box.
+
 ## 2.7.0 RC3 • Pre-release
 
 - **Automatic selection (Default)** follows Windows playback changes. Manual inputs stay selected across restarts.
