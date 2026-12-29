@@ -40,9 +40,11 @@ And that's how a little holiday coding experiment became Spatial Bridge. I hope 
 > **Important Windows Audio Setup**
 > Choose **Overview → Input → Automatic selection (Default)** to follow Windows, or select a device by name to keep it fixed. Choose a different device for **Output**. Use 48 kHz PCM.
 >
-> [VB-CABLE](https://vb-audio.com/Cable/) is optional. It lets you isolate a game from other apps and avoid hearing the original device alongside Spatial Bridge.
+> [VB-CABLE](https://vb-audio.com/Cable/) is optional but recommended. It lets you set up a 5.1 or 7.1 surround stage, so Spatial Bridge can isolate the audio, process it with virtual head-tracked speaker positions, and send it to your stereo or surround output.
+>
+>If you have a 7.1-capable sound card, you can skip VB-CABLE. However, the sound card and the output device can't be the same.
 > 
-> To configure VB-CABLE, press **Win + R**, type `mmsys.cpl`, and press **Enter**.
+> To configure VB-CABLE for 7.1 Surround, press **Win + R**, type `mmsys.cpl`, and press **Enter**.
 >
 > 1. Under **Playback**, select **CABLE Input → Configure**. Choose **7.1 Surround** for 7.1 playback, **5.1 Surround** for 5.1 or **Stereo** for two-channel audio. Complete the setup.
 > 2. Turn off **Audio Enhancements** and **Spatial Sound** wherever available on both **Playback → CABLE Input** and **Recording → CABLE Output**.
