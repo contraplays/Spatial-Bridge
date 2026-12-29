@@ -130,6 +130,10 @@ Alternatively, you can play flat-screen games directly inside SteamVR using **Th
 >
 > For native VR games, the headset’s own spatial audio is generally recommended. However, Spatial Bridge’s **Home Theater** mode offers an alternative, recreating a head-tracked listening experience through physical surround speakers.
 
+### Direct Tracker (UDP)
+
+Use [Spatial Webcam](https://github.com/contraplays/Spatial-Webcam) or another compatible tracker on the same PC to position sound as you move your head. Choose **Overview → Tracking source → Direct Tracker (UDP)** and [set up your tracker](FAQ.md#direct-tracker-udp). You can also forward those movements to OpenTrack for camera control.
+
 ### [OpenTrack](https://github.com/opentrack/opentrack)
 
 Integrates with OpenTrack, expanding compatibility to a wide range of external head-tracking solutions.
@@ -155,7 +159,7 @@ Maintains a fixed soundstage without responding to head movement. Ideal for spea
 | Headphone output | Stereo or compatible multichannel headphones |
 | Home theater output | 5.1 or 7.1 multichannel audio |
 | Optional virtual audio device | [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) or compatible alternative |
-| Head tracking | Audeze Maxwell 2 ANC, a compatible Android Head Tracker 1.x Bluetooth sensor (experimental), a headset tracked by SteamVR on PC, or [OpenTrack](https://github.com/opentrack/opentrack) |
+| Head tracking | Audeze Maxwell 2 ANC, a compatible Android Head Tracker 1.x Bluetooth sensor (experimental), a headset tracked by SteamVR on PC, a local UDP tracker or [OpenTrack](https://github.com/opentrack/opentrack) |
 | Internet connection | Not required for normal operation |
 
 Spatial Bridge is portable and requires no separate Python installation. Standard binaural rendering requires no additional spatial audio licenses.
@@ -223,7 +227,7 @@ Choose **Settings → Audio Devices → Audio Buffering** to set Low Latency, Ba
 
 Select **Settings → Check for updates** to see whether a newer portable version is available on GitHub. You can read the release notes or download the ZIP in your browser. Spatial Bridge only checks when you ask and never installs updates automatically.
 
-You can forward tracking from **Android Head Tracker (Bluetooth)**, **SteamVR Direct** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
+You can forward tracking from **Direct Tracker (UDP)**, **Android Head Tracker (Bluetooth)**, **SteamVR Direct** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
 
 Spatial Bridge is currently undergoing public testing. Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
 
