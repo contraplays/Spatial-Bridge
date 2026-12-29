@@ -1,5 +1,11 @@
 # Release history
 
+## [2.8.0 RC2](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.8.0-rc2) • Pre-release
+
+- Added **Direct Tracker (UDP)** for Spatial Webcam and compatible local trackers on port 4243.
+- Use the same yaw, pitch and roll for spatial audio and optional OpenTrack forwarding, even with audio stopped.
+- During tracking loss, Direct Tracker holds the soundstage and pauses forwarding. Fresh data restores tracking automatically. The existing OpenTrack input remains receive-only.
+
 ## [2.8.0 RC1](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.8.0-rc1) • Pre-release
 
 - Added **Low Latency**, **Balanced (Recommended)** and **High Stability** in Settings → Audio Devices → Audio Buffering. Balanced preserves the timing of 2.7.0 RC3.
