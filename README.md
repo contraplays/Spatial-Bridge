@@ -121,7 +121,7 @@ Alternatively, you can play flat-screen games directly inside SteamVR using **Th
 > [!TIP]
 > **Choosing your audio output**
 >
-> For flat-screen gaming in VR applications such as Virtual Desktop, we recommend separate headphones or a physical home theater system. These applications may redirect audio directly to your headset before Spatial Bridge processes it, leaving the soundstage fixed relative to your head.
+> VR applications such as Virtual Desktop may route audio directly to your headset before Spatial Bridge processes it, leaving the soundstage fixed relative to your head during flat-screen gaming. We recommend separate headphones or a physical home theater system.
 >
 > Using a separate audio output allows your VR headset to provide motion tracking while Spatial Bridge dynamically positions sound through your preferred listening equipment.
 >
