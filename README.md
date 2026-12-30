@@ -1,8 +1,12 @@
 # Spatial Bridge
 
-*Transform your existing audio hardware into an immersive 3D positional sound environment with integrated real-time head tracking and a fully customizable virtual soundstage.*
+**Real-time head-tracked spatial audio for headphones and home theaters on Windows x64**
 
-[![Spatial Bridge 2.6.0 RC3 with Overview centered between Speakers, Sound, Calibration and Settings. Open the full-resolution image.](assets/spatial-bridge-2.6.0-rc3.webp)](https://raw.githubusercontent.com/contraplays/Spatial-Bridge/main/assets/spatial-bridge-2.6.0-rc3.webp)
+[**Download Spatial Bridge 2.9.0 RC15 for Windows x64**](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.9.0-rc15/Spatial-Bridge-v2.9.0-rc15-Portable.zip) · [Release notes and checksum](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc15)
+
+Free for personal use · Unsigned portable prerelease · [License](EULA.txt) · [Privacy](PRIVACY.txt)
+
+*Transform your existing audio hardware into an immersive 3D positional sound environment with integrated real-time head tracking and a fully customizable virtual soundstage.*
 
 Spatial Bridge is a hardware-independent spatial audio engine that combines stereo, 5.1 and 7.1 audio streams with motion data from compatible devices and head-tracking applications to dynamically position sound in three-dimensional space.
 
@@ -10,8 +14,9 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge v2.9.0 RC3 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.9.0-rc3/Spatial-Bridge-v2.9.0-rc3-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc3) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**Upgrading from RC12?** New headphone profiles start at −4 dB. Saved Standard levels carry over when you reuse your Data folder. Check each mode under **Overview → Audio routing** before playback. [How to keep your settings](FAQ.md#keep-settings)
 
+[Published versions](https://github.com/contraplays/Spatial-Bridge/releases) · [Installation guide](README.txt) · [FAQ](FAQ.md) · [Changes](CHANGELOG.md) · [Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 ---
 
@@ -27,27 +32,22 @@ Spatial Bridge connects existing audio equipment, tracking hardware and software
 
 Experience immersive, head-tracked binaural 3D audio through any stereo headphones. Spatial Bridge handles all spatial rendering, preserving directional cues, center dialogue and low-frequency effects without requiring additional spatial audio software or licenses.
 
+All three headphone modes start at −4 dB. Home Theater starts at −6 dB. Each mode remembers its own level. Equal digital headroom does not guarantee equal perceived loudness across renderers. Use one renderer and compare the same passage before adjusting gain.
+
 #### Spatial Audio Output — Compatibility Mode
 
 Provides audio and positional information to existing Windows spatial audio solutions: **Windows Sonic for Headphones**, **Dolby Atmos for Headphones**, and **DTS Headphone:X**. In this mode, Spatial Bridge handles head tracking and spatial positioning, then passes the audio and positional information through the Windows Spatial Audio interface to your selected renderer, which produces the final headphone mix.
 
 > [!NOTE]
-> Enable your chosen option **only on headphone output devices** in Windows Sound settings, and keep spatial sound off on the virtual cable. Enabling it on the cable collapses the audio to stereo before Spatial Bridge can process the separate surround channels, and enabling it on both devices also processes the sound twice and risk distortions. 
+> Enable your chosen option **only on headphone output devices** in Windows Sound settings, and keep spatial sound off on the virtual cable. Enabling it on the cable collapses the audio to stereo before Spatial Bridge can process the separate surround channels, and enabling it on both devices also processes the sound twice and risks distortion. 
 
 #### Built-in Surround Processing (Experimental)
 
-Delivers head-tracked 5.1 or 7.1 surround to home theater systems or compatible surround headphones. Spatial Bridge takes the surround audio from your game or media, shifts the soundstage in real time as you turn your head, and sends a standard multichannel signal to your playback device.
-
-**Ideal for head-tracked or flat-screen games in Virtual Desktop with real speakers.**
-
-> [!NOTE]
-> **Hardware requirements:** Your home theater system or USB/wireless 7.1 headphones must appear in Windows as a native **5.1 or 7.1 multichannel audio device** not **Stereo**. Headphones also need their own built-in surround processing turned on for best effect.
-
-
+Choose this mode if your headphones accept discrete 5.1 or 7.1 PCM and perform their own surround processing. Spatial Bridge rotates the channels horizontally and leaves the final headphone mix to the device. Check that Windows offers a 5.1 or 7.1 speaker layout for the device. If it only offers stereo, use Standard.
 
 ### 🔊 Home Theater Mode *(Early Development)*
 
-Transform your existing physical surround sound system into a head-tracked spatial audio environment. Spatial Bridge dynamically redistributes audio across your physical speakers as you turn your head, preserving discrete surround channels, center-channel dialogue, and dedicated subwoofer bass along the axis.
+Transform your existing physical surround sound system into a head-tracked spatial audio environment. Spatial Bridge dynamically redistributes audio across your physical speakers as you turn your head, preserving discrete surround channels, center-channel dialogue, and a dedicated LFE channel. Home Theater follows yaw only.
 
 * **Built for VR & Simulators:** Ideal for racing sims, flight sims, and VR games played inside a real speaker setup. Enjoy the immersion of virtual reality with the power, fidelity and physical bass response of your existing home theater system.
 * **Orientation-Synced Soundstage:** As you look around, the virtual soundstage shifts smoothly across your physical speakers so real-world surround channels align with what you see in VR.
@@ -86,7 +86,6 @@ The **Sound** tab lets you adjust the tone of your headphones or speakers while 
 > 3. In **Properties → Advanced**, set both devices to **24-bit, 48,000 Hz (Studio Quality)** where supported, or otherwise **48,000 Hz**.
 > 4. Under **Playback**, right-click **CABLE Input** and select **Set as Default Device**.
 >    
-
 
 ## Supported Tracking Sources
 
@@ -153,7 +152,7 @@ Maintains a fixed soundstage without responding to head movement. Ideal for spea
 
 | Component | Requirements |
 |---|---|
-| Operating system | Windows 10 or Windows 11 (64-bit) |
+| Operating system | Windows 10 (1607 or later) or Windows 11 on x64 |
 | Audio format | 48 kHz PCM |
 | Supported inputs | Stereo, 5.1 and 7.1 |
 | Headphone output | Stereo or compatible multichannel headphones |
@@ -168,18 +167,18 @@ Spatial Bridge is portable and requires no separate Python installation. Standar
 
 ## Getting Started
 
-1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR.
+1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR. The supplied `portable.ini` gives each folder its own Data. Back up the old folder before upgrading.
 2. If you want to isolate one app, install a compatible virtual audio cable or use an existing one.
-3. Launch Spatial Bridge.
+3. Launch `SpatialBridge-2.9.0-rc15.exe` at low volume.
 4. Select your listening environment and preferred audio mode.
 5. Choose your input and a separate output under **Overview → Audio routing**.
-6. Select and calibrate your tracking source.
+6. Select and calibrate your tracking source. If Audeze pitch and roll stay at zero, finish the guided nod or use Load calibration. Alt+C only recenters.
 7. Send your game or app to the selected playback device, or connect a supported capture or line input.
-8. Select **Start Audio**.
+8. Check the gain at low volume and select **Start Audio**.
 
 For optimal results, configure all audio devices at 48 kHz and disable unnecessary audio enhancements on the virtual audio cable.
 
-[Detailed Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [Troubleshooting](https://github.com/contraplays/Spatial-Bridge/blob/main/SUPPORT.md)
+[Detailed Installation Guide](README.txt) · [FAQ](FAQ.md) · [Troubleshooting](SUPPORT.md)
 
 ---
 
@@ -231,9 +230,9 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**v2.9.0 RC3 — Public Release Candidate**
+**2.9.0 RC15 · Public release candidate**
 
-**Calibration** now lets you select six tracking axes. Yaw, pitch and roll are on by default. Enable X, Y and Z with SteamVR or a compatible UDP tracker to see position in centimeters. SteamVR and Direct Tracker (UDP) can forward all six axes to OpenTrack. Only rotation affects the soundstage in this release.
+**Calibration** now lets you select six tracking axes. Yaw, pitch and roll are on by default. Enable X, Y and Z with SteamVR or a compatible UDP tracker to see position in centimeters. SteamVR and Direct Tracker (UDP) can forward all six axes to OpenTrack. In Standard, leaning changes the direction and apparent distance of virtual speakers. The listening radius is 1.5 m. Stereo bypass and other modes omit translation.
 
 Choose **Settings → Audio Devices → Audio Buffering** to set Low Latency, Balanced (Recommended) or High Stability for each output device.
 
@@ -241,11 +240,11 @@ Select **Settings → Check for updates** to see whether a newer portable versio
 
 You can forward tracking from **Direct Tracker (UDP)**, **Android Head Tracker (Bluetooth)**, **SteamVR** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
 
-Spatial Bridge is currently undergoing public testing. Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
+Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
 
 Use GitHub Issues for bugs, feature requests and hardware compatibility reports. Issues are public. [Report security vulnerabilities privately](SECURITY.md).
 
-[Report an Issue](https://github.com/contraplays/Spatial-Bridge/issues/new/choose) · [View Changelog](https://github.com/contraplays/Spatial-Bridge/blob/main/CHANGELOG.md)
+[Report an Issue](https://github.com/contraplays/Spatial-Bridge/issues/new/choose) · [View Changelog](CHANGELOG.md)
 
 ---
 
@@ -257,7 +256,7 @@ All product names, logos, brands, trademarks and registered trademarks belong to
 
 Spatial Bridge is independently developed and is not affiliated with, sponsored by or endorsed by any referenced manufacturer or software provider.
 
-[End User License Agreement](https://github.com/contraplays/Spatial-Bridge/blob/main/EULA.txt) · [Privacy Policy](https://github.com/contraplays/Spatial-Bridge/blob/main/PRIVACY.txt) · [Third-Party Notices](https://github.com/contraplays/Spatial-Bridge/blob/main/OPEN_SOURCE_NOTICES.txt)
+[End User License Agreement](EULA.txt) · [Privacy Policy](PRIVACY.txt) · [Third-Party Notices](OPEN_SOURCE_NOTICES.txt)
 
 ---
 

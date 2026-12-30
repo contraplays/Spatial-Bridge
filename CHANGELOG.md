@@ -1,5 +1,21 @@
 # Release history
 
+## [2.9.0 RC15](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc15) • Pre-release
+
+- New profiles start all three headphone modes at −4 dB. Home Theater starts at −6 dB. Each mode remembers its level independently.
+- Standard preserves changes in level as you move. It retains linked peak protection and removes continuous scene gain correction.
+- Saved Standard levels carry over. Check each routing gain before playback, especially when migrating older shared settings. See the [upgrade guide](FAQ.md#keep-settings).
+
+## [2.9.0 RC12](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc12) • Pre-release
+
+- Replaced the fixed 10 dB cut for positional audio with linked gain adjustment. Fresh Standard configurations started at −2 dB.
+- Added a reminder for Audeze pitch and roll calibration and support for importing a compatible nod calibration.
+
+## [2.9.0 RC11](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc11) • Pre-release
+
+- Added listener movement to Standard headphones with a combined 1.5 m radius. Propagation delays stay tied to the configured speakers.
+- Enabled folder-local storage in the portable package.
+
 ## [2.9.0 RC3](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc3) • Pre-release
 
 - SteamVR and compatible UDP trackers can supply six axes. SteamVR and Direct Tracker (UDP) can forward selected axes to OpenTrack. Only rotation affects audio.

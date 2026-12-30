@@ -1,5 +1,7 @@
 # Spatial Bridge FAQ
 
+**2.9.0 RC15 · Windows x64**
+
 Spatial Bridge for Windows · [Installation guide](README.txt) · [Troubleshooting and support](SUPPORT.md) · [Releases](https://github.com/contraplays/Spatial-Bridge/releases)
 
 | Tab | Jump to a control |
@@ -230,6 +232,12 @@ If **Raw tracker data** doesn’t move, check [Forward to OpenTrack](#forward-to
 
 ### Audio routing
 
+#### Why do headphone modes differ in loudness?
+
+Each renderer mixes channels differently. All three headphone modes start at −4 dB. Home Theater starts at −6 dB. Use one renderer, start at low volume and replay the same passage. Adjust gain in 1 dB steps under **Overview → Audio routing**. The range is −36 to 0 dB. Each mode recalls its own gain. Standard also keeps separate stereo, room and surround values.
+
+Standard preserves changes in level as you move. It has linked peak protection even with Effects off. The optional Peak limiter lowers the ceiling further. Overload can briefly attenuate quieter sounds. Reduce gain if the clip counter rises.
+
 #### What should I select for Input and Output?
 
 **Input** selects the audio Spatial Bridge processes. **Output** selects the headphones, receiver or sound system that plays the result.
@@ -357,6 +365,10 @@ In **Home Theater**, the dedicated low-frequency effects channel stays on the LF
 
 ### Speaker position
 
+#### How can I center dialogue or soften the rear speakers?
+
+For an ear-level difference, use Windows balance on the actual output if available. To rotate a stage, disable Auto-center, turn a few degrees, press Alt+C and face the screen again. Repeat facing forward to undo. To reduce rear emphasis, lower the rear pair by equal amounts using **Speaker Position → Trim**. Change one setting at a time.
+
 #### Why does turning my head sound different on headphones and physical speakers?
 
 In **Standard**, the virtual speakers stay in place as you turn. Look right and a voice at the center of the screen should sound farther to your left.
@@ -454,7 +466,7 @@ Watch **Yaw** as you turn right. If it goes negative, toggle **Settings → Reve
 
 Yes. **SteamVR** and compatible UDP trackers can supply six axes. In **Calibration**, yaw, pitch and roll start enabled. Select **X** for sideways movement, **Y** for vertical movement and **Z** for forward and backward movement. Position is shown in centimeters. Spatial Bridge saves your selections for each source.
 
-**SteamVR** and **Direct Tracker (UDP)** can forward all six axes to OpenTrack. The **OpenTrack** source is receive-only. Only rotation affects the soundstage in this release. **Home Theater** uses yaw only.
+**SteamVR** and **Direct Tracker (UDP)** can forward all six axes to OpenTrack. The **OpenTrack** source is receive-only. In **Standard**, lean right and a center speaker will sound farther left. Forward motion changes distance cues. Standard and Overview limit combined travel to 1.5 m. Calibration and forwarded data retain the accepted position. Stereo bypass and other output modes omit translation. **Home Theater** uses yaw only.
 
 A yellow zero means the selected axis is unavailable or its reading is invalid. Some UDP trackers send zero for unsupported axes, which looks like a measured zero.
 
@@ -477,6 +489,10 @@ If **Guided calibration** asks you to nod, follow these steps.
 3. Check that the readings follow your movements and select **Finish**.
 
 If you only need left and right turns, select **Use yaw only** to skip the nod.
+
+#### Why does yaw work while pitch and roll stay at zero?
+
+With Audeze connected, check that Pitch and Roll are selected. The amber reminder means you still need to teach the sensor axes. Complete the nod above or choose **Load calibration** and select a previously calibrated v21.bin. This imports only the nod direction. Face forward, press **Alt+C**, then verify each angle after restarting. Recenter alone cannot teach the nod.
 
 #### What should I do if Calibration says “Waiting for OpenTrack”?
 
@@ -547,15 +563,19 @@ If a newer version is available, select **Release notes** to review the changes 
 
 #### Is Spatial Bridge digitally signed?
 
-The **2.9.0 RC3** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
+The **2.9.0 RC15** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
 
 ### Start at sign-in
 
-Launches Spatial Bridge when you sign in to Windows. Audio and forwarding remain off until you start them.
+The supplied portable folder disables this option. Without portable.ini, you can enable sign-in when supported. Audio and forwarding stay off at launch.
 
 #### Can I keep settings beside the app?
 
-Quit Spatial Bridge and create an empty file named `portable.ini` beside the executable. On the next launch, the app uses a separate **Data** folder and disables **Start at sign-in**. Disable any existing sign-in entry before switching. Remove the marker while the app is closed to return to your original settings.
+<a id="keep-settings"></a>
+
+The included `portable.ini` selects **Data** beside the executable. Quit both copies before copying a backup of Data to a fresh folder. Retain the old folder for rollback. To use the Windows local profile, remove portable.ini while closed. Disable old sign-in entries in the version that created them.
+
+After upgrading, verify all routing gains before playback. Saved per-mode levels, including −2 dB, stay unchanged. Use a new folder with portable.ini to use the new defaults. An old shared −6 dB counts as the factory setting even if it was chosen manually. Other old values carry to the selected external headphone mode. The other external mode takes −4 dB or the quieter old setting. Home Theater takes −6 dB or the quieter old setting.
 
 #### Do my settings survive a restart? Why is tracking still active after Stop audio?
 
