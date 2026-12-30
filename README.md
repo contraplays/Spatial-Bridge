@@ -10,7 +10,7 @@ Spatial Bridge delivers immersive binaural 3D audio through standard stereo head
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
 
-**[Download Spatial Bridge v2.8.0 RC2 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.8.0-rc2/Spatial-Bridge-v2.8.0-rc2-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.8.0-rc2) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
+**[Download Spatial Bridge v2.9.0 RC3 (Windows x64 ZIP)](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.9.0-rc3/Spatial-Bridge-v2.9.0-rc3-Portable.zip)** · [All Releases](https://github.com/contraplays/Spatial-Bridge/releases) · [Release Notes](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc3) · [Installation Guide](https://github.com/contraplays/Spatial-Bridge/blob/main/README.txt) · [FAQ](FAQ.md) · [♥ Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
 
 ---
@@ -105,7 +105,7 @@ Use a compatible Bluetooth headset’s motion sensor directly in Windows. No And
 
 Pair your headset in Windows, select **Android Head Tracker (Bluetooth)** under **Overview → Tracking source**, then face forward and press **Alt+C**. Turn, nod and tilt to check all three readings before starting audio.
 
-### SteamVR Direct (Experimental)
+### SteamVR (Experimental)
 
 Use your VR headset’s motion sensors to experience head-tracked spatial audio while playing flat-screen games on a virtual monitor.
 
@@ -114,7 +114,7 @@ Use your VR headset’s motion sensors to experience head-tracked spatial audio 
 1. Connect your Quest to your Windows PC using Virtual Desktop and its Streamer app.
 2. Launch SteamVR and wait for the environment to load.
 3. Double-tap the menu button on your left controller to return to the virtual desktop.
-4. In Spatial Bridge, select **Overview → Tracking source → SteamVR Direct**.
+4. In Spatial Bridge, select **Overview → Tracking source → SteamVR**.
 5. Face the center of your virtual monitor and press **Alt+C** to recenter.
 6. Turn your head right and nod. Verify that **Yaw** and **Pitch** respond to your movements on the Overview tab.
 7. Select **Start audio**.
@@ -168,7 +168,7 @@ Spatial Bridge is portable and requires no separate Python installation. Standar
 
 ## Getting Started
 
-1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR Direct.
+1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR.
 2. If you want to isolate one app, install a compatible virtual audio cable or use an existing one.
 3. Launch Spatial Bridge.
 4. Select your listening environment and preferred audio mode.
@@ -195,7 +195,7 @@ However, compatibility with individual games and their anti-cheat systems cannot
 
 ## Privacy
 
-Spatial Bridge processes audio and head-tracking data locally on your computer. Optional OpenTrack forwarding sends only head angles and zeroed position fields over unencrypted UDP. It defaults to this PC and can be configured for a trusted private network.
+Spatial Bridge processes audio and head-tracking data locally on your computer. Optional OpenTrack forwarding sends selected head rotations and optional XYZ position data over unencrypted UDP. It defaults to this PC and can be configured for a trusted private network.
 
 - No developer telemetry.
 - No audio recording.
@@ -221,13 +221,15 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**v2.8.0 RC2 — Public Release Candidate**
+**v2.9.0 RC3 — Public Release Candidate**
+
+**Calibration** now lets you select six tracking axes. Yaw, pitch and roll are on by default. Enable X, Y and Z with SteamVR or a compatible UDP tracker to see position in centimeters. SteamVR and Direct Tracker (UDP) can forward all six axes to OpenTrack. Only rotation affects the soundstage in this release.
 
 Choose **Settings → Audio Devices → Audio Buffering** to set Low Latency, Balanced (Recommended) or High Stability for each output device.
 
 Select **Settings → Check for updates** to see whether a newer portable version is available on GitHub. You can read the release notes or download the ZIP in your browser. Spatial Bridge only checks when you ask and never installs updates automatically.
 
-You can forward tracking from **Direct Tracker (UDP)**, **Android Head Tracker (Bluetooth)**, **SteamVR Direct** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
+You can forward tracking from **Direct Tracker (UDP)**, **Android Head Tracker (Bluetooth)**, **SteamVR** or **Audeze Maxwell 2 ANC** to [OpenTrack](https://github.com/opentrack/opentrack) even when audio is stopped. In **Settings → Head Tracking**, choose which axes to recenter. Press **Alt+C** to recenter while another app is in focus.
 
 Spatial Bridge is currently undergoing public testing. Hardware compatibility, audio rendering and tracking accuracy continue to be evaluated.
 
