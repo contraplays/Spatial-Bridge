@@ -1,5 +1,11 @@
 # Release history
 
+## [2.9.0 RC3](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc3) • Pre-release
+
+- SteamVR and compatible UDP trackers can supply six axes. SteamVR and Direct Tracker (UDP) can forward selected axes to OpenTrack. Only rotation affects audio.
+- Calibration shows the update rate and remembers axis selections per source. Position is optional and measured in centimeters. Use Settings to choose which axes Alt+C resets.
+- Renamed SteamVR Direct to **SteamVR** and alphabetized the tracking source list.
+
 ## [2.8.0 RC2](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.8.0-rc2) • Pre-release
 
 - Added **Direct Tracker (UDP)** for Spatial Webcam and compatible local trackers on port 4243.
