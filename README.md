@@ -183,13 +183,23 @@ For optimal results, configure all audio devices at 48 kHz and disable unnecessa
 
 ---
 
-## ⚠️ Multiplayer and Anti-Cheat Notice
+## Multiplayer and Anti-Cheat Notice
 
-Spatial Bridge processes audio delivered through Windows and uses independently measured head-tracking data to reposition sound in real time on a dynamic soundstage. The application works like a sound equializer and relies on the same protocols. It does not inject code into games, intercept game assets, modify game files or access game memory. Its purpose is to enhance spatial audio immersion, with no functionality designed to provide an unfair competitive advantage.
+Spatial Bridge only processes Windows audio, using head-tracking data to
+reposition sound. It does not inject code, modify game files, access game
+memory or intercept game assets, and it is not designed to give a competitive
+advantage.
 
-However, compatibility with individual games and their anti-cheat systems cannot be guaranteed. Policies governing third-party applications vary by publisher and may change over time. We recommend reviewing the applicable Terms of Service and third-party software policies before using Spatial Bridge in multiplayer games.
+Audio add-on software is generally a gray area. Equalizers, headphone apps and
+virtual surround tools are often allowed if they don't add overlays, automate
+inputs or show visual directional indicators. This does not mean Spatial Bridge
+is allowed or safe in any particular game.
 
-**Spatial Bridge is provided “as is” and used at your own risk.** You are responsible for complying with applicable game and platform policies and assume the risk of any account restrictions, suspensions or permanent bans arising from your use of this software. See the [End User License Agreement](https://github.com/contraplays/Spatial-Bridge/blob/main/EULA.txt) for full terms.
+Compatibility with games and anti-cheat systems is not guaranteed, and game and
+platform policies may change. You are responsible for checking each game's
+terms before using Spatial Bridge in multiplayer and for assuming all risks,
+which may include suspensions or bans. Spatial Bridge is provided “as is.” Use
+it at your own risk.
 
 ---
 
