@@ -276,6 +276,21 @@ You may be hearing the original audio alongside the processed mix. In `mmsys.cpl
 2. **Windows shows sound but the Spatial Bridge meters stay still?** Set both ends of the cable to **48 kHz** with the same channel count. Disable audio enhancements and spatial sound on both ends. Leave **Listen to this device** off. If needed, try **Recording / CABLE Output** as the input.
 3. **Spatial Bridge meters move but you hear nothing?** Check your output device and volume. If your device is missing, select **Settings → Rescan devices**.
 
+#### Crackling, stuttering or uneven delay on Bluetooth headsets
+
+Some Bluetooth headsets may have jitter when used with Spatial Bridge. The
+High Stability option gives the audio more buffering to help with this.
+
+1. Open Settings.
+2. Under Audio Buffering, select 'High Stability'.
+3. Play audio for a few minutes and check that the problem has stopped.
+
+Note: 'High Stability' adds latency to your audio. Results may vary depending
+on the Bluetooth codec your hardware uses. If you don't have this problem,
+leave the option on 'Balanced (Recommended)'. For competitive gaming, we
+recommend wired headsets or low-latency wireless headsets (such as those
+with a 2.4 GHz USB dongle).
+
 #### Why does HDMI crackle only during live playback?
 
 Check that your audio input and output use the same sample rate. We recommend **48,000 Hz (48 kHz)** on both devices, including both ends of your virtual audio cable.
