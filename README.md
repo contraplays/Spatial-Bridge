@@ -8,13 +8,13 @@ Free for personal use · Unsigned portable prerelease · [License](EULA.txt) · 
 
 *Transform your existing audio hardware into an immersive 3D positional sound environment with integrated real-time head tracking and a fully customizable virtual soundstage.*
 
+[![Spatial Bridge 2.6.0 RC3 with Overview centered between Speakers, Sound, Calibration and Settings. Open the full-resolution image.](assets/spatial-bridge-2.6.0-rc3.webp)](https://raw.githubusercontent.com/contraplays/Spatial-Bridge/main/assets/spatial-bridge-2.6.0-rc3.webp)
+
 Spatial Bridge is a hardware-independent spatial audio engine that combines stereo, 5.1 and 7.1 audio streams with motion data from compatible devices and head-tracking applications to dynamically position sound in three-dimensional space.
 
 Spatial Bridge delivers immersive binaural 3D audio through standard stereo headphones and supports 3D headphones with built-in surround processing. It can also send audio and positional information to compatible third-party spatial renderers or dynamically redistribute audio across surround soundbars and home theater systems.
 
 Spatial Bridge connects existing audio equipment, tracking hardware and software into a unified spatial audio experience for both personal and room-scale listening.
-
-**Upgrading from RC12?** New headphone profiles start at −4 dB. Saved Standard levels carry over when you reuse your Data folder. Check each mode under **Overview → Audio routing** before playback. [How to keep your settings](FAQ.md#keep-settings)
 
 [Published versions](https://github.com/contraplays/Spatial-Bridge/releases) · [Installation guide](README.txt) · [FAQ](FAQ.md) · [Changes](CHANGELOG.md) · [Support on Patreon](https://www.patreon.com/cw/u4449480/shop)
 
@@ -31,8 +31,6 @@ Spatial Bridge connects existing audio equipment, tracking hardware and software
 #### Standard — Recommended
 
 Experience immersive, head-tracked binaural 3D audio through any stereo headphones. Spatial Bridge handles all spatial rendering, preserving directional cues, center dialogue and low-frequency effects without requiring additional spatial audio software or licenses.
-
-All three headphone modes start at −4 dB. Home Theater starts at −6 dB. Each mode remembers its own level. Equal digital headroom does not guarantee equal perceived loudness across renderers. Use one renderer and compare the same passage before adjusting gain.
 
 #### Spatial Audio Output — Compatibility Mode
 
@@ -167,7 +165,7 @@ Spatial Bridge is portable and requires no separate Python installation. Standar
 
 ## Getting Started
 
-1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR. The supplied `portable.ini` gives each folder its own Data. Back up the old folder before upgrading.
+1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR.
 2. If you want to isolate one app, install a compatible virtual audio cable or use an existing one.
 3. Launch `SpatialBridge-2.9.0-rc15.exe` at low volume.
 4. Select your listening environment and preferred audio mode.

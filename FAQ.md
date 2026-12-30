@@ -10,7 +10,7 @@ Spatial Bridge for Windows · [Installation guide](README.txt) · [Troubleshooti
 | [Speakers](#speakers) | [5.1 and 7.1](#51-and-71) · [Speaker position](#speaker-position) |
 | [Sound](#sound) | [Equalizer](#equalizer) · [Presets](#presets) · [Playback](#playback) |
 | [Calibration](#calibration) | [Live orientation](#live-orientation) · [Guided calibration](#guided-calibration) |
-| [Settings](#settings) | [Head tracking](#head-tracking) · [Forward to OpenTrack](#forward-to-opentrack) · [Check for updates](#check-for-updates) · [Start at sign-in](#start-at-sign-in) · [Audio devices](#audio-devices) · [Window size](#window-size) · [Reset notices](#reset-notices) · [Quit Spatial Bridge](#quit-spatial-bridge) |
+| [Settings](#settings) | [Head tracking](#head-tracking) · [Forward to OpenTrack](#forward-to-opentrack) · [Check for updates](#check-for-updates) · [Upgrading](#keep-settings) · [Start at sign-in](#start-at-sign-in) · [Audio devices](#audio-devices) · [Window size](#window-size) · [Reset notices](#reset-notices) · [Quit Spatial Bridge](#quit-spatial-bridge) |
 
 ## Overview
 
@@ -234,7 +234,7 @@ If **Raw tracker data** doesn’t move, check [Forward to OpenTrack](#forward-to
 
 #### Why do headphone modes differ in loudness?
 
-Each renderer mixes channels differently. All three headphone modes start at −4 dB. Home Theater starts at −6 dB. Use one renderer, start at low volume and replay the same passage. Adjust gain in 1 dB steps under **Overview → Audio routing**. The range is −36 to 0 dB. Each mode recalls its own gain. Standard also keeps separate stereo, room and surround values.
+Each renderer mixes channels differently. Even with the same digital headroom, one mode may sound louder than another. All three headphone modes start at −4 dB. Home Theater starts at −6 dB. Use one renderer, start at low volume and replay the same passage. Adjust gain in 1 dB steps under **Overview → Audio routing**. The range is −36 to 0 dB. Each mode recalls its own gain. Standard also keeps separate stereo, room and surround values.
 
 Standard preserves changes in level as you move. It has linked peak protection even with Effects off. The optional Peak limiter lowers the ceiling further. Overload can briefly attenuate quieter sounds. Reduce gain if the clip counter rises.
 
@@ -571,11 +571,19 @@ The supplied portable folder disables this option. Without portable.ini, you can
 
 #### Can I keep settings beside the app?
 
-<a id="keep-settings"></a>
-
 The included `portable.ini` selects **Data** beside the executable. Quit both copies before copying a backup of Data to a fresh folder. Retain the old folder for rollback. To use the Windows local profile, remove portable.ini while closed. Disable old sign-in entries in the version that created them.
 
-After upgrading, verify all routing gains before playback. Saved per-mode levels, including −2 dB, stay unchanged. Use a new folder with portable.ini to use the new defaults. An old shared −6 dB counts as the factory setting even if it was chosen manually. Other old values carry to the selected external headphone mode. The other external mode takes −4 dB or the quieter old setting. Home Theater takes −6 dB or the quieter old setting.
+<a id="keep-settings"></a>
+
+#### Why do I still see −2 dB after upgrading from RC12?
+
+When you copy your `Data` folder, Spatial Bridge keeps your saved Standard levels. RC15 starts new headphone profiles at −4 dB and Home Theater at −6 dB. To use the new headphone setting without losing your presets, open **Overview → Audio routing** and choose −4 dB for each headphone configuration you use.
+
+To start fresh, extract the ZIP into a new folder, leave `portable.ini` in place and skip copying `Data`. Check the level in each mode before playback.
+
+#### How are older shared levels handled?
+
+An old shared −6 dB counts as the factory setting even if it was chosen manually. Other old values carry to the selected external headphone mode. The other external mode takes −4 dB or the quieter old setting. Home Theater takes −6 dB or the quieter old setting.
 
 #### Do my settings survive a restart? Why is tracking still active after Stop audio?
 
