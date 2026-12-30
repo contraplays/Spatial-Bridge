@@ -102,7 +102,7 @@ No. **Standard** supports any stereo headphones. A compatible headset’s built-
 
 #### Can I use one device for tracking and another for audio?
 
-Yes. For example, choose **SteamVR Direct** as your tracking source and select headphones connected to your PC or an HDMI receiver as your output. The headset supplies your head movements while the selected device plays the sound.
+Yes. For example, choose **SteamVR** as your tracking source and select headphones connected to your PC or an HDMI receiver as your output. The headset supplies your head movements while the selected device plays the sound.
 
 #### Built-in headset tracking
 
@@ -166,7 +166,7 @@ For both applications running on the same PC, use the following settings.
 
 Yes. Choose **Static** to listen from a fixed position. You can still use binaural surround, adjust virtual speakers and apply EQ. Static also works well for speaker tests and games that already position sound as you turn.
 
-#### SteamVR Direct
+#### SteamVR
 
 Provides real-time head tracking through compatible VR headsets connected to SteamVR.
 
@@ -176,12 +176,12 @@ Spatial Bridge reads headset orientation directly from SteamVR for flat-screen g
 
 #### How do I use Quest head tracking in a flat-screen game with Virtual Desktop?
 
-Use [Virtual Desktop](https://www.vrdesktop.net/) to display a Windows game on a virtual monitor while **SteamVR Direct** tracks your Quest headset.
+Use [Virtual Desktop](https://www.vrdesktop.net/) to display a Windows game on a virtual monitor while **SteamVR** tracks your Quest headset.
 
 ##### 1. Check tracking on the virtual monitor
 
 1. Connect your Quest to the Windows PC through Virtual Desktop and its Streamer app. Start **SteamVR** and wait for the environment to load. Double-tap the left controller button to go back to the desktop.
-2. In Spatial Bridge, choose **Overview → Tracking source → SteamVR Direct**. Leave audio stopped for this check. Face the center of your virtual monitor and press **Alt+C**. Turn right and nod. Verify that **Yaw** and **Pitch** still change on Spatial Bridge’s **Overview**.
+2. In Spatial Bridge, choose **Overview → Tracking source → SteamVR**. Leave audio stopped for this check. Face the center of your virtual monitor and press **Alt+C**. Turn right and nod. Verify that **Yaw** and **Pitch** still change on Spatial Bridge’s **Overview**.
 
 Changes in both readings confirm that Spatial Bridge is receiving live head movements from SteamVR. Audio processing can now begin.
 
@@ -200,11 +200,11 @@ Changes in both readings confirm that Spatial Bridge is receiving live head move
 
 See [Audio routing](#audio-routing) if the game is silent.
 
-**Optional camera control.** To send your headset’s pitch and yaw to a camera mod or another program, keep **SteamVR Direct** selected and follow [Forward to OpenTrack](#forward-to-opentrack).
+**Optional camera control.** To send your headset’s pitch and yaw to a camera mod or another program, keep **SteamVR** selected and follow [Forward to OpenTrack](#forward-to-opentrack).
 
 #### Why does the sound seem to turn twice in VR?
 
-Some games rotate the soundstage with the camera. Applying head tracking a second time can exaggerate the movement. Compare **Static** and **SteamVR Direct** near a stationary sound source. Use **Static** if the game already maintains the correct direction.
+Some games rotate the soundstage with the camera. Applying head tracking a second time can exaggerate the movement. Compare **Static** and **SteamVR** near a stationary sound source. Use **Static** if the game already maintains the correct direction.
 
 <a name="opentrack-and-recentering"></a>
 
@@ -437,7 +437,11 @@ Watch **Yaw** as you turn right. If it goes negative, toggle **Settings → Reve
 
 #### Does Spatial Bridge support six degrees of freedom (6DoF)?
 
-Spatial Bridge uses three rotations. **Yaw** follows turns, **Pitch** follows nods and **Roll** follows sideways tilts. Leaning forward or stepping sideways doesn’t move the listening position. **Home Theater** uses yaw only.
+Yes. **SteamVR** and compatible UDP trackers can supply six axes. In **Calibration**, yaw, pitch and roll start enabled. Select **X** for sideways movement, **Y** for vertical movement and **Z** for forward and backward movement. Position is shown in centimeters. Spatial Bridge saves your selections for each source.
+
+**SteamVR** and **Direct Tracker (UDP)** can forward all six axes to OpenTrack. The **OpenTrack** source is receive-only. Only rotation affects the soundstage in this release. **Home Theater** uses yaw only.
+
+A yellow zero means the selected axis is unavailable or its reading is invalid. Some UDP trackers send zero for unsupported axes, which looks like a measured zero.
 
 #### Why does my headset gradually lose its center position?
 
@@ -463,7 +467,7 @@ If you only need left and right turns, select **Use yaw only** to skip the nod.
 
 Check the [OpenTrack input setup](#how-do-i-use-opentrack-as-a-tracking-source). Make sure OpenTrack is running and sending to port **4243**. Once the readings move, face forward and select **Recenter**.
 
-#### How do I set a fixed front direction with SteamVR Direct?
+#### How do I set a fixed front direction with SteamVR?
 
 Start SteamVR and put on the headset. Once **Calibration** shows that Spatial Bridge is receiving headset orientation, face your virtual screen and press **Alt+C**. Turn off [Auto-center](#head-tracking) to keep that direction fixed.
 
@@ -489,7 +493,7 @@ Auto-center can interpret a prolonged sideways glance as a new forward direction
 
 Determines which movements reset during manual and automatic centering.
 
-Select **Yaw** for left and right turns, **Pitch** for nodding and **Roll** for sideways tilt. To correct horizontal drift while preserving pitch and roll, leave only **Yaw** selected. The same selection applies to **Recenter** and **Alt+C**.
+Select **Yaw** for left and right turns, **Pitch** for nodding and **Roll** for sideways tilt. To correct horizontal drift while preserving pitch and roll, leave only **Yaw** selected. The same selection applies to **Recenter** and **Alt+C**. For position, select the X, Y and Z axes you want to reset manually. Auto-center adjusts rotation only.
 
 ### Forward to OpenTrack
 
@@ -507,7 +511,7 @@ Yes. Audio processing is optional. Leave audio stopped and enable forwarding to 
 
 #### How do I forward head movements to a camera mod or another program?
 
-1. In Spatial Bridge, select **Direct Tracker (UDP)**, **SteamVR Direct**, **Android Head Tracker (Bluetooth)** or a supported headset under **Overview → Tracking source**.
+1. In Spatial Bridge, select **Direct Tracker (UDP)**, **SteamVR**, **Android Head Tracker (Bluetooth)** or a supported headset under **Overview → Tracking source**.
 2. In OpenTrack, choose **UDP over network** as **Input** and set the port to **4242**. Choose the **Output** your game or mod requires, then press **Start**.
 3. In Spatial Bridge, open **Settings**. For the same PC, leave **Destination** at `127.0.0.1:4242`. Turn on **Forward to OpenTrack**.
 4. Turn your head and check that **Raw tracker data** changes in OpenTrack. Use **Mapping** to adjust camera sensitivity. If the camera is off-center, see [Recenter](#recenter).
@@ -528,7 +532,7 @@ If a newer version is available, select **Release notes** to review the changes 
 
 #### Is Spatial Bridge digitally signed?
 
-The **2.8.0 RC1** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
+The **2.9.0 RC3** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
 
 ### Start at sign-in
 
