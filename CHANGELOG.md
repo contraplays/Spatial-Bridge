@@ -1,5 +1,12 @@
 # Release history
 
+## [2.9.0 RC16](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc16) • Pre-release
+
+- Windows file properties show Contraplays and the copyright notice. License revision 5 identifies the licensor. The app asks you to accept the updated license on first use.
+- Sound now groups Equalizer, Effects, Loudness and Peak Limiter above Preamp.
+- Effects turns stereo spatial rendering on or off in Standard. Previous Stereo bypass settings carry over with the switch reversed. Equalizer controls the selected preset independently.
+- Audio processing, gain defaults and saved settings are unchanged.
+
 ## [2.9.0 RC15](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc15) • Pre-release
 
 - New profiles start all three headphone modes at −4 dB. Home Theater starts at −6 dB. Each mode remembers its level independently.

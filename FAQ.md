@@ -1,6 +1,6 @@
 # Spatial Bridge FAQ
 
-**2.9.0 RC15 · Windows x64**
+**2.9.0 RC16 · Windows x64**
 
 Spatial Bridge for Windows · [Installation guide](README.txt) · [Troubleshooting and support](SUPPORT.md) · [Releases](https://github.com/contraplays/Spatial-Bridge/releases)
 
@@ -236,7 +236,7 @@ If **Raw tracker data** doesn’t move, check [Forward to OpenTrack](#forward-to
 
 Each renderer mixes channels differently. Even with the same digital headroom, one mode may sound louder than another. All three headphone modes start at −4 dB. Home Theater starts at −6 dB. Use one renderer, start at low volume and replay the same passage. Adjust gain in 1 dB steps under **Overview → Audio routing**. The range is −36 to 0 dB. Each mode recalls its own gain. Standard also keeps separate stereo, room and surround values.
 
-Standard preserves changes in level as you move. It has linked peak protection even with Effects off. The optional Peak limiter lowers the ceiling further. Overload can briefly attenuate quieter sounds. Reduce gain if the clip counter rises.
+Standard preserves changes in level as you move. It has linked peak protection at 99.9% even with Equalizer off. With Equalizer and Peak Limiter on, the ceiling is 98%. Overload can briefly attenuate quieter sounds. Reduce gain if the clip counter rises.
 
 #### What should I select for Input and Output?
 
@@ -258,7 +258,7 @@ If you haven’t set up a virtual audio cable yet, follow the [installation guid
 
 #### Why is the channel count or sample rate yellow?
 
-**2 ch in** means only the stereo source will be virtualized. You can keep listening at 48 kHz. For head-tracked stereo in Standard mode, leave **Sound → Stereo bypass** off. The eight meters stay visible, with unused channels dimmed.
+**2 ch in** means only the stereo source will be virtualized. You can keep listening at 48 kHz. For head-tracked stereo in Standard mode, keep **Sound → Effects** on. The eight meters stay visible, with unused channels dimmed.
 
 A yellow sample rate means the input needs to be set to **48,000 Hz** before playback can start. Open **Settings → Audio Devices** for details.
 
@@ -398,7 +398,7 @@ If the test sounds right, check [whether your game is sending surround sound](#5
 
 #### How do I adjust the sound without changing the speaker positions?
 
-Choose your output on **Overview**, then open **Sound**. The gray curve previews your settings. Select **Enable** to hear them. You can switch effects off at any time while head tracking stays active.
+Choose your output on **Overview**, then open **Sound**. The gray curve previews your settings. Turn **Equalizer** on to hear your preset. With Equalizer off, Loudness and Peak Limiter are dimmed and remember their settings.
 
 #### What’s the difference between Graphic and Parametric EQ?
 
@@ -408,9 +408,11 @@ Choose your output on **Overview**, then open **Sound**. The gray curve previews
 
 Q controls how wide a range of frequencies you adjust. Use a lower Q for a broad change in tone or a higher Q to target a narrow peak.
 
-#### What does the Peak limiter do?
+<a id="what-does-the-peak-limiter-do"></a>
 
-When a sample would exceed 98% of full scale, the limiter reduces all channels together to preserve their balance. If boosting a band causes distortion, lower **Preamp** first. The limiter can’t repair distortion already present in the source.
+#### What does Peak Limiter do?
+
+With Equalizer and Peak Limiter on, when a sample would exceed 98% of full scale, the limiter reduces all channels together to preserve their balance. If boosting a band causes distortion, lower **Preamp** first. The limiter can’t repair distortion already present in the source.
 
 ### Presets
 
@@ -422,25 +424,38 @@ Each Windows output has three slots, **A**, **B** and **C**. Choose a slot befor
 
 Yes. Select a slot and choose **Export** to save a `.sbeq` file. It contains your effect settings without your device identifier.
 
-To use a shared preset, select the destination slot and choose **Import**. Confirm the replacement, then check the settings before enabling effects. Imported effects start off.
+To use a shared preset, select the destination slot and choose **Import**. Confirm the replacement, then check the settings before turning **Equalizer** on. Imported presets start with Equalizer off.
 
 ### Playback
 
-#### What’s the difference between bypassing effects and Stereo bypass?
+<a id="whats-the-difference-between-bypassing-effects-and-stereo-bypass"></a>
 
-**Effects OFF** skips EQ, tone controls, loudness and limiting. Spatial rendering and head tracking can still operate.
+#### How do Equalizer and Effects work together?
 
-**Stereo bypass** skips spatial rendering for two-channel sources in **Standard**. You can still apply EQ. Surround sources continue through the spatial renderer.
+**Equalizer** applies the selected preset, including preamp, bass, treble and any enabled Loudness or Peak Limiter setting. **Effects** controls stereo spatial rendering in **Headphones → Standard**. Both switches work independently.
+
+| Equalizer | Effects | What you hear with stereo in Standard |
+|---|---|---|
+| Off | On | Virtual speakers with no EQ. This is the fresh default. |
+| On | On | Virtual speakers with your preset. |
+| On | Off | Stereo with your preset. |
+| Off | Off | Stereo without EQ or virtual speakers. |
+
+Standard always renders 5.1 and 7.1 spatially. Other output modes disable the Effects switch. **Static** fixes listener orientation. You still hear virtual speakers with Effects on.
+
+#### What happened to Stereo bypass?
+
+When you reuse your RC15 Data folder, Stereo bypass on becomes Effects off. Stereo bypass off becomes Effects on. This preserves what you heard before the upgrade.
 
 #### Can I use Spatial Bridge just as an equalizer?
 
-Yes. For stereo music, choose **Headphones → Standard**, turn on **Sound → Stereo bypass** and enable effects. Route your music through the virtual cable. Choose **Static** if you don’t need tracking.
+Yes. For stereo music, choose **Headphones → Standard**, turn **Sound → Effects** off and **Equalizer** on. Route your music through the virtual cable. Choose **Static** if you don’t need tracking.
 
 #### Why does direct playback sound different? Should I enable another spatial effect?
 
 **Standard** recreates the effect of listening to speakers positioned around you. Additional surround effects can process the same audio twice and alter its direction or tone.
 
-For a direct comparison with stereo music, disable **Early reflections** under **Speakers** and enable **Sound → Stereo bypass**. This applies only to stereo sources in Standard mode. Turn **Effects** off as well to compare without EQ.
+For a direct comparison with stereo music, disable **Early reflections** under **Speakers** and turn **Sound → Effects** off. This applies only to stereo sources in Standard mode. Turn **Equalizer** off as well to compare without EQ.
 
 If you want Windows to handle spatial sound, choose **Spatial Audio Output** instead. Leave effects off on both ends of the virtual cable in every mode.
 
@@ -466,7 +481,7 @@ Watch **Yaw** as you turn right. If it goes negative, toggle **Settings → Reve
 
 Yes. **SteamVR** and compatible UDP trackers can supply six axes. In **Calibration**, yaw, pitch and roll start enabled. Select **X** for sideways movement, **Y** for vertical movement and **Z** for forward and backward movement. Position is shown in centimeters. Spatial Bridge saves your selections for each source.
 
-**SteamVR** and **Direct Tracker (UDP)** can forward all six axes to OpenTrack. The **OpenTrack** source is receive-only. In **Standard**, lean right and a center speaker will sound farther left. Forward motion changes distance cues. Standard and Overview limit combined travel to 1.5 m. Calibration and forwarded data retain the accepted position. Stereo bypass and other output modes omit translation. **Home Theater** uses yaw only.
+**SteamVR** and **Direct Tracker (UDP)** can forward all six axes to OpenTrack. The **OpenTrack** source is receive-only. In **Standard**, lean right and a center speaker will sound farther left. Forward motion changes distance cues. Standard and Overview limit combined travel to 1.5 m. Calibration and forwarded data retain the accepted position. Stereo with Effects off and other output modes omit translation. **Home Theater** uses yaw only.
 
 A yellow zero means the selected axis is unavailable or its reading is invalid. Some UDP trackers send zero for unsupported axes, which looks like a measured zero.
 
@@ -563,7 +578,7 @@ If a newer version is available, select **Release notes** to review the changes 
 
 #### Is Spatial Bridge digitally signed?
 
-The **2.9.0 RC15** executable is unsigned, so Windows may show an unknown publisher warning. Download the portable ZIP from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
+The **2.9.0 RC16** executable is unsigned, so Windows may show an unknown publisher warning. Public versions are available from [GitHub Releases](https://github.com/contraplays/Spatial-Bridge/releases). If antivirus software detects a threat, leave the file quarantined and [report it privately](SECURITY.md) with the release version and detection name.
 
 ### Start at sign-in
 
@@ -577,7 +592,7 @@ The included `portable.ini` selects **Data** beside the executable. Quit both co
 
 #### Why do I still see −2 dB after upgrading from RC12?
 
-When you copy your `Data` folder, Spatial Bridge keeps your saved Standard levels. RC15 starts new headphone profiles at −4 dB and Home Theater at −6 dB. To use the new headphone setting without losing your presets, open **Overview → Audio routing** and choose −4 dB for each headphone configuration you use.
+When you copy your `Data` folder, Spatial Bridge keeps your saved Standard levels. RC16 starts new headphone profiles at −4 dB and Home Theater at −6 dB. To use the new headphone setting without losing your presets, open **Overview → Audio routing** and choose −4 dB for each headphone configuration you use.
 
 To start fresh, extract the ZIP into a new folder, leave `portable.ini` in place and skip copying `Data`. Check the level in each mode before playback.
 

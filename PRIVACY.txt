@@ -1,5 +1,5 @@
 Spatial Bridge Privacy Policy
-Version 2.9.0-rc15 | 30 December 2026
+Version 2.9.0-rc16 | 30 December 2026
 Contraplays — Spatial Bridge Developer
 https://github.com/contraplays
 Privacy requests — contrabang@outlook.com

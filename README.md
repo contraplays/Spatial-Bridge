@@ -2,7 +2,7 @@
 
 **Real-time head-tracked spatial audio for headphones and home theaters on Windows x64**
 
-[**Download Spatial Bridge 2.9.0 RC15 for Windows x64**](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.9.0-rc15/Spatial-Bridge-v2.9.0-rc15-Portable.zip) · [Release notes and checksum](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc15)
+[**Download Spatial Bridge 2.9.0 RC16 for Windows x64**](https://github.com/contraplays/Spatial-Bridge/releases/download/v2.9.0-rc16/Spatial-Bridge-v2.9.0-rc16-Portable.zip) · [Release notes and checksum](https://github.com/contraplays/Spatial-Bridge/releases/tag/v2.9.0-rc16)
 
 Free for personal use · Unsigned portable prerelease · [License](EULA.txt) · [Privacy](PRIVACY.txt)
 
@@ -57,7 +57,7 @@ Transform your existing physical surround sound system into a head-tracked spati
 
 ## Sound
 
-The **Sound** tab lets you adjust the tone of your headphones or speakers while keeping head tracking active. Choose a ten-band graphic or parametric equalizer, adjust bass and treble, and compare three presets per output. Effects start off for new outputs.
+The **Sound** tab lets you adjust the tone of your headphones or speakers while keeping head tracking active. Choose a ten-band graphic or parametric equalizer, adjust bass and treble, and compare three presets per output. In Standard, **Effects** turns virtual speakers on or off for stereo. New settings start with **Equalizer** off and **Effects** on.
 
 [Explore the Sound controls](FAQ.md#sound)
 
@@ -167,7 +167,7 @@ Spatial Bridge is portable and requires no separate Python installation. Standar
 
 1. Extract the entire portable ZIP to a new folder. Keep `openvr_api.dll` beside the EXE for SteamVR.
 2. If you want to isolate one app, install a compatible virtual audio cable or use an existing one.
-3. Launch `SpatialBridge-2.9.0-rc15.exe` at low volume.
+3. Launch `SpatialBridge-2.9.0-rc16.exe` at low volume.
 4. Select your listening environment and preferred audio mode.
 5. Choose your input and a separate output under **Overview → Audio routing**.
 6. Select and calibrate your tracking source. If Audeze pitch and roll stay at zero, finish the guided nod or use Load calibration. Alt+C only recenters.
@@ -228,9 +228,9 @@ Spatial Bridge will remain free for personal use. All features and releases rema
 
 ## Release Status
 
-**2.9.0 RC15 · Public release candidate**
+**2.9.0 RC16 · Public release candidate**
 
-**Calibration** now lets you select six tracking axes. Yaw, pitch and roll are on by default. Enable X, Y and Z with SteamVR or a compatible UDP tracker to see position in centimeters. SteamVR and Direct Tracker (UDP) can forward all six axes to OpenTrack. In Standard, leaning changes the direction and apparent distance of virtual speakers. The listening radius is 1.5 m. Stereo bypass and other modes omit translation.
+**Calibration** now lets you select six tracking axes. Yaw, pitch and roll are on by default. Enable X, Y and Z with SteamVR or a compatible UDP tracker to see position in centimeters. SteamVR and Direct Tracker (UDP) can forward all six axes to OpenTrack. In Standard, leaning changes the direction and apparent distance of virtual speakers. The listening radius is 1.5 m. Stereo with Effects off and other modes omit translation.
 
 Choose **Settings → Audio Devices → Audio Buffering** to set Low Latency, Balanced (Recommended) or High Stability for each output device.
 
